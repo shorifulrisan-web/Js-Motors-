@@ -46,7 +46,7 @@ td.act{white-space:nowrap}td.act button{margin-right:4px}
 .viz .vtop{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:900px){.viz .vtop{grid-template-columns:1fr 1fr 1fr}}.viz .vbtn{display:flex;justify-content:space-between;align-items:center;background:#1d2547;border-radius:10px;padding:12px 14px;margin-top:10px;cursor:pointer;font-size:14px}.viz .vbtn b{color:#4a9cf0}.viz .pill2{display:flex;justify-content:space-between;align-items:center;background:#151c35;border-radius:18px;padding:12px 14px}.viz .up{color:#3ee6b4;background:#12404a;padding:3px 9px;border-radius:8px;font-size:13px}.viz .dn{color:#ff8aa6;background:#4a2a45;padding:3px 9px;border-radius:8px;font-size:13px}
 .viz svg{width:100%;height:auto;display:block}.viz .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}.viz .lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
 .viz select{background:#151c35;color:#fff;border-color:#2a3358;width:auto}@media(min-width:760px){.viz .vgrid{grid-template-columns:1fr 1fr}.viz .span2{grid-column:span 2}}
-.more{display:block;margin:12px auto 0}
+.imp input{padding:7px;font-size:14px}.imp td{padding:4px}.imp .bad{background:#fdecec}.imp .ok{color:#16845b}.imp .wn{color:#c44848}.more{display:block;margin:12px auto 0}
 a.lnk{display:inline-block;padding:6px 10px;font-size:12px;border-radius:8px;background:#e7ebf2;color:#243149;font-weight:650;text-decoration:none}
 .dl{margin:4px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted);line-height:1.6}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </div><div style="margin-top:10px"><label>পার্টসের ছবি (ঐচ্ছিক)</label><div class="photoRow"><img id="pPhotoPrev" class="thumb" style="display:none" alt=""><label class="filebtn">📷 ছবি তুলুন / বাছাই করুন<input id="pPhoto" type="file" accept="image/*" style="display:none" onchange="pickPhoto(this)"></label><button class="sm danger" id="pPhotoDel" style="display:none" onclick="clearPhoto()">ছবি সরান</button></div></div><div class="actions"><button class="primary" onclick="addPart()">ছবিসহ পার্টস সংরক্ষণ</button></div></div>
 <div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">পার্টস তালিকা</h2><input id="partSearch" placeholder="নাম বা কোড দিয়ে খুঁজুন" oninput="renderParts()"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanBarcode(c=>{partSearch.value=c;renderParts()})">📷 স্ক্যান</button><select id="partCatFilter" onchange="renderParts()"></select></div><div class="tablewrap"><table><thead><tr><th>ছবি</th><th>নাম</th><th>কোড</th><th>ক্যাটাগরি</th><th>স্টক</th><th>গড় ক্রয়মূল্য</th><th>বিক্রয়মূল্য</th><th>লাভ % (দাম বনাম গড় ক্রয়)</th><th>অ্যাকশন</th></tr></thead><tbody id="partsBody"></tbody></table></div></div>
 </section>
-<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="grid">
+<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="actions" style="margin:0 0 12px"><button class="gold" onclick="impOpen()">📄 PDF থেকে ইমপোর্ট (প্রিভিউ)</button></div><div class="grid">
 <div><label>পার্টস</label><input id="buyPartS" placeholder="পার্টস খুঁজুন (নাম বা কোড)" oninput="partSearch('buyPart')" onkeydown="if(event.key==='Enter'){event.preventDefault();partPick('buyPart')}" style="margin-bottom:6px"><select id="buyPart"></select><div class="row" style="margin-top:6px"><input id="buyCode" placeholder="কোড লিখুন / স্ক্যান করুন" onkeydown="if(event.key==='Enter'){event.preventDefault();pickByCode('buyPart','buyCode')}"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanTo('buyPart','buyCode')">📷 স্ক্যান</button></div></div><div><label>পরিমাণ</label><input id="buyQty" type="number" min="1" value="1"></div>
 <div><label>প্রতি পিস ক্রয়মূল্য (৳)</label><input id="buyCost" type="number" min="0" step=".01"></div><div><label>সাপ্লায়ার (ঐচ্ছিক)</label><input id="supplier" placeholder="সাপ্লায়ারের নাম"></div><div><label>সাপ্লায়ারের ফোন নম্বর (ঐচ্ছিক)</label><input id="supplierPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো পরিশোধ)</label><input id="buyPaid" type="number" min="0" step=".01" placeholder="পুরো"></div>
 </div><div class="actions"><button class="primary" onclick="purchase()">ক্রয় সংরক্ষণ ও স্টক বাড়ান</button></div><p class="note">প্রতিটি ক্রয় আলাদা ব্যাচ হিসেবে সংরক্ষিত হবে। বিক্রির সময় আগে কেনা স্টক আগে কমবে (FIFO পদ্ধতি)।</p></div>
@@ -141,6 +141,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <footer>JS Motors · আপনার ব্যবসার হিসাব, এক জায়গায়</footer>
 </div>
 
+<div id="impBox" style="display:none;position:fixed;inset:0;z-index:70;background:#f3f5f8;overflow:auto"><div style="background:#101d35;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2"><b style="flex:1">📄 PDF to Stock – Smart Import</b><button class="sm" onclick="impClose()">✖ বন্ধ</button></div><div style="max-width:960px;margin:auto;padding:14px" id="impBody"></div></div>
 <div class="modal" id="modal"><div class="sheet"><h2 id="mTitle"></h2><div id="mBody"></div><div class="actions"><button class="primary" id="mSave">সংরক্ষণ</button><button id="mCancel" onclick="closeModal()">বাতিল</button></div></div></div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="gold" onclick="undo()">↩ Undo</button></div>
 
@@ -1053,6 +1054,139 @@ function renderHomeRep(){
   const top=Object.entries(C.m).sort((x,y)=>y[1].s-x[1].s).slice(0,5);
   $('homeRep').innerHTML='<div class="cards">'+cd('বিক্রয় সংখ্যা',C.n)+cd('মোট বিক্রয়',money(C.s),'',pl(C.s,P&&P.s))+cd('গ্রস লাভ',money(C.g),'green',pl(C.g,P&&P.g))+cd('দোকানের খরচ',money(C.e),'red')+cd('নিট লাভ',money(net),net>=0?'green':'red',pl(net,P&&P.g-P.e))+cd('আদায় / বাকি',money(C.c)+' / '+money(C.d))+'</div>'
    +(top.length?'<div class="tablewrap"><table style="min-width:360px"><thead><tr><th>সবচেয়ে বেশি বিক্রি (৫টি)</th><th>পিস</th><th>বিক্রয়</th><th>লাভ</th></tr></thead><tbody>'+top.map(([k,q])=>'<tr><td>'+esc(k)+'</td><td>'+q.q+'</td><td>'+money(q.s)+'</td><td class="'+(q.g>=0?'green':'red')+'">'+money(q.g)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="note">এই সময়ে কোনো বিক্রয় নেই।</p>');
+}
+
+
+/* ===================== PDF to Stock – Smart Import (ধাপ ১: শুধু পড়া ও প্রিভিউ; স্টক/ক্রয় বদলায় না) ===================== */
+const PDFJS_V='3.11.174',TESS_V='5.1.1';
+let imp=null;
+const bn2en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const impIsNum=t=>/^\(?[\d,]*\.?\d+\)?$/.test(t)&&/\d/.test(t);
+const impNum=t=>parseFloat(String(t).replace(/[,()]/g,''));
+function impLoad(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('লাইব্রেরি লোড করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন'));document.head.appendChild(e)})}
+async function impNeedPdf(){
+  if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions&&pdfjsLib.GlobalWorkerOptions.workerSrc)return;
+  /* আগে অ্যাপের নিজের ফোল্ডারের pdf.js (অফলাইনে চলে); না পেলে ইন্টারনেট থেকে */
+  try{const base=new URL('./',location.href).href;const m=await import(base+'pdfjs-lib.js');window.pdfjsLib=m;m.GlobalWorkerOptions.workerSrc=base+'pdfjs-worker.js';return}catch(e){console.warn('local pdf.js unavailable, using CDN',e);window.pdfjsLib=undefined}
+  if(!window.pdfjsLib)await impLoad('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_V+'/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_V+'/pdf.worker.min.js'}
+async function impNeedTess(){if(!window.Tesseract)await impLoad('https://cdn.jsdelivr.net/npm/tesseract.js@'+TESS_V+'/dist/tesseract.min.js')}
+const impSt=h=>{const e=$('impSt');if(e)e.innerHTML=h};
+function impDate(s){if(!s)return '';const M={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};let m,y,mo,d;
+  if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s)){y=+m[1];mo=+m[2];d=+m[3]}
+  else if(m=/^(\d{1,2})[\s\-\/.]+([A-Za-z]{3})[A-Za-z]*[,\s\-\/.]+(\d{2,4})$/.exec(s)){d=+m[1];mo=M[m[2].toLowerCase()];y=+m[3]}
+  else if(m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/.exec(s)){d=+m[1];mo=+m[2];y=+m[3]}
+  if(!y||!mo||!d||mo>12||d>31)return '';if(y<100)y+=2000;return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function impLines(its,tol=4){const a=[...its].sort((p,q)=>p.y-q.y||p.x-q.x),L=[];a.forEach(t=>{const l=L.find(z=>Math.abs(z.y-t.y)<=tol);if(l)l.t.push(t);else L.push({y:t.y,t:[t]})});return L.sort((p,q)=>p.y-q.y).map(l=>{l.t.sort((p,q)=>p.x-q.x);return{y:l.y,t:l.t,s:l.t.map(z=>z.s).join(' ')}})}
+/* pages:[{W,H,items:[{s,x,y,w,h}]}] (y = উপর থেকে নিচে) → {M,rows,warn} */
+/* এক পৃষ্ঠায় পাশাপাশি একাধিক ছাপার পৃষ্ঠা (২-আপ) থাকলে আলাদা অংশে ভাগ করে */
+function impSplit(pages){const out=[];pages.forEach(P=>{
+  const xs=P.items.filter(t=>/^(product|item|description|particulars?|পণ্য|বিবরণ|মালের\s*নাম)$/i.test(bn2en(t.s).trim())).map(t=>t.x).sort((a,b)=>a-b),g=[];
+  xs.forEach(x=>{if(!g.length||x-g[g.length-1][0]>P.W*0.3)g.push([x])});
+  if(g.length<2){out.push(P);return}
+  const cuts=[-1e9,...g.slice(1).map(q=>q[0]-P.W*0.02),1e9];
+  for(let i=0;i<g.length;i++)out.push({W:P.W,H:P.H,items:P.items.filter(t=>t.x>=cuts[i]&&t.x<cuts[i+1])})});return out}
+function impParse(pages){
+  pages=impSplit(pages);
+  const warn=[],rows=[],M={supplier:'',inv:'',date:'',dateRaw:'',pdfQty:null,pdfAmt:null};
+  pages.forEach(P=>P.items.forEach(t=>{t.s=bn2en(t.s).replace(/\s+/g,' ').trim()}));
+  const p1=pages[0]||{items:[],W:600,H:800},L1=impLines(p1.items),txt=L1.map(l=>l.s).join('\n');
+  let m=/(?:DO\s*No|Order\s*(?:No|Number|#)|Invoice\s*(?:No|Number|#)|Challan\s*No|Bill\s*No|Memo\s*No|Voucher\s*No|ইনভয়েস\s*নং|চালান\s*নং|অর্ডার\s*নং|মেমো\s*নং)\.?\s*[:#\-]?\s*([A-Za-z0-9][A-Za-z0-9\-\/]*)/i.exec(txt);if(m)M.inv=m[1];
+  const DP='\\d{1,2}[\\s\\-\\/.]+[A-Za-z]{3,9}[,\\s\\-\\/.]+\\d{2,4}|\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{4}-\\d{1,2}-\\d{1,2}';
+  m=new RegExp('(?:DO|Order|Invoice|Bill|Challan|Memo)\\s*Date\\s*[:\\-]?\\s*('+DP+')','i').exec(txt)||new RegExp('(?:তারিখ|Date)\\s*[:\\-]?\\s*('+DP+')','i').exec(txt)||new RegExp('('+DP+')','i').exec(txt);
+  if(m){M.dateRaw=m[1].trim();M.date=impDate(M.dateRaw.replace(/\s+/g,' ').replace(/,/g,' ').replace(/\s+/g,' '))||impDate(M.dateRaw)}
+  m=/(?:Supplier|Vendor|Seller|From|সরবরাহকারী|বিক্রেতা)(?:\s*Name)?\s*[:\-]\s*(.+)/i.exec(txt);
+  if(m)M.supplier=m[1].trim();else{const c=p1.items.filter(t=>t.y<p1.H*0.3&&/[A-Za-z\u0980-\u09FF]/.test(t.s)&&!/delivery|order|invoice|challan|bill|memo|date|page|e-?mail|@/i.test(t.s));if(c.length){const mx=Math.max(...c.map(t=>t.h||0)),big=c.filter(t=>(t.h||0)>=mx*0.92);M.supplier=impLines(big)[0].s}}
+  const STOP=/^(authorized signatory|prepared by|checked by|verified by|note:?|signature|receiver.*)$/i;
+  let prev=null;
+  pages.forEach((P,pi)=>{
+    const its=P.items,L=impLines(its),tol=Math.max(6,P.W*0.025);
+    const hl=L.find(l=>/(product|item|description|particular|পণ্য|বিবরণ|মালের)/i.test(l.s)&&/(qty|quantity|পরিমাণ|সংখ্যা)/i.test(l.s)),top=hl?hl.y+3:(prev?-1:null);
+    if(top===null){warn.push('পৃষ্ঠা '+(pi+1)+': টেবিলের হেডার পাওয়া যায়নি');return}
+    const below=its.filter(t=>t.y>top),nums=below.filter(t=>impIsNum(t.s)&&t.x+t.w>P.W*0.3),cl=[];
+    nums.forEach(t=>{const r=t.x+t.w,c=cl.find(z=>Math.abs(z.r-r)<=tol);if(c){c.n.push(t);c.r=(c.r*(c.n.length-1)+r)/c.n.length}else cl.push({r,n:[t]})});
+    let cs=cl.sort((a,b)=>b.n.length-a.n.length).slice(0,3).sort((a,b)=>a.r-b.r).map(c=>c.r);
+    if(cs.length<2&&prev)cs=prev;if(cs.length<2){warn.push('পৃষ্ঠা '+(pi+1)+': সংখ্যার কলাম পাওয়া যায়নি');return}
+    prev=cs;
+    const colOf=t=>{const r=t.x+t.w;let b=-1;cs.forEach((c,i)=>{if(Math.abs(c-r)<=tol&&(b<0||Math.abs(c-r)<Math.abs(cs[b]-r)))b=i});return b};
+    const numTok=nums.filter(t=>colOf(t)>=0),firstLeft=Math.min(...numTok.filter(t=>colOf(t)===0).map(t=>t.x),P.W);
+    const A=[];numTok.sort((a,b)=>a.y-b.y).forEach(t=>{let a=A.find(z=>Math.abs(z.y-t.y)<=5);if(!a){a={y:t.y,v:cs.map(()=>null),txt:[]};A.push(a)}a.v[colOf(t)]=impNum(t.s)});
+    A.sort((a,b)=>a.y-b.y);if(!A.length)return;
+    const gaps=A.slice(1).map((a,i)=>a.y-A[i].y).sort((a,b)=>a-b),pitch=gaps.length?gaps[Math.floor(gaps.length/2)]:30,used=new Set(numTok);
+    below.forEach(t=>{if(used.has(t)||STOP.test(t.s)||/https?:|oshnisoft/i.test(t.s)||t.x+t.w>firstLeft-2)return;let b=null,bd=1e9;A.forEach(a=>{const d=Math.abs(a.y-t.y);if(d<bd){bd=d;b=a}});if(b&&bd<=Math.max(14,pitch*0.85))b.txt.push(t)});
+    const body=[];A.forEach(a=>{const name=impLines(a.txt).map(l=>l.s).join(' ').replace(/\s+/g,' ').trim();
+      if(/\btotal\b|সর্বমোট|মোট\b/i.test(name)||(!name&&a.v.filter(x=>x!==null).length===2&&a===A[A.length-1]&&/\btotal\b/i.test(impLines(its.filter(t=>t.y>a.y-8&&t.y<a.y+30)).map(l=>l.s).join(' ')))){
+        const qi=cs.length===3?[0,1,2]:[0,1];M.pdfQty=a.v[0]!==null?a.v[0]:M.pdfQty;M.pdfAmt=a.v[cs.length-1]!==null?a.v[cs.length-1]:M.pdfAmt;return}
+      body.push({name,v:a.v})});
+    let map=cs.length===3?[0,1,2]:[0,null,1];
+    if(cs.length===3){let best=-1;[[0,1,2],[1,0,2],[0,2,1],[2,0,1],[1,2,0],[2,1,0]].forEach(pm=>{let sc=0;body.forEach(b=>{const q=b.v[pm[0]],u=b.v[pm[1]],t=b.v[pm[2]];if(q!==null&&u!==null&&t!==null&&Math.abs(q*u-t)<=0.51+0.001*Math.abs(t))sc++});if(sc>best){best=sc;map=pm}})}
+    body.forEach(b=>{const q=b.v[map[0]],u=map[1]===null?null:b.v[map[1]],t=b.v[map[2]];rows.push({n:b.name,q,u:u!==null?u:(q&&t!==null?r2(t/q):null),t,derived:map[1]===null,pg:pi+1})});
+  });
+  if(!rows.length){ // বিকল্প: লাইন-প্যাটার্ন
+    pages.forEach((P,pi)=>impLines(P.items).forEach(l=>{const m=/^(.*?)\s+([\d,]+(?:\.\d+)?)\s+([\d,]+(?:\.\d+)?)\s+([\d,]+(?:\.\d+)?)$/.exec(l.s);if(m&&m[1].length>1&&!/total/i.test(m[1]))rows.push({n:m[1],q:impNum(m[2]),u:impNum(m[3]),t:impNum(m[4]),pg:pi+1})}));
+    if(rows.length)warn.push('টেবিলের কাঠামো না মেলায় লাইন ধরে পড়া হয়েছে — সব সারি ভালো করে মিলিয়ে দেখুন');
+  }
+  const all=pages.map(P=>impLines(P.items).map(l=>l.s).join('\n')).join('\n');
+  if(M.pdfQty===null){const x=/Total\s*Qu?a?n?t?i?t?y?\s*[:\-]?\s*([\d,]+(?:\.\d+)?)/i.exec(all);if(x)M.pdfQty=impNum(x[1])}
+  if(M.pdfAmt===null){const x=/Total\s*Amount\s*[:\-]?\s*([\d,]+(?:\.\d+)?)/i.exec(all);if(x)M.pdfAmt=impNum(x[1])}
+  return{M,rows,warn,panels:pages.length};
+}
+async function impRead(file,force){
+  const isImg=/^image\//.test(file.type);let pages=[],method='টেক্সট',sc=2;
+  if(isImg){const url=URL.createObjectURL(file),img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('ছবি পড়া যায়নি'));i.src=url}),k=Math.min(1,2200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    pages=await impOcr([{canvas:c,sc:1,W:c.width,H:c.height}]);return{pages,method:'OCR (ছবি)'}}
+  await impNeedPdf();const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pgs=[];let chars=0;
+  for(let i=1;i<=pdf.numPages;i++){impSt('⏳ পৃষ্ঠা '+i+'/'+pdf.numPages+' পড়া হচ্ছে…');const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    const items=tc.items.filter(t=>t.str&&t.str.trim()).map(t=>({s:t.str,x:t.transform[4],y:vp.height-t.transform[5],w:t.width,h:Math.abs(t.transform[3])||t.height||0}));
+    chars+=items.reduce((a,t)=>a+t.s.length,0);pgs.push({W:vp.width,H:vp.height,items,pg})}
+  if(!force&&chars>=15*pdf.numPages)return{pages:pgs,method:'টেক্সট',n:pdf.numPages};
+  const cv=[];for(const P of pgs){impSt('🖼 OCR-এর জন্য পৃষ্ঠা তৈরি হচ্ছে…');const vp=P.pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await P.pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;cv.push({canvas:c,sc,W:P.W,H:P.H})}
+  return{pages:await impOcr(cv),method:'OCR (স্ক্যান করা PDF)',n:pdf.numPages};
+}
+async function impOcr(cv){
+  await impNeedTess();const w=await Tesseract.createWorker('ben+eng',1,{logger:m=>{if(m.status)impSt('🔎 OCR: '+esc(m.status)+' '+Math.round((m.progress||0)*100)+'% (প্রথমবার ভাষার ডেটা নামাতে সময় লাগে)')}}),out=[];
+  try{for(const c of cv){const {data}=await w.recognize(c.canvas),ws=data.words||(data.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>(p.lines||[]).flatMap(l=>l.words||[])));
+    out.push({W:c.W,H:c.H,items:ws.filter(x=>x.text&&x.text.trim()).map(x=>({s:x.text,x:x.bbox.x0/c.sc,y:x.bbox.y1/c.sc,w:(x.bbox.x1-x.bbox.x0)/c.sc,h:(x.bbox.y1-x.bbox.y0)/c.sc,c:x.confidence}))})}}finally{await w.terminate()}
+  return out}
+function impOpen(){
+  imp=null;$('impBox').style.display='block';document.body.style.overflow='hidden';
+  $('impBody').innerHTML='<div class="box"><p><b>ধাপ ১: PDF থেকে তথ্য পড়া ও প্রিভিউ।</b> এই ধাপে স্টক বা ক্রয় এন্ট্রি <u>কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div id="impRes"></div>';
+}
+function impClose(){$('impBox').style.display='none';document.body.style.overflow='';imp=null}
+async function impPick(inp){
+  const f=inp.files[0];if(!f)return;$('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
+  try{const r=await impRead(f,$('impForce').checked),pr=impParse(r.pages);
+    const cf=r.pages.flatMap(P=>P.items.map(t=>t.c).filter(c=>c!==undefined));const lowc=cf.length&&cf.reduce((a,b)=>a+b,0)/cf.length<70;
+    imp={file:f.name,method:r.method,pages:r.pages.length,panels:pr.panels,M:pr.M,rows:pr.rows,warn:pr.warn.slice()};if(lowc)imp.warn.push('OCR-এর নিশ্চয়তা কম — নাম ও সংখ্যা ভালো করে মিলিয়ে নিন');
+    impSt('✔ পড়া শেষ ('+esc(r.method)+')');impRender();
+  }catch(e){impSt('<span class="wn">❌ '+esc(e.message||e)+'</span>')}
+  inp.value='';
+}
+function impRender(){
+  const M=imp.M;
+  $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📋 পড়া তথ্য (ঠিক করে নিতে পারবেন)</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="imp_sup" value="'+esc(M.supplier)+'" oninput="imp.M.supplier=this.value;impSum()"></div><div><label>অর্ডার / ইনভয়েস নম্বর</label><input id="imp_inv" value="'+esc(M.inv)+'" oninput="imp.M.inv=this.value;impSum()"></div><div><label>তারিখ'+(M.dateRaw?' (PDF-তে: '+esc(M.dateRaw)+')':'')+'</label><input id="imp_date" type="date" value="'+esc(M.date)+'" oninput="imp.M.date=this.value;impSum()"></div></div><div class="note" style="margin-top:6px">ফাইল: '+esc(imp.file)+' · '+imp.pages+' পৃষ্ঠা'+(imp.panels!==imp.pages?' ('+imp.panels+'টি অংশ পড়া হয়েছে)':'')+' · পদ্ধতি: '+esc(imp.method)+'</div></div>'
+   +'<div class="box imp" style="margin-top:12px"><h3>🧾 পণ্যের তালিকা</h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th>#</th><th>পণ্যের নাম</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট দাম</th><th>যাচাই</th><th></th></tr></thead><tbody id="impRows"></tbody></table></div><div class="actions"><button class="sm" onclick="impAdd()">➕ সারি যোগ</button><button class="sm" onclick="impFixAll()">🔁 সব সারির মোট = পরিমাণ × দাম</button></div></div><div id="impSum"></div>';
+  impRows();impSum();
+}
+function impRows(){$('impRows').innerHTML=imp.rows.map((r,i)=>'<tr id="ir'+i+'"><td>'+(i+1)+'</td><td><input value="'+esc(r.n)+'" oninput="impEdit('+i+',\'n\',this.value)" style="min-width:200px"></td><td><input type="number" step="any" value="'+(r.q??'')+'" oninput="impEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" step="any" value="'+(r.u??'')+'" oninput="impEdit('+i+',\'u\',this.value)" style="width:96px"></td><td><input type="number" step="any" value="'+(r.t??'')+'" oninput="impEdit('+i+',\'t\',this.value)" style="width:104px"></td><td id="is'+i+'"></td><td><button class="sm danger" onclick="impDel('+i+')">✖</button></td></tr>').join('')||'<tr><td colspan="7" class="empty">কোনো পণ্য পড়া যায়নি — "সারি যোগ" দিয়ে হাতে লিখুন</td></tr>'}
+function impRowChk(r){const w=[];if(!r.n||!r.n.trim())w.push('নাম নেই');if(r.q===null||!(r.q>0))w.push('পরিমাণ পড়া যায়নি');else if(!Number.isInteger(r.q))w.push('পরিমাণ পূর্ণসংখ্যা নয়');if(r.u===null)w.push('একক দাম পড়া যায়নি');if(r.t===null)w.push('মোট দাম পড়া যায়নি');
+  if(r.q>0&&r.u!==null&&r.t!==null&&Math.abs(r.q*r.u-r.t)>0.51+0.001*Math.abs(r.t))w.push('পরিমাণ × দাম = '+money(r2(r.q*r.u))+', কিন্তু মোট '+money(r.t));if(r.derived&&r.u!==null)w.push('একক দাম মোট ÷ পরিমাণ থেকে হিসাব করা');return w}
+function impEdit(i,k,v){const r=imp.rows[i];r[k]=k==='n'?v:(v===''?null:+v);if(k!=='n')r.derived=false;impSum()}
+function impDel(i){imp.rows.splice(i,1);impRows();impSum()}
+function impAdd(){imp.rows.push({n:'',q:null,u:null,t:null});impRows();impSum()}
+function impFixAll(){imp.rows.forEach(r=>{if(r.q>0&&r.u!==null)r.t=r2(r.q*r.u)});impRows();impSum()}
+function impSum(){
+  const R=imp.rows,M=imp.M,W=[...imp.warn];let bad=0;
+  R.forEach((r,i)=>{const w=impRowChk(r),e=$('is'+i);if(e)e.innerHTML=w.length?'<span class="wn" title="'+esc(w.join(' · '))+'">⚠ '+esc(w[0])+'</span>':'<span class="ok">✔</span>';const tr=$('ir'+i);if(tr)tr.className=w.length&&!(w.length===1&&r.derived)?'bad':'';if(w.length&&!(w.length===1&&r.derived)){bad++;w.forEach(x=>{if(!/হিসাব করা/.test(x))W.push('সারি '+(i+1)+(r.n?' ('+r.n.slice(0,24)+')':'')+': '+x)})}});
+  const sq=r2(R.reduce((a,r)=>a+(r.q||0),0)),sa=r2(R.reduce((a,r)=>a+(r.t||0),0)),sc=r2(R.reduce((a,r)=>a+((r.q||0)*(r.u||0)),0));
+  if(!imp.M.supplier.trim())W.push('সাপ্লায়ারের নাম পড়া যায়নি');if(!imp.M.inv.trim())W.push('অর্ডার/ইনভয়েস নম্বর পড়া যায়নি');if(!imp.M.date)W.push('তারিখ পড়া যায়নি');
+  const names={};R.forEach((r,i)=>{const k=(r.n||'').trim().toLowerCase();if(k){if(names[k]!==undefined)W.push('সারি '+(i+1)+' ও '+(names[k]+1)+': একই নাম ("'+r.n.slice(0,24)+'")');else names[k]=i}});
+  const cmp=(lab,pdf,got,fm)=>pdf===null?'<tr><td>'+lab+'</td><td colspan="2" class="wn">PDF-এর মোট পাওয়া যায়নি — মেলানো যায়নি</td></tr>':'<tr><td>'+lab+'</td><td>PDF: <b>'+fm(pdf)+'</b></td><td>পড়া: <b>'+fm(got)+'</b> '+(Math.abs(pdf-got)<=0.51?'<span class="ok">✔ মিলেছে</span>':'<span class="wn">⚠ পার্থক্য '+fm(r2(got-pdf))+'</span>')+'</td></tr>';
+  if(M.pdfQty!==null&&Math.abs(M.pdfQty-sq)>0.51)W.push('মোট পরিমাণ মেলেনি (PDF '+M.pdfQty+', পড়া '+sq+')');if(M.pdfAmt!==null&&Math.abs(M.pdfAmt-sa)>0.51)W.push('মোট টাকা মেলেনি (PDF '+money(M.pdfAmt)+', পড়া '+money(sa)+')');
+  if(M.pdfQty===null&&M.pdfAmt===null)W.push('PDF-এর মোট পরিমাণ/মোট টাকা পড়া যায়নি, তাই হিসাব মেলানো গেল না');
+  $('impSum').innerHTML='<div class="box imp" style="margin-top:12px"><h3>✅ হিসাব মিলানো</h3><table style="min-width:0"><tbody>'+cmp('মোট পরিমাণ',M.pdfQty,sq,x=>String(x))+cmp('মোট টাকা',M.pdfAmt,sa,money)+'<tr><td>পণ্যের সারি</td><td colspan="2"><b>'+R.length+'টি</b> · সমস্যাযুক্ত '+bad+'টি</td></tr>'+(Math.abs(sc-sa)>0.51?'<tr><td>পরিমাণ × দাম</td><td colspan="2"><b>'+money(sc)+'</b> <span class="wn">(মোট দামের যোগফল থেকে আলাদা)</span></td></tr>':'')+'</tbody></table></div>'
+   +'<div class="box imp" style="margin-top:12px;'+(W.length?'background:#fff6dd':'background:#e9f8f1')+'"><h3>'+(W.length?'⚠ সতর্কতা ('+W.length+')':'✔ কোনো সতর্কতা নেই')+'</h3>'+(W.length?'<ul style="margin:0;padding-left:18px;line-height:1.7;font-size:14px">'+W.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="note">সব তথ্য পড়া গেছে এবং হিসাব মিলেছে।</div>')+'</div>'
+   +'<div class="box" style="margin-top:12px"><p class="note">এটি শুধু প্রিভিউ। স্টক বা ক্রয় এন্ট্রি তৈরি করা হয়নি। পরের ধাপে এই তালিকা আগের পার্টসের সাথে মিলিয়ে (কোড, ক্যাটাগরি, বিক্রয় দাম যোগ করে) স্টকে ঢোকানো হবে।</p></div>';
 }
 
 /* ===================== Start ===================== */
