@@ -50,7 +50,7 @@ td.act{white-space:nowrap}td.act button{margin-right:4px}
 a.lnk{display:inline-block;padding:6px 10px;font-size:12px;border-radius:8px;background:#e7ebf2;color:#243149;font-weight:650;text-decoration:none}
 .dl{margin:4px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted);line-height:1.6}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:flex-end;justify-content:center}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:80;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
 .sheet{background:white;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px;max-height:92vh;overflow:auto}
 #toast{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:var(--navy);color:white;padding:10px 12px 10px 16px;border-radius:12px;align-items:center;gap:12px;max-width:94vw;box-shadow:0 6px 20px #0005;font-size:14px}
@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </div><div style="margin-top:10px"><label>পার্টসের ছবি (ঐচ্ছিক)</label><div class="photoRow"><img id="pPhotoPrev" class="thumb" style="display:none" alt=""><label class="filebtn">📷 ছবি তুলুন / বাছাই করুন<input id="pPhoto" type="file" accept="image/*" style="display:none" onchange="pickPhoto(this)"></label><button class="sm danger" id="pPhotoDel" style="display:none" onclick="clearPhoto()">ছবি সরান</button></div></div><div class="actions"><button class="primary" onclick="addPart()">ছবিসহ পার্টস সংরক্ষণ</button></div></div>
 <div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">পার্টস তালিকা</h2><input id="partSearch" placeholder="নাম বা কোড দিয়ে খুঁজুন" oninput="renderParts()"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanBarcode(c=>{partSearch.value=c;renderParts()})">📷 স্ক্যান</button><select id="partCatFilter" onchange="renderParts()"></select></div><div class="tablewrap"><table><thead><tr><th>ছবি</th><th>নাম</th><th>কোড</th><th>ক্যাটাগরি</th><th>স্টক</th><th>গড় ক্রয়মূল্য</th><th>বিক্রয়মূল্য</th><th>লাভ % (দাম বনাম গড় ক্রয়)</th><th>অ্যাকশন</th></tr></thead><tbody id="partsBody"></tbody></table></div></div>
 </section>
-<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="actions" style="margin:0 0 12px"><button class="gold" onclick="impOpen()">📄 PDF থেকে স্টক যোগ</button><button class="primary" onclick="impOpenText()">✍️ লিখে তালিকা থেকে যোগ</button></div><div class="grid">
+<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="actions" style="margin:0 0 12px"><button class="gold" onclick="impOpen()">📄 PDF থেকে স্টক যোগ</button><button class="primary" onclick="impOpenText()">✍️ লিখে তালিকা থেকে যোগ</button><button onclick="bcOpen()">🧺 এক বিলে অনেক মাল কেনা</button></div><div class="grid">
 <div><label>পার্টস</label><input id="buyPartS" placeholder="পার্টস খুঁজুন (নাম বা কোড)" oninput="partSearch('buyPart')" onkeydown="if(event.key==='Enter'){event.preventDefault();partPick('buyPart')}" style="margin-bottom:6px"><select id="buyPart"></select><div class="row" style="margin-top:6px"><input id="buyCode" placeholder="কোড লিখুন / স্ক্যান করুন" onkeydown="if(event.key==='Enter'){event.preventDefault();pickByCode('buyPart','buyCode')}"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanTo('buyPart','buyCode')">📷 স্ক্যান</button></div></div><div><label>পরিমাণ</label><input id="buyQty" type="number" min="1" value="1"></div>
 <div><label>প্রতি পিস ক্রয়মূল্য (৳)</label><input id="buyCost" type="number" min="0" step=".01"></div><div><label>সাপ্লায়ার (ঐচ্ছিক)</label><input id="supplier" placeholder="সাপ্লায়ারের নাম"></div><div><label>সাপ্লায়ারের ফোন নম্বর (ঐচ্ছিক)</label><input id="supplierPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো পরিশোধ)</label><input id="buyPaid" type="number" min="0" step=".01" placeholder="পুরো"></div>
 </div><div class="actions"><button class="primary" onclick="purchase()">ক্রয় সংরক্ষণ ও স্টক বাড়ান</button></div><p class="note">প্রতিটি ক্রয় আলাদা ব্যাচ হিসেবে সংরক্ষিত হবে। বিক্রির সময় আগে কেনা স্টক আগে কমবে (FIFO পদ্ধতি)।</p></div>
@@ -141,7 +141,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <footer>JS Motors · আপনার ব্যবসার হিসাব, এক জায়গায়</footer>
 </div>
 
-<div id="impBox" style="display:none;position:fixed;inset:0;z-index:70;background:#f3f5f8;overflow:auto"><div style="background:#101d35;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2"><b style="flex:1">📄 PDF to Stock – Smart Import</b><button class="sm" onclick="impClose()">✖ বন্ধ</button></div><div style="max-width:960px;margin:auto;padding:14px" id="impBody"></div></div>
+<div id="impBox" style="display:none;position:fixed;inset:0;z-index:70;background:#f3f5f8;overflow:auto"><div style="background:#101d35;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2"><b style="flex:1">📥 স্টক যোগ</b><button class="sm" onclick="impClose()">✖ বন্ধ</button></div><div style="max-width:960px;margin:auto;padding:14px" id="impBody"></div></div>
 <div class="modal" id="modal"><div class="sheet"><h2 id="mTitle"></h2><div id="mBody"></div><div class="actions"><button class="primary" id="mSave">সংরক্ষণ</button><button id="mCancel" onclick="closeModal()">বাতিল</button></div></div></div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="gold" onclick="undo()">↩ Undo</button></div>
 
@@ -1173,7 +1173,7 @@ function impOpen(){
   imp=null;$('impBox').style.display='block';document.body.style.overflow='hidden';
   $('impBody').innerHTML='<div class="box"><p><b>PDF থেকে তথ্য পড়ে স্টকে যোগ।</b> প্রিভিউ ও মিলানোর পর আপনি <u>নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div id="impRes"></div>';
 }
-function impClose(){$('impBox').style.display='none';document.body.style.overflow='';imp=null}
+function impClose(){$('impBox').style.display='none';document.body.style.overflow='';imp=null;bc=null}
 async function impPick(inp){
   const f=inp.files[0];if(!f)return;$('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
   try{const r=await impRead(f,$('impForce').checked),pr=impParse(r.pages);
@@ -1281,6 +1281,46 @@ function impCommit(){
     const src=imp.text?'লেখা তালিকা':'PDF ('+imp.file+')';
     return{type:'buy',action:'add',text:src+' থেকে ক্রয় যোগ'+(sup?': '+sup:'')+' — '+L.length+'টি পণ্য',details:[(tag?tag+' · ':'')+'মোট '+money(total)+(pd!==-1?', পরিশোধ '+money(pd)+', বাকি '+money(r2(total-pd)):', পুরো পরিশোধ'),'নতুন পার্টস: '+(addedNames.join(', ')||'নেই')],toast:'✔ '+L.length+'টি পণ্য স্টকে যোগ হয়েছে ('+money(total)+')'}});
   if(ok){impClose();go('parts')}
+}
+
+
+/* ===================== এক বিলে অনেক মাল কেনা (আগের মালে) ===================== */
+let bc=null;
+function bcSup(){const m=new Map();[...db.purchases].sort(byTs).forEach(x=>{const n=(x.supplier||'').trim();if(!n)return;const k=n.toLowerCase(),c=m.get(k);if(!c)m.set(k,{name:n,phone:x.sphone||''});else if(!c.phone&&x.sphone)c.phone=x.sphone});return [...m.values()]}
+function bcLast(pid,sup){const L=[...db.purchases].sort(byTs).filter(x=>x.pid===pid),k=(sup||'').trim().toLowerCase();return (k&&L.find(x=>(x.supplier||'').trim().toLowerCase()===k))||L[0]||null}
+function bcOpen(){
+  if(!db.parts.length)return alert('আগে পার্টস যোগ করুন');
+  bc={rows:[]};$('impBox').style.display='block';document.body.style.overflow='hidden';
+  $('impBody').innerHTML='<div class="box imp"><h3>🧺 এক বিলে অনেক মাল কেনা</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="bc_sup" list="bcSupList" autocomplete="off" oninput="bcSupIn()" placeholder="নাম লিখুন / আগের সাপ্লায়ার বাছুন"><datalist id="bcSupList">'+bcSup().map(c=>'<option value="'+esc(c.name)+'">'+esc(c.phone)+'</option>').join('')+'</datalist></div><div><label>ফোন (ঐচ্ছিক)</label><input id="bc_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="bc_paid" type="number" min="0" step=".01" oninput="bcSum()"></div></div></div>'
+   +'<div class="box imp" style="margin-top:12px"><h3>মাল বাছুন (ট্যাপ করলে বিলে উঠবে)</h3><div class="row"><input id="bc_q" placeholder="নাম/কোড খুঁজুন" oninput="bcList()"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanBarcode(bcScan)">📷 স্ক্যান</button></div><select id="bc_c" onchange="bcList()" style="margin-top:6px"><option value="">সব ক্যাটাগরি</option>'+catList().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select><div id="bc_list" style="max-height:260px;overflow:auto;margin-top:8px"></div><p class="note">নতুন মাল হলে "✍️ লিখে তালিকা" বা "PDF থেকে" ব্যবহার করুন।</p></div>'
+   +'<div class="box imp" style="margin-top:12px"><h3>🧾 বিলের তালিকা</h3><div class="tablewrap"><table style="min-width:560px"><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট</th><th></th></tr></thead><tbody id="bc_rows"></tbody></table></div><div id="bc_sum" style="margin-top:8px;font-weight:700"></div><div class="actions"><button class="gold" onclick="bcCommit()">✅ নিশ্চিত করুন ও স্টকে যোগ করুন</button></div></div>';
+  bcList();bcRows();
+}
+function bcSupIn(){const c=bcSup().find(x=>x.name.toLowerCase()===$('bc_sup').value.trim().toLowerCase());if(c&&c.phone&&!$('bc_ph').value)$('bc_ph').value=c.phone}
+function bcList(){const q=($('bc_q').value||'').trim().toLowerCase(),c=$('bc_c').value,L=db.parts.filter(p=>(!c||p.cat===c)&&(p.name+' '+p.code).toLowerCase().includes(q)),sup=$('bc_sup').value;
+  $('bc_list').innerHTML=L.slice(0,60).map(p=>{const l=bcLast(p.id,sup);return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="bcAdd(\''+esc(p.id)+'\')"><div style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><div class="note">'+esc(p.code)+(p.code?' · ':'')+'স্টক '+stock(p)+(l?' · শেষ কেনা '+money(l.cost):'')+'</div></div><span class="btnlike" style="color:#16845b;font-weight:700">+ যোগ</span></div>'}).join('')+(L.length>60?'<div class="note" style="padding:8px">আরও '+(L.length-60)+'টি আছে — খুঁজে সীমিত করুন</div>':'')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>'}
+function bcAdd(pid){const r=bc.rows.find(x=>x.pid===pid);if(r)r.q++;else{const p=part(pid),l=bcLast(pid,$('bc_sup').value);bc.rows.push({pid,q:1,u:l?l.cost:r2(avgCost(p)||0),last:l?l.cost:null})}bcRows();const e=$('bc_rows');e&&e.lastElementChild&&e.lastElementChild.scrollIntoView({block:'nearest'})}
+function bcScan(code){const p=findByCode(code);if(!p)return alert('"'+code+'" কোডের পার্টস নেই');bcAdd(p.id)}
+function bcRows(){$('bc_rows').innerHTML=bc.rows.map((r,i)=>{const p=part(r.pid);return '<tr><td>'+esc(p.name)+'<div class="note">স্টক '+stock(p)+(r.last!==null?' · শেষ কেনা '+money(r.last):' · আগে কেনা নেই')+'<span id="bh'+i+'"></span></div></td><td><input type="number" min="1" step="1" value="'+r.q+'" oninput="bcEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" min="0" step="any" value="'+r.u+'" oninput="bcEdit('+i+',\'u\',this.value)" style="width:100px"></td><td id="bt'+i+'"></td><td><button class="sm danger" onclick="bcDel('+i+')">✖</button></td></tr>'}).join('')||'<tr><td colspan="5" class="empty">ওপর থেকে মাল বাছুন</td></tr>';bcSum()}
+function bcEdit(i,k,v){bc.rows[i][k]=v===''?null:+v;bcSum()}
+function bcDel(i){bc.rows.splice(i,1);bcRows()}
+function bcSum(){let tot=0;bc.rows.forEach((r,i)=>{const t=r2((r.q||0)*(r.u||0));tot+=t;const e=$('bt'+i);if(e)e.textContent=money(t);const h=$('bh'+i);if(h){const d=r.last>0&&r.u>0?Math.round((r.u-r.last)/r.last*100):0;h.innerHTML=d>=5?' <span class="wn">⚠ শেষ কেনার চেয়ে '+d+'% বেশি</span>':(d<=-5?' <span class="ok">✔ শেষ কেনার চেয়ে '+(-d)+'% কম</span>':'')}});
+  tot=r2(tot);const pv=$('bc_paid')?$('bc_paid').value:'',due=pv===''?0:r2(tot-(+pv||0));$('bc_sum').innerHTML='মোট বিল: '+money(tot)+' ('+bc.rows.length+'টি পণ্য)'+(pv!==''&&due>0?' · <span class="wn">বাকি '+money(due)+'</span>':'')}
+function bcCommit(){
+  const sup=$('bc_sup').value.trim(),sph=$('bc_ph').value.trim();
+  if(!bc.rows.length)return alert('বিলে কোনো মাল নেই');
+  if(badPhone(sph))return alert('সাপ্লায়ারের ফোন নম্বর সঠিক নয়');
+  for(let i=0;i<bc.rows.length;i++){const r=bc.rows[i],n=part(r.pid).name;if(!(r.q>=1)||!Number.isInteger(r.q))return alert('সারি '+(i+1)+' ('+n+'): পরিমাণ ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে');if(r.u===null||!(r.u>=0))return alert('সারি '+(i+1)+' ('+n+'): একক দাম ঠিক নেই')}
+  const total=r2(bc.rows.reduce((a,r)=>a+r.q*r.u,0));let pd=$('bc_paid').value===''?-1:+$('bc_paid').value;
+  if(pd!==-1&&(!(pd>=0)||pd>total+1e-9))return alert('পরিশোধ টাকা ঠিক নয় (মোট '+money(total)+'-এর বেশি হতে পারে না)');
+  if(!sup&&!confirm('সাপ্লায়ারের নাম নেই। তবু যোগ করবেন?'))return;
+  if(!confirm(bc.rows.length+'টি পণ্যের ক্রয় ('+money(total)+') যোগ হবে'+(sup?'\nসাপ্লায়ার: '+sup:'')+(pd===-1?'\nপরিশোধ: পুরো':'\nপরিশোধ '+money(pd)+', বাকি '+money(r2(total-pd)))+'\n\nনিশ্চিত?'))return;
+  const rows=bc.rows.map(r=>({...r}));
+  const ok=apply(d=>{let left=pd===-1?Infinity:pd;
+    rows.forEach(r=>{const pt=d.parts.find(p=>p.id===r.pid),tot=r2(r.q*r.u),pay=left===Infinity?tot:Math.min(tot,left);if(left!==Infinity)left-=pay;
+      d.purchases.unshift({id:uid(),ts:nextTs(),date:today(),pid:r.pid,name:pt.name,qty:r.q,cost:r.u,total:tot,supplier:sup,sphone:sph,paid:pd===-1||pay>=tot-1e-9?-1:pay})});
+    return{type:'buy',action:'add',text:'এক বিলে ক্রয়'+(sup?': '+sup:'')+' — '+rows.length+'টি পণ্য',details:['মোট '+money(total)+(pd!==-1?', পরিশোধ '+money(pd)+', বাকি '+money(r2(total-pd)):', পুরো পরিশোধ'),rows.map(r=>part(r.pid).name+' × '+r.q).join(', ').slice(0,200)],toast:'✔ '+rows.length+'টি পণ্য স্টকে যোগ হয়েছে ('+money(total)+')'}});
+  if(ok){impClose();go('buy')}
 }
 
 /* ===================== Start ===================== */
