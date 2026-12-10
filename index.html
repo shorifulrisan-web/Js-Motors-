@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </div><div style="margin-top:10px"><label>পার্টসের ছবি (ঐচ্ছিক)</label><div class="photoRow"><img id="pPhotoPrev" class="thumb" style="display:none" alt=""><label class="filebtn">📷 ছবি তুলুন / বাছাই করুন<input id="pPhoto" type="file" accept="image/*" style="display:none" onchange="pickPhoto(this)"></label><button class="sm danger" id="pPhotoDel" style="display:none" onclick="clearPhoto()">ছবি সরান</button></div></div><div class="actions"><button class="primary" onclick="addPart()">ছবিসহ পার্টস সংরক্ষণ</button></div></div>
 <div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">পার্টস তালিকা</h2><input id="partSearch" placeholder="নাম বা কোড দিয়ে খুঁজুন" oninput="renderParts()"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanBarcode(c=>{partSearch.value=c;renderParts()})">📷 স্ক্যান</button><select id="partCatFilter" onchange="renderParts()"></select></div><div class="tablewrap"><table><thead><tr><th>ছবি</th><th>নাম</th><th>কোড</th><th>ক্যাটাগরি</th><th>স্টক</th><th>গড় ক্রয়মূল্য</th><th>বিক্রয়মূল্য</th><th>লাভ % (দাম বনাম গড় ক্রয়)</th><th>অ্যাকশন</th></tr></thead><tbody id="partsBody"></tbody></table></div></div>
 </section>
-<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="actions" style="margin:0 0 12px"><button class="gold" onclick="impOpen()">📄 PDF থেকে ইমপোর্ট (প্রিভিউ)</button></div><div class="grid">
+<section id="buy" class="panel"><div class="box"><h2>মাল ক্রয় এন্ট্রি</h2><div class="actions" style="margin:0 0 12px"><button class="gold" onclick="impOpen()">📄 PDF থেকে স্টক যোগ</button><button class="primary" onclick="impOpenText()">✍️ লিখে তালিকা থেকে যোগ</button></div><div class="grid">
 <div><label>পার্টস</label><input id="buyPartS" placeholder="পার্টস খুঁজুন (নাম বা কোড)" oninput="partSearch('buyPart')" onkeydown="if(event.key==='Enter'){event.preventDefault();partPick('buyPart')}" style="margin-bottom:6px"><select id="buyPart"></select><div class="row" style="margin-top:6px"><input id="buyCode" placeholder="কোড লিখুন / স্ক্যান করুন" onkeydown="if(event.key==='Enter'){event.preventDefault();pickByCode('buyPart','buyCode')}"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanTo('buyPart','buyCode')">📷 স্ক্যান</button></div></div><div><label>পরিমাণ</label><input id="buyQty" type="number" min="1" value="1"></div>
 <div><label>প্রতি পিস ক্রয়মূল্য (৳)</label><input id="buyCost" type="number" min="0" step=".01"></div><div><label>সাপ্লায়ার (ঐচ্ছিক)</label><input id="supplier" placeholder="সাপ্লায়ারের নাম"></div><div><label>সাপ্লায়ারের ফোন নম্বর (ঐচ্ছিক)</label><input id="supplierPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো পরিশোধ)</label><input id="buyPaid" type="number" min="0" step=".01" placeholder="পুরো"></div>
 </div><div class="actions"><button class="primary" onclick="purchase()">ক্রয় সংরক্ষণ ও স্টক বাড়ান</button></div><p class="note">প্রতিটি ক্রয় আলাদা ব্যাচ হিসেবে সংরক্ষিত হবে। বিক্রির সময় আগে কেনা স্টক আগে কমবে (FIFO পদ্ধতি)।</p></div>
@@ -1171,7 +1171,7 @@ async function impOcr(cv){
   return out}
 function impOpen(){
   imp=null;$('impBox').style.display='block';document.body.style.overflow='hidden';
-  $('impBody').innerHTML='<div class="box"><p><b>ধাপ ১: PDF থেকে তথ্য পড়া ও প্রিভিউ।</b> এই ধাপে স্টক বা ক্রয় এন্ট্রি <u>কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div id="impRes"></div>';
+  $('impBody').innerHTML='<div class="box"><p><b>PDF থেকে তথ্য পড়ে স্টকে যোগ।</b> প্রিভিউ ও মিলানোর পর আপনি <u>নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div id="impRes"></div>';
 }
 function impClose(){$('impBox').style.display='none';document.body.style.overflow='';imp=null}
 async function impPick(inp){
@@ -1186,7 +1186,7 @@ async function impPick(inp){
 function impRender(){
   const M=imp.M;
   $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📋 পড়া তথ্য (ঠিক করে নিতে পারবেন)</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="imp_sup" value="'+esc(M.supplier)+'" oninput="imp.M.supplier=this.value;impSum()"></div><div><label>অর্ডার / ইনভয়েস নম্বর</label><input id="imp_inv" value="'+esc(M.inv)+'" oninput="imp.M.inv=this.value;impSum()"></div><div><label>তারিখ'+(M.dateRaw?' (PDF-তে: '+esc(M.dateRaw)+')':'')+'</label><input id="imp_date" type="date" value="'+esc(M.date)+'" oninput="imp.M.date=this.value;impSum()"></div></div><div class="note" style="margin-top:6px">ফাইল: '+esc(imp.file)+' · '+imp.pages+' পৃষ্ঠা'+(imp.panels!==imp.pages?' ('+imp.panels+'টি অংশ পড়া হয়েছে)':'')+' · পদ্ধতি: '+esc(imp.method)+'</div></div>'
-   +'<div class="box imp" style="margin-top:12px"><h3>🧾 পণ্যের তালিকা</h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th>#</th><th>পণ্যের নাম</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট দাম</th><th>যাচাই</th><th></th></tr></thead><tbody id="impRows"></tbody></table></div><div class="actions"><button class="sm" onclick="impAdd()">➕ সারি যোগ</button><button class="sm" onclick="impFixAll()">🔁 সব সারির মোট = পরিমাণ × দাম</button></div></div><div id="impSum"></div>';
+   +'<div class="box imp" style="margin-top:12px"><h3>🧾 পণ্যের তালিকা</h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th>#</th><th>পণ্যের নাম</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট দাম</th><th>যাচাই</th><th></th></tr></thead><tbody id="impRows"></tbody></table></div><div class="actions"><button class="sm" onclick="impAdd()">➕ সারি যোগ</button><button class="sm" onclick="impFixAll()">🔁 সব সারির মোট = পরিমাণ × দাম</button></div></div><div id="impSum"></div><div id="impPlan"></div>';
   impRows();impSum();
 }
 function impRows(){$('impRows').innerHTML=imp.rows.map((r,i)=>'<tr id="ir'+i+'"><td>'+(i+1)+'</td><td><input value="'+esc(r.n)+'" oninput="impEdit('+i+',\'n\',this.value)" style="min-width:200px"></td><td><input type="number" step="any" value="'+(r.q??'')+'" oninput="impEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" step="any" value="'+(r.u??'')+'" oninput="impEdit('+i+',\'u\',this.value)" style="width:96px"></td><td><input type="number" step="any" value="'+(r.t??'')+'" oninput="impEdit('+i+',\'t\',this.value)" style="width:104px"></td><td id="is'+i+'"></td><td><button class="sm danger" onclick="impDel('+i+')">✖</button></td></tr>').join('')||'<tr><td colspan="7" class="empty">কোনো পণ্য পড়া যায়নি — "সারি যোগ" দিয়ে হাতে লিখুন</td></tr>'}
@@ -1200,14 +1200,87 @@ function impSum(){
   const R=imp.rows,M=imp.M,W=[...imp.warn];let bad=0;
   R.forEach((r,i)=>{const w=impRowChk(r),e=$('is'+i);if(e)e.innerHTML=w.length?'<span class="wn" title="'+esc(w.join(' · '))+'">⚠ '+esc(w[0])+'</span>':'<span class="ok">✔</span>';const tr=$('ir'+i);if(tr)tr.className=w.length&&!(w.length===1&&r.derived)?'bad':'';if(w.length&&!(w.length===1&&r.derived)){bad++;w.forEach(x=>{if(!/হিসাব করা/.test(x))W.push('সারি '+(i+1)+(r.n?' ('+r.n.slice(0,24)+')':'')+': '+x)})}});
   const sq=r2(R.reduce((a,r)=>a+(r.q||0),0)),sa=r2(R.reduce((a,r)=>a+(r.t||0),0)),sc=r2(R.reduce((a,r)=>a+((r.q||0)*(r.u||0)),0));
-  if(!imp.M.supplier.trim())W.push('সাপ্লায়ারের নাম পড়া যায়নি');if(!imp.M.inv.trim())W.push('অর্ডার/ইনভয়েস নম্বর পড়া যায়নি');if(!imp.M.date)W.push('তারিখ পড়া যায়নি');
+  if(!imp.M.supplier.trim())W.push('সাপ্লায়ারের নাম পড়া যায়নি');if(!imp.text&&!imp.M.inv.trim())W.push('অর্ডার/ইনভয়েস নম্বর পড়া যায়নি');if(!imp.M.date)W.push('তারিখ পড়া যায়নি');
   const names={};R.forEach((r,i)=>{const k=(r.n||'').trim().toLowerCase();if(k){if(names[k]!==undefined)W.push('সারি '+(i+1)+' ও '+(names[k]+1)+': একই নাম ("'+r.n.slice(0,24)+'")');else names[k]=i}});
   const cmp=(lab,pdf,got,fm)=>pdf===null?'<tr><td>'+lab+'</td><td colspan="2" class="wn">PDF-এর মোট পাওয়া যায়নি — মেলানো যায়নি</td></tr>':'<tr><td>'+lab+'</td><td>PDF: <b>'+fm(pdf)+'</b></td><td>পড়া: <b>'+fm(got)+'</b> '+(Math.abs(pdf-got)<=0.51?'<span class="ok">✔ মিলেছে</span>':'<span class="wn">⚠ পার্থক্য '+fm(r2(got-pdf))+'</span>')+'</td></tr>';
   if(M.pdfQty!==null&&Math.abs(M.pdfQty-sq)>0.51)W.push('মোট পরিমাণ মেলেনি (PDF '+M.pdfQty+', পড়া '+sq+')');if(M.pdfAmt!==null&&Math.abs(M.pdfAmt-sa)>0.51)W.push('মোট টাকা মেলেনি (PDF '+money(M.pdfAmt)+', পড়া '+money(sa)+')');
-  if(M.pdfQty===null&&M.pdfAmt===null)W.push('PDF-এর মোট পরিমাণ/মোট টাকা পড়া যায়নি, তাই হিসাব মেলানো গেল না');
+  if(!imp.text&&M.pdfQty===null&&M.pdfAmt===null)W.push('PDF-এর মোট পরিমাণ/মোট টাকা পড়া যায়নি, তাই হিসাব মেলানো গেল না');
   $('impSum').innerHTML='<div class="box imp" style="margin-top:12px"><h3>✅ হিসাব মিলানো</h3><table style="min-width:0"><tbody>'+cmp('মোট পরিমাণ',M.pdfQty,sq,x=>String(x))+cmp('মোট টাকা',M.pdfAmt,sa,money)+'<tr><td>পণ্যের সারি</td><td colspan="2"><b>'+R.length+'টি</b> · সমস্যাযুক্ত '+bad+'টি</td></tr>'+(Math.abs(sc-sa)>0.51?'<tr><td>পরিমাণ × দাম</td><td colspan="2"><b>'+money(sc)+'</b> <span class="wn">(মোট দামের যোগফল থেকে আলাদা)</span></td></tr>':'')+'</tbody></table></div>'
    +'<div class="box imp" style="margin-top:12px;'+(W.length?'background:#fff6dd':'background:#e9f8f1')+'"><h3>'+(W.length?'⚠ সতর্কতা ('+W.length+')':'✔ কোনো সতর্কতা নেই')+'</h3>'+(W.length?'<ul style="margin:0;padding-left:18px;line-height:1.7;font-size:14px">'+W.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="note">সব তথ্য পড়া গেছে এবং হিসাব মিলেছে।</div>')+'</div>'
-   +'<div class="box" style="margin-top:12px"><p class="note">এটি শুধু প্রিভিউ। স্টক বা ক্রয় এন্ট্রি তৈরি করা হয়নি। পরের ধাপে এই তালিকা আগের পার্টসের সাথে মিলিয়ে (কোড, ক্যাটাগরি, বিক্রয় দাম যোগ করে) স্টকে ঢোকানো হবে।</p></div>';
+   +'<div class="box" style="margin-top:12px"><p class="note">এখনো কিছু বদলানো হয়নি। তালিকা ঠিক হলে নিচের বোতামে আগের পার্টসের সাথে মিলিয়ে স্টকে যোগ করুন (সারি বদলালে আবার চাপুন)।</p><div class="actions"><button class="gold" onclick="impPlanOpen()">📥 স্টকে যোগের জন্য মিলান →</button></div></div>';
+}
+
+
+/* ===================== স্টকে যোগ: মিলানো ও নিশ্চিতকরণ (PDF ও লেখা তালিকা) ===================== */
+const impNorm=t=>bn2en(t||'').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g,'');
+function impOpenText(){
+  imp=null;$('impBox').style.display='block';document.body.style.overflow='hidden';
+  $('impBody').innerHTML='<div class="box"><p><b>লিখে তালিকা থেকে স্টক যোগ।</b> প্রতি লাইনে একটি মাল: <code>নাম, কেনা দাম, বিক্রয় দাম, পরিমাণ</code> (বিক্রয় দাম <code>250-320</code> বা একটি সংখ্যা)। ক্যাটাগরি বদলাতে নতুন লাইনে <code># ক্যাটাগরি</code> লিখুন।</p><label>সাপ্লায়ারের নাম</label><input id="tx_sup" placeholder="ঐচ্ছিক"><label>তালিকা</label><textarea id="tx_in" rows="9" style="width:100%;padding:11px;border:1px solid #d8dee8;border-radius:9px;font:inherit" placeholder="# বিয়ারিং\nNTN-6205, 180, 250-320, 10\nMRF-6311, 650, 850-950, 4"></textarea><div class="actions"><button class="primary" onclick="impTextGo()">প্রিভিউ দেখুন</button></div></div><div id="impRes"></div>';
+}
+const IMP_ALIAS={bearing:'বিয়ারিং',bearings:'বিয়ারিং',filter:'ফিল্টার',lubricant:'লুব্রিকেট',lubricants:'লুব্রিকেট',oil:'লুব্রিকেট',pipe:'পাইপ',tractor:'ট্রাক্টর',nipple:'নিপিল','seal kit':'ছিল কিট',sealkit:'ছিল কিট',wrench:'রেন্স'};
+function impCat(c){const k=c.toLowerCase().trim(),ex=catList().find(x=>x.toLowerCase()===k);return ex||IMP_ALIAS[k]||c}
+function impTextGo(){
+  const rows=[],bad=[];let cat='';
+  $('tx_in').value.split('\n').forEach((l0,ln)=>{const l=bn2en(l0).replace(/[–—]/g,'-').trim();if(!l)return;
+    const h=/^#\s*(.+)$/.exec(l);if(h){cat=impCat(h[1].trim());return}
+    let l2=l;if(/,\s*\d+,\d+\s+\d+\s*$/.test(l)){l2=l.replace(/(\d+),(\d+)(\s+\d+\s*)$/,'$1-$2,$3');bad.push('লাইন '+(ln+1)+': "'+RegExp.$1+','+RegExp.$2+'" কে বিক্রয় দামের সীমা ('+RegExp.$1+'–'+RegExp.$2+') ধরা হয়েছে — ঠিক না হলে বদলান')}
+    const m=/^(.*?)[\s,]+(\d[\d.]*)\s*,?\s*(\d[\d.]*(?:\s*-\s*\d[\d.]*)?)\s*,?\s*(\d+)\s*(?:,\s*([^\d,][^,]*))?$/.exec(l2);
+    if(!m||!m[1].trim()){bad.push('লাইন '+(ln+1)+': পড়া যায়নি — "'+l0.trim().slice(0,40)+'"');return}
+    const sv=m[3].split('-').map(x=>+x.trim()),sm=sv[0],sx=sv.length>1?sv[1]:sv[0];
+    rows.push({n:m[1].trim().replace(/\s+/g,' '),q:+m[4],u:+m[2],t:r2(+m[4]*+m[2]),sm:sm||'',sx:sx||'',cat,sup:(m[5]||'').trim()})});
+  if(!rows.length)return alert('কোনো সঠিক লাইন পাওয়া যায়নি');
+  imp={file:'লেখা তালিকা',text:true,method:'লেখা',pages:1,panels:1,M:{supplier:$('tx_sup').value.trim(),inv:'',date:new Date().toISOString().slice(0,10),dateRaw:'',pdfQty:null,pdfAmt:null},rows,warn:bad};
+  impRender();
+}
+function impPlanOpen(){
+  if(!imp.rows.length)return alert('কোনো সারি নেই');
+  const nrm=new Map(db.parts.map(p=>[impNorm(p.name),p.id]));
+  imp.plan=imp.rows.map(r=>{const k=impNorm(r.n);let pid=nrm.get(k)||'',hint='';if(!pid&&k.length>=5){const c=db.parts.filter(p=>{const z=impNorm(p.name);return z.includes(k)||k.includes(z)});if(c.length)hint=c[0].name}return{inc:true,pid,hint}});
+  const opts=db.parts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.code?' ('+esc(p.code)+')':'')+'</option>').join('');
+  $('impPlan').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📥 স্টকে যোগ — মিলান</h3><div id="ppSum" class="note"></div>'
+   +'<div class="grid" style="margin-top:8px"><div><label>নতুন পার্টসের ক্যাটাগরি</label><select id="pp_cat" onchange="toggleCatNew(\'pp_cat\',\'pp_catn\')">'+catOpts(null)+'</select><input id="pp_catn" placeholder="নতুন ক্যাটাগরির নাম" style="display:none;margin-top:6px"></div><div><label>কম স্টক সতর্কতা (নতুনে)</label><input id="pp_min" type="number" min="0" value="3"></div><div><label>বিক্রয় দাম: কেনা দামের ওপর সর্বনিম্ন +%</label><input id="pp_p1" type="number" min="0" placeholder="ফাঁকা = সেট হবে না"></div><div><label>সর্বোচ্চ +%</label><input id="pp_p2" type="number" min="0" placeholder="ফাঁকা = সর্বনিম্নের সমান"></div><div><label>সাপ্লায়ারের ফোন (ঐচ্ছিক)</label><input id="pp_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="pp_paid" type="number" min="0" step=".01"></div></div>'
+   +'<div style="margin-top:10px">'+imp.rows.map((r,i)=>'<div id="pr'+i+'" style="padding:9px 0;border-top:1px solid var(--line)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin:0"><input type="checkbox" id="pc'+i+'" checked style="width:auto" onchange="imp.plan['+i+'].inc=this.checked;impPlanSum()"><b>'+esc(r.n)+'</b></label><div class="note">'+(r.q??'?')+' × '+money(r.u||0)+(r.sm?' · বিক্রয় '+r.sm+(r.sx&&r.sx!==r.sm?'–'+r.sx:''):'')+(r.cat?' · '+esc(r.cat):'')+'</div><select id="pm'+i+'" onchange="imp.plan['+i+'].pid=this.value;impPlanSum()" style="margin-top:4px"><option value="">➕ নতুন পার্টস বানান</option>'+opts+'</select><div class="note" id="ph'+i+'"></div></div>').join('')+'</div>'
+   +'<div class="actions"><button class="gold" onclick="impCommit()">✅ নিশ্চিত করুন ও স্টকে যোগ করুন</button></div></div>';
+  imp.plan.forEach((q,i)=>{$('pm'+i).value=q.pid});impPlanSum();$('impPlan').scrollIntoView({behavior:'smooth'});
+}
+function impPlanSum(){
+  let nw=0,old=0;imp.plan.forEach((q,i)=>{if(!q.inc)return;q.pid?old++:nw++;$('ph'+i).innerHTML=q.pid?'<span class="ok">✔ আগের মালে স্টক বাড়বে</span>':'<span class="wn">নতুন পার্টস হবে</span>'+(q.hint?' · <a href="#" onclick="impUse('+i+');return false">সম্ভাব্য মিল: '+esc(q.hint)+' — এটা ব্যবহার করুন</a>':'')});
+  $('ppSum').textContent='বাছা '+(nw+old)+'টি: আগের মালে '+old+'টি, নতুন পার্টস '+nw+'টি'}
+function impUse(i){const p=db.parts.find(x=>x.name===imp.plan[i].hint);if(p){imp.plan[i].pid=p.id;$('pm'+i).value=p.id;impPlanSum()}}
+function impCommit(){
+  const M=imp.M,sup=(M.supplier||'').trim(),sph=$('pp_ph').value.trim(),dcat=getCat('pp_cat','pp_catn'),dmin=Math.max(0,Math.floor(+$('pp_min').value||0)),p1=$('pp_p1').value,p2=$('pp_p2').value;
+  if(badPhone(sph))return alert('সাপ্লায়ারের ফোন নম্বর সঠিক নয়');
+  const L=[];
+  for(let i=0;i<imp.rows.length;i++){const r=imp.rows[i],q=imp.plan[i];if(!q.inc)continue;
+    if(!r.n||!r.n.trim())return alert('সারি '+(i+1)+': নাম নেই');
+    if(!(r.q>=1)||!Number.isInteger(r.q))return alert('সারি '+(i+1)+' ('+r.n+'): পরিমাণ ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে');
+    if(r.u===null||!(r.u>=0))return alert('সারি '+(i+1)+' ('+r.n+'): একক দাম ঠিক নেই');
+    L.push({r,pid:q.pid})}
+  if(!L.length)return alert('অন্তত একটি সারি বাছুন');
+  if(L.some(x=>!x.pid&&!x.r.cat)&&!dcat)return alert('নতুন পার্টসের ক্যাটাগরি বাছুন বা লিখুন');
+  const total=r2(L.reduce((a,x)=>a+x.r.q*x.r.u,0));let pd=$('pp_paid').value===''?-1:+$('pp_paid').value;
+  if(pd!==-1&&(!(pd>=0)||pd>total+1e-9))return alert('পরিশোধ টাকা ঠিক নয় (মোট '+money(total)+'-এর বেশি হতে পারে না)');
+  const tag=M.inv?'PDF#'+M.inv:'';
+  if(tag&&db.history.some(h=>{const z=(h.text+' '+(h.details||[]).join(' ')).toLowerCase();return z.includes(tag.toLowerCase())&&z.includes(sup.toLowerCase())})&&!confirm('এই ইনভয়েস ('+M.inv+') আগে একবার যোগ করা হয়েছে। আবার যোগ করলে স্টক দ্বিগুণ হবে। তবু করবেন?'))return;
+  const names=new Set(),nw=L.filter(x=>!x.pid&&(k=>!names.has(k)&&names.add(k))(impNorm(x.r.n))).length;
+  if(!sup&&!confirm('সাপ্লায়ারের নাম নেই। তবু যোগ করবেন?'))return;
+  if(!confirm(L.length+'টি পণ্যের ক্রয় ('+money(total)+') যোগ হবে:\n• আগের মালে স্টক বাড়বে: '+(L.length-L.filter(x=>!x.pid).length)+'টি\n• নতুন পার্টস তৈরি: '+nw+'টি\n'+(sup?'• সাপ্লায়ার: '+sup+'\n':'')+(pd===-1?'• পরিশোধ: পুরো\n':'• পরিশোধ: '+money(pd)+', বাকি '+money(r2(total-pd))+'\n')+'\nনিশ্চিত?'))return;
+  const dstr=M.date?new Date(M.date+'T12:00:00').toLocaleDateString('bn-BD'):today();
+  const pc=(c,pc1)=>{const n=v=>Math.round(v/(v>=100?5:1))*(v>=100?5:1);return pc1===''?0:n(c*(1+(+pc1)/100))};
+  const ok=apply(d=>{
+    const made={},addedNames=[],stockNames=[];let left=pd===-1?Infinity:pd;
+    L.forEach(x=>{const r=x.r;let pid=x.pid;
+      if(!pid){const key=impNorm(r.n),ex=d.parts.find(p=>impNorm(p.name)===key);
+        if(ex)pid=ex.id;else if(made[key])pid=made[key];else{
+          const cd=((/(\d{3,})\s*$/.exec(r.n)||[])[1])||'',dupc=cd&&d.parts.some(p=>String(p.code||'').trim().toLowerCase()===cd.toLowerCase());
+          let smin=r.sm?+r.sm:pc(r.u,p1),smax=r.sx?+r.sx:(p2!==''?pc(r.u,p2):smin);if(smin&&smax&&smin>smax)smax=smin;
+          const np={id:uid(),name:r.n.trim(),code:dupc?'':cd,cat:r.cat||dcat,min:dmin,price:0,smin:smin||0,smax:smax||0,batches:[]};d.parts.push(np);made[key]=np.id;pid=np.id;addedNames.push(np.name)}}
+      const pt=d.parts.find(p=>p.id===pid),tot=r2(r.q*r.u),pay=left===Infinity?tot:Math.min(tot,left);if(left!==Infinity)left-=pay;
+      d.purchases.unshift({id:uid(),ts:nextTs(),date:dstr,pid,name:pt.name,qty:r.q,cost:r.u,total:tot,supplier:sup||r.sup||'',sphone:sph,paid:pd===-1||pay>=tot-1e-9?-1:pay});
+      if(!x.pid)stockNames.push(pt.name)});
+    const src=imp.text?'লেখা তালিকা':'PDF ('+imp.file+')';
+    return{type:'buy',action:'add',text:src+' থেকে ক্রয় যোগ'+(sup?': '+sup:'')+' — '+L.length+'টি পণ্য',details:[(tag?tag+' · ':'')+'মোট '+money(total)+(pd!==-1?', পরিশোধ '+money(pd)+', বাকি '+money(r2(total-pd)):', পুরো পরিশোধ'),'নতুন পার্টস: '+(addedNames.join(', ')||'নেই')],toast:'✔ '+L.length+'টি পণ্য স্টকে যোগ হয়েছে ('+money(total)+')'}});
+  if(ok){impClose();go('parts')}
 }
 
 /* ===================== Start ===================== */

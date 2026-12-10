@@ -1,5 +1,5 @@
 // JS Motors offline cache. আপডেট দিলে নিচের VERSION নম্বর বাড়ান।
-const VERSION='jsm-v3-9',CDN_CACHE='jsm-cdn';
+const VERSION='jsm-v4-1',CDN_CACHE='jsm-cdn';
 const FILES=['./','./index.html','./stock.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./pdfjs-lib.js','./pdfjs-worker.js'];
 const CDN=['cdnjs.cloudflare.com','cdn.jsdelivr.net','tessdata.projectnaptha.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
