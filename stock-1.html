@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35"><title>JS Motors – স্টক</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#101d35;--gold:#d6aa45;--bg:#f3f5f8;--ink:#172033;--muted:#6c7688;--line:#e4e8ef;--green:#16845b;--red:#c44848}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:40px}
+header{background:linear-gradient(120deg,#101d35,#1b3155);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header a,header button{color:#fff;background:#ffffff22;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}header b{flex:1;font-size:18px}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line)}
+input,select{width:100%;padding:12px;border:1px solid #d8dee8;border-radius:12px;font:inherit;background:#fff}
+main{max-width:760px;margin:auto;padding:14px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #17203308}
+.hero{background:linear-gradient(135deg,#d96cf0,#8b6cf6);color:#fff;border:0;cursor:pointer}.hero small{opacity:.9}.hero b{display:block;font-size:34px;margin:4px 0}
+.k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.k span{background:#ffffff30;border-radius:8px;padding:3px 9px}
+.row{display:flex;align-items:center;gap:10px;cursor:pointer}.row .g{flex:1;min-width:0}.note{font-size:12px;color:var(--muted);line-height:1.6}
+.bar{height:7px;border-radius:6px;background:#edf1f6;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d96cf0,#4a7de8)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.chip{border:0;border-radius:20px;padding:8px 14px;background:#e7ebf2;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.chip.on{background:var(--navy);color:#fff}
+.it{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.it:last-child{border:0}.it img,.ph{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#edf1f6;display:flex;align-items:center;justify-content:center;flex:none}
+.r{text-align:right;white-space:nowrap}.red{color:var(--red)}.green{color:var(--green)}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:flex-end;justify-content:center}.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.big{width:100%;max-height:36vh;object-fit:contain;border-radius:10px;background:#f3f5f8;margin-bottom:8px}
+.back{background:none;border:0;color:#4a63d8;font:inherit;font-weight:650;padding:0 0 10px;cursor:pointer}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:18px}}
+</style></head><body>
+<header><a href="index.html">← অ্যাপ</a><b>📦 স্টক</b><button onclick="load()">🔄</button></header>
+<div class="sticky"><input id="q" type="search" placeholder="🔍 নাম, কোড, ব্র্যান্ড বা ক্যাটাগরি দিয়ে খুঁজুন" oninput="draw()"></div>
+<main id="app"></main>
+<div class="modal" id="m"><div class="sheet" id="ms"></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'৳'+(Math.round((+n||0)*100)/100).toLocaleString('en-IN');
+const rd=k=>{try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(_){return null}};
+let db={parts:[],purchases:[],sales:[]},photos={},P=[],view='home',open=false,sort='value',empty=false;
+const UB={KG:'কেজি',Piece:'পিস',Feet:'ফিট',Inch:'ইঞ্চি',Liter:'লিটার'},ul=u=>UB[u]||u||'পিস',r3=n=>{n=Math.round((+n||0)*1000)/1000;return n===0?0:n},qt=(q,u)=>r3(q)+' '+ul(u);
+const usum=a=>{const m={};a.forEach(x=>{m[x.u]=r3((m[x.u]||0)+x.qty)});return Object.keys(m).filter(u=>m[u]).map(u=>qt(m[u],u)).join(' + ')||'0'};
+/* Back: ক্যাটাগরি/তালিকা ও বিস্তারিত পেজ ধাপে ধাপে বন্ধ হবে */
+let lay=0;
+function pushL(){try{history.pushState({s:1},'');lay++}catch(_){}}
+function popL(){if(lay>0){try{history.back()}catch(_){lay--}}}
+window.addEventListener('popstate',()=>{if(lay>0)lay--;if($('m').classList.contains('show'))$('m').classList.remove('show');else if(view!=='home'){view='home';draw()}});
+function load(){
+  const d=rd('jsmotors_v2')||rd('jsmotors_v1');empty=!d||!Array.isArray(d.parts);
+  db=empty?{parts:[],purchases:[],sales:[]}:{parts:d.parts,purchases:d.purchases||[],sales:d.sales||[]};photos=rd('jsmotors_v2_photos')||{};
+  P=db.parts.map(p=>{const bs=p.batches||[],qty=r3(bs.reduce((a,b)=>a+b.qty,0)),val=bs.reduce((a,b)=>a+b.qty*b.cost,0),sp=+p.smin||+p.price||0;
+    return{p,id:String(p.id),name:p.name||'',code:p.code||'',cat:p.cat||'অন্যান্য',brand:p.brand||'',u:p.unit||'Piece',qty,val,avg:qty?val/qty:0,min:+p.min||0,lo:+p.smin||+p.price||0,hi:+p.smax||+p.smin||+p.price||0,sval:qty*sp}});
+  draw();
+}
+const rng=x=>x.lo?(x.hi&&x.hi!==x.lo?money(x.lo)+'–'+money(x.hi):money(x.lo)):'—';
+function row(x){return '<div class="it" data-a="d" data-i="'+esc(x.id)+'">'+(photos[x.id]?'<img src="'+photos[x.id]+'" alt="">':'<span class="ph">📦</span>')+'<div style="flex:1;min-width:0"><b>'+esc(x.name)+'</b><div class="note">'+esc(x.code)+(x.code?' · ':'')+esc(x.cat)+(x.brand?' · '+esc(x.brand):'')+'<br>কেনা গড় '+(x.qty?money(x.avg):'—')+' · বিক্রয় '+rng(x)+'</div></div><div class="r"><b class="'+(x.qty<=x.min?'red':'')+'">'+esc(qt(x.qty,x.u))+'</b><div class="note">'+money(x.val)+'</div></div></div>'}
+function list(arr){const s={value:(a,b)=>b.val-a.val,name:(a,b)=>a.name.localeCompare(b.name),qty:(a,b)=>a.qty-b.qty}[sort];return arr.slice().sort(s).map(row).join('')||'<div class="note" style="padding:14px;text-align:center">কোনো মাল পাওয়া যায়নি</div>'}
+function sortBar(){return '<select onchange="sort=this.value;draw()" style="margin-bottom:10px"><option value="value"'+(sort==='value'?' selected':'')+'>বেশি টাকার মাল আগে</option><option value="name"'+(sort==='name'?' selected':'')+'>নাম অনুযায়ী</option><option value="qty"'+(sort==='qty'?' selected':'')+'>কম স্টক আগে</option></select>'}
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),A=$('app');
+  if(empty){A.innerHTML='<div class="card">এই ব্রাউজারে এখনো কোনো ডেটা নেই। অ্যাপ (JS Motors) থেকে এই পেজ খুলুন, অথবা আগে অ্যাপে ডেটা রাখুন।</div>';return}
+  if(q){const r=P.filter(x=>(x.name+' '+x.code+' '+x.cat+' '+x.brand).toLowerCase().includes(q)),t=r.reduce((a,x)=>a+x.val,0);
+    A.innerHTML='<div class="note" style="margin-bottom:8px">'+r.length+'টি মাল পাওয়া গেছে · মোট '+money(t)+'</div><div class="card">'+sortBar()+list(r)+'</div>';return}
+  const tv=P.reduce((a,x)=>a+x.val,0),tq=usum(P),ts=P.reduce((a,x)=>a+x.sval,0),low=P.filter(x=>x.qty>0&&x.qty<=x.min),zero=P.filter(x=>x.qty<=0);
+  if(view==='home'){
+    const cm={};P.forEach(x=>{const c=cm[x.cat]||(cm[x.cat]={n:x.cat,items:0,qs:[],val:0});c.items++;c.qs.push(x);c.val+=x.val});const cats=Object.values(cm).sort((a,b)=>b.val-a.val),mx=Math.max(1,...cats.map(c=>c.val));
+    A.innerHTML='<div class="card hero" data-a="t"><small>মোট স্টকের মূল্য (ক্রয়মূল্যে)</small><b>'+money(tv)+'</b><div class="k"><span>'+P.length+'টি মাল</span><span>'+esc(tq)+'</span><span>বিক্রয়মূল্যে ≈ '+money(ts)+'</span></div><div class="note" style="color:#fff;margin-top:8px">'+(open?'▲ ক্যাটাগরি লুকান':'👆 ক্যাটাগরি অনুযায়ী দেখতে ট্যাপ করুন')+'</div></div>'
+     +(open?'<div class="card">'+cats.map(c=>'<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)" data-a="c" data-i="'+esc(c.n)+'"><div class="g"><b>'+esc(c.n)+'</b><div class="note">'+c.items+'টি মাল · '+esc(usum(c.qs))+'</div><div class="bar"><i style="width:'+Math.round(c.val/mx*100)+'%"></i></div></div><div class="r"><b>'+money(c.val)+'</b><div class="note">'+(tv?Math.round(c.val/tv*100):0)+'%</div></div></div>').join('')+'</div>':'')
+     +'<div class="chips"><button class="chip" data-a="v" data-i="low">⚠ কম স্টক ('+low.length+')</button><button class="chip" data-a="v" data-i="zero">স্টক নেই ('+zero.length+')</button><button class="chip" data-a="v" data-i="all">সব মাল ('+P.length+')</button></div>';
+  }else{
+    let arr,title;if(view==='low'){arr=low;title='⚠ কম স্টক'}else if(view==='zero'){arr=zero;title='স্টক নেই'}else if(view==='all'){arr=P;title='সব মাল'}else{const c=view.slice(2);arr=P.filter(x=>x.cat===c);title=c}
+    A.innerHTML='<button class="back" data-a="b">← ফিরে যান</button><div class="card"><b style="font-size:18px">'+esc(title)+'</b><div class="note">'+arr.length+'টি মাল · মোট '+money(arr.reduce((a,x)=>a+x.val,0))+'</div>'+(view.slice(0,2)==='c:'?'<button class="chip on" style="margin-top:10px;width:100%" data-a="n" data-i="'+esc(title)+'">➕ “'+esc(title)+'” ক্যাটাগরিতে নতুন পণ্য যোগ করুন</button>':'')+'</div><div class="card">'+sortBar()+list(arr)+'</div>';
+  }
+}
+function detail(id){
+  const x=P.find(z=>z.id===id);if(!x)return;
+  const pb=db.purchases.filter(t=>String(t.pid)===id).sort((a,b)=>b.ts-a.ts).slice(0,5),sl=db.sales.filter(t=>String(t.pid)===id).sort((a,b)=>b.ts-a.ts).slice(0,5);
+  $('ms').innerHTML=(photos[id]?'<img class="big" src="'+photos[id]+'" alt="">':'')+'<h2 style="margin:0">'+esc(x.name)+'</h2><div class="note">'+esc(x.code)+(x.code?' · ':'')+esc(x.cat)+(x.brand?' · ব্র্যান্ড: '+esc(x.brand):'')+' · একক: '+esc(ul(x.u))+'</div>'
+   +'<table style="margin-top:10px"><tr><td>স্টক</td><td class="r"><b class="'+(x.qty<=x.min?'red':'')+'">'+esc(qt(x.qty,x.u))+'</b> (সতর্কতা '+x.min+')</td></tr><tr><td>স্টকের মূল্য</td><td class="r"><b>'+money(x.val)+'</b></td></tr><tr><td>কেনা দাম (গড়)</td><td class="r">'+(x.qty?money(x.avg):'—')+'</td></tr><tr><td>বিক্রয় দাম (সর্বনিম্ন–সর্বোচ্চ)</td><td class="r"><b>'+rng(x)+'</b></td></tr>'+(x.p.price?'<tr><td>শেষ বিক্রয় দাম</td><td class="r">'+money(x.p.price)+'</td></tr>':'')+'</table>'
+   +'<h3 style="margin:14px 0 4px">স্টকের ব্যাচ (আগে কেনা আগে বিক্রি)</h3><table><tr><th>তারিখ</th><th>সাপ্লায়ার</th><th>বাকি</th><th>কেনা</th></tr>'+((x.p.batches||[]).map(b=>'<tr><td>'+esc(b.date||'')+'</td><td>'+esc(b.supplier||'')+'</td><td>'+esc(qt(b.qty,x.u))+'</td><td>'+money(b.cost)+'</td></tr>').join('')||'<tr><td colspan="4" class="note">স্টক নেই</td></tr>')+'</table>'
+   +'<h3 style="margin:14px 0 4px">শেষ কয়েকটি ক্রয়</h3><table>'+(pb.map(t=>'<tr><td>'+esc(t.date||'')+'</td><td>'+esc(qt(t.qty,x.u))+' × '+money(t.cost)+'</td><td>'+esc(t.supplier||'')+'</td></tr>').join('')||'<tr><td class="note">কোনো ক্রয় নেই</td></tr>')+'</table>'
+   +'<h3 style="margin:14px 0 4px">শেষ কয়েকটি বিক্রয়</h3><table>'+(sl.map(t=>'<tr><td>'+esc(t.date||'')+'</td><td>'+esc(qt(t.qty,x.u))+' × '+money(t.price)+'</td><td>'+esc(t.customer||'')+'</td></tr>').join('')||'<tr><td class="note">কোনো বিক্রয় নেই</td></tr>')+'</table>'
+   +'<button class="chip" style="width:100%;margin-top:14px" onclick="closeM()">বন্ধ করুন</button>';
+  $('m').classList.add('show');pushL();
+}
+function closeM(){if($('m').classList.contains('show')){$('m').classList.remove('show');popL()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t){const a=t.dataset.a,i=t.dataset.i;if(a==='t'){open=!open;draw()}else if(a==='c'){view='c:'+i;pushL();draw();scrollTo(0,0)}else if(a==='v'){view=i;pushL();draw();scrollTo(0,0)}else if(a==='b'){popL();if(!lay&&view!=='home'){view='home';draw()}}else if(a==='d')detail(i);else if(a==='n'){try{localStorage.setItem('jsmotors_addcat',i)}catch(_){}location.href='index.html'}return}if(e.target.id==='m')closeM()});
+window.addEventListener('focus',load);window.addEventListener('storage',load);load();
+</script></body></html>
