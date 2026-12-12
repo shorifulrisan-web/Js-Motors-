@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">টাকার হিসাব</h2><select id="cashPeriod" onchange="render()"><option value="all">সব সময়</option><option value="month">এই মাস</option><option value="today">আজ</option></select></div><div class="tablewrap"><table style="min-width:360px"><tbody id="cashSum"></tbody></table></div></div>
 <div class="box" style="margin-top:14px"><h2>হাতে এন্ট্রি করা লেনদেন</h2><div class="tablewrap"><table><thead><tr><th>তারিখ</th><th>ধরন / খাত</th><th>বিবরণ</th><th>টাকা</th><th>অ্যাকশন</th></tr></thead><tbody id="cashBody"></tbody></table></div></div></section>
 <section id="vizTab" class="panel"><div class="viz"><div class="row" style="margin-bottom:10px"><h3 style="flex:2;margin:0">ব্যবসার লাভ-লসের ঢেউ</h3><select id="vizPeriod" onchange="renderViz()"><option value="d7">৭ দিন</option><option value="d30">৩০ দিন</option><option value="m6" selected>৬ মাস</option><option value="m12">১২ মাস</option></select></div><div id="vizBody"></div></div></section>
-<section id="contactsTab" class="panel"><div class="box"><h2>👥 যোগাযোগ</h2><div style="display:flex;gap:8px;margin-bottom:10px"><button class="sm" id="ctBc" onclick="ctKind='c';renderContacts()">ক্রেতা</button><button class="sm" id="ctBs" onclick="ctKind='s';renderContacts()">সাপ্লায়ার</button></div><div class="row"><input id="ctQ" placeholder="নাম বা নম্বর খুঁজুন" oninput="renderContacts()"><select id="ctS" onchange="renderContacts()"><option value="tot">বেশি কেনা/বেচা আগে</option><option value="due">বেশি বাকি আগে</option><option value="name">নাম অনুযায়ী</option><option value="last">সাম্প্রতিক আগে</option></select></div><div id="ctSum" class="note" style="margin:8px 0"></div><div id="ctBody"></div><p class="note">নাম বা নম্বর এডিট করলে ওই ব্যক্তির আগের সব এন্ট্রিতেও বদলে যায়। একই মানুষ দুই নামে থাকলে "এক করুন" দিন। সব পরিবর্তন ইতিহাসে লেখা থাকে এবং ↩ Undo করা যায়।</p></div></section>
+<section id="contactsTab" class="panel"><div class="box"><h2>👥 যোগাযোগ</h2><div style="display:flex;gap:8px;margin-bottom:10px"><button class="sm" id="ctBc" onclick="ctKind='c';renderContacts()">ক্রেতা</button><button class="sm" id="ctBs" onclick="ctKind='s';renderContacts()">সাপ্লায়ার</button></div><div class="row"><input id="ctQ" placeholder="নাম বা নম্বর খুঁজুন" oninput="renderContacts()"><select id="ctS" onchange="renderContacts()"><option value="tot">বেশি কেনা/বেচা আগে</option><option value="due">বেশি বাকি আগে</option><option value="name">নাম অনুযায়ী</option><option value="last">সাম্প্রতিক আগে</option><option value="idle">৩০ দিনের বেশি আসেনি/কেনেনি</option></select></div><div id="ctSum" class="note" style="margin:8px 0"></div><div id="ctBody"></div><p class="note">নাম বা নম্বর এডিট করলে ওই ব্যক্তির আগের সব এন্ট্রিতেও বদলে যায়। একই মানুষ দুই নামে থাকলে "এক করুন" দিন। সব পরিবর্তন ইতিহাসে লেখা থাকে এবং ↩ Undo করা যায়।</p></div></section>
 <section id="reports" class="panel"><div class="cards">
 <div class="card"><div class="kicker">মোট ক্রয়</div><div class="value" id="rBuy">৳0</div></div><div class="card"><div class="kicker">মোট বিক্রয়</div><div class="value" id="rSale">৳0</div></div><div class="card"><div class="kicker">বিক্রিত পণ্যের ক্রয়মূল্য</div><div class="value" id="rCogs">৳0</div></div><div class="card"><div class="kicker">মোট গ্রস লাভ</div><div class="value green" id="rProfit">৳0</div></div><div class="card"><div class="kicker">গড় লাভের হার</div><div class="value green" id="rPct">—</div></div><div class="card"><div class="kicker">দোকানের খরচ (টাকার খাতা)</div><div class="value red" id="rExp">৳0</div></div><div class="card"><div class="kicker">নিট লাভ (গ্রস লাভ − খরচ)</div><div class="value green" id="rNet">৳0</div></div>
 </div><div class="box"><h2>লাভের হিসাব</h2><p class="note">গ্রস লাভ = বিক্রয়মূল্য − বিক্রিত পণ্যের ক্রয়মূল্য (FIFO)। লাভ % = লাভ ÷ ক্রয়মূল্য × ১০০ (যেমন ১০০ টাকায় কিনে ১২০ টাকায় বিক্রি = ২০%)। গ্রস লাভ থেকে দোকানের খরচ বাদ যায় না; "টাকার খাতা"-য় খরচ এন্ট্রি দিলে উপরে নিট লাভ আলাদা দেখায়। মালিকের উত্তোলন লাভ থেকে বাদ যায় না। কোনো এন্ট্রি এডিট/ডিলিট করলে স্টক ও লাভ স্বয়ংক্রিয়ভাবে নতুন করে হিসাব হয়।</p><div class="tablewrap"><table><thead><tr><th>পার্টস</th><th>বিক্রিত পরিমাণ</th><th>বিক্রয়</th><th>বিক্রিত পণ্যের ক্রয়মূল্য</th><th>গ্রস লাভ</th><th>লাভ %</th></tr></thead><tbody id="profitBody"></tbody></table></div></div>
@@ -903,7 +903,7 @@ function renderMoney(){
     return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(g.name)}</b>${g.phone?'<div class="note">📞 '+esc(g.phone)+'</div>':''}</div><div style="text-align:right"><div class="red" style="font-size:20px;font-weight:800">${money(g.due)}</div><div class="note">${g.sales.length}টি বিক্রয়ে বাকি</div></div></div><ul class="dl">${g.sales.map(s=>'<li>'+esc(pname(s))+' × '+qtxt(s.qty,unitOf(part(s.pid)))+' — বাকি '+money(s.due)+' ('+esc(s.date)+')</li>').join('')}</ul><div class="actions" style="margin-top:8px"><button class="gold sm" data-act="collect" data-id="${esc(g.key)}">💵 টাকা পেলাম</button>${g.phone?`<a class="lnk" href="${esc(telHref(g.phone))}">📞 কল</a><a class="lnk" target="_blank" rel="noopener" href="${esc(waHref(g.phone,msg))}">💬 WhatsApp</a>`:''}</div></div>`}).join('')||'<div class="empty">'+(groups.length?'কিছু পাওয়া যায়নি':'কোনো বাকি নেই 🎉')+'</div>';
 }
 
-const ACTIONS={cartPrice,labelPart,payflow:payFlow,receipt:receipt,cartDel:i=>{cart.splice(+i,1);render()},collect:collectFlow,editCash,delCash,catFilter:c=>{go('parts');partCatFilter.value=c;renderParts()},addInCat:c=>openProductWiz({cat:c}),viewPhoto,editPart,delPart,editBuy,delBuy,editSale,delSale,moreBuy:()=>{buyLimit+=50;render()},moreSell:()=>{sellLimit+=50;render()},moreLog:()=>{logLimit+=100;renderLog()},restoreAuto:i=>restoreAuto(+i),restoreDrive};
+const ACTIONS={priceHist,cartPrice,labelPart,payflow:payFlow,receipt:receipt,cartDel:i=>{cart.splice(+i,1);render()},collect:collectFlow,editCash,delCash,catFilter:c=>{go('parts');partCatFilter.value=c;renderParts()},addInCat:c=>openProductWiz({cat:c}),viewPhoto,editPart,delPart,editBuy,delBuy,editSale,delSale,moreBuy:()=>{buyLimit+=50;render()},moreSell:()=>{sellLimit+=50;render()},moreLog:()=>{logLimit+=100;renderLog()},restoreAuto:i=>restoreAuto(+i),restoreDrive};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACTIONS[b.dataset.act];if(f)f(b.dataset.id)});
 const btns=(a,id)=>`<td class="act"><button class="sm" data-act="edit${a}" data-id="${esc(id)}">✏️ এডিট</button><button class="sm danger" data-act="del${a}" data-id="${esc(id)}">🗑 ডিলিট</button></td>`;
 const byTs=(a,b)=>b.ts-a.ts;
@@ -913,7 +913,7 @@ function partPick(id){const s=$(id);if(s.options.length){s.selectedIndex=0;s.dis
 function renderParts(){
   const s=($('partSearch').value||'').toLowerCase(),cf=partCatFilter.value,bf=partBrandFilter.value;
   catAddBar.innerHTML=cf?'<div class="actions"><button class="gold" data-act="addInCat" data-id="'+esc(cf)+'">➕ “'+esc(cf)+'” ক্যাটাগরিতে নতুন পণ্য যোগ করুন</button></div>':'';
-  partsBody.innerHTML=db.parts.filter(p=>(p.name+' '+p.code+' '+(p.brand||'')).toLowerCase().includes(s)&&(!cf||p.cat===cf)&&(!bf||(p.brand||'')===bf)).map(p=>{const q=stock(p),ac=avgCost(p);return `<tr><td>${photos[p.id]?`<img class="thumb" src="${photos[p.id]}" alt="" data-act="viewPhoto" data-id="${esc(p.id)}">`:'<span class="thumbph">📦</span>'}</td><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${esc(p.cat)}</td><td>${esc(p.brand||'—')}</td><td>${esc(qtxt(q,p.unit))}</td><td>${q>0?money(ac):(p.cost>0?money(p.cost)+'<div class="note">(সর্বশেষ)</div>':money(0))}<div class="note">প্রতি ${esc(ulabel(unitOf(p)))}</div></td><td>${p.price?money(p.price):'—'}${p.smin||p.smax?'<div class="note">সীমা: '+rangeText(p)+'</div>':''}</td><td>${p.price&&ac>0?pct(p.price-ac,ac):'—'}</td>${btns('Part',p.id).replace('</td>','<button class="sm" data-act="labelPart" data-id="'+esc(p.id)+'">🏷 লেবেল</button></td>')}</tr>`}).join('')||'<tr><td colspan="10" class="empty">কোনো পার্টস পাওয়া যায়নি</td></tr>'
+  partsBody.innerHTML=db.parts.filter(p=>(p.name+' '+p.code+' '+(p.brand||'')).toLowerCase().includes(s)&&(!cf||p.cat===cf)&&(!bf||(p.brand||'')===bf)).map(p=>{const q=stock(p),ac=avgCost(p);return `<tr><td>${photos[p.id]?`<img class="thumb" src="${photos[p.id]}" alt="" data-act="viewPhoto" data-id="${esc(p.id)}">`:'<span class="thumbph">📦</span>'}</td><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${esc(p.cat)}</td><td>${esc(p.brand||'—')}</td><td>${esc(qtxt(q,p.unit))}</td><td>${q>0?money(ac):(p.cost>0?money(p.cost)+'<div class="note">(সর্বশেষ)</div>':money(0))}<div class="note">প্রতি ${esc(ulabel(unitOf(p)))}</div></td><td>${p.price?money(p.price):'—'}${p.smin||p.smax?'<div class="note">সীমা: '+rangeText(p)+'</div>':''}</td><td>${p.price&&ac>0?pct(p.price-ac,ac):'—'}</td>${btns('Part',p.id).replace('</td>','<button class="sm" data-act="labelPart" data-id="'+esc(p.id)+'">🏷 লেবেল</button><button class="sm" data-act="priceHist" data-id="'+esc(p.id)+'">📈 দাম</button></td>')}</tr>`}).join('')||'<tr><td colspan="10" class="empty">কোনো পার্টস পাওয়া যায়নি</td></tr>'
 }
 function renderLog(){
   const t=logType.value,s=(logSearch.value||'').toLowerCase();
@@ -1359,8 +1359,8 @@ function impOpen(){
   imp=null;impShow('📥 স্টক যোগ');
   $('impBody').innerHTML='<div class="box"><p><b>PDF থেকে তথ্য পড়ে স্টকে যোগ।</b> প্রিভিউ ও মিলানোর পর আপনি <u>নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div id="impRes"></div>';
 }
-function impShow(t){if(!hasLayer('imp'))layerOpen('imp',impCloseUI);$('impBox').style.display='block';document.body.style.overflow='hidden';$('impTitle').textContent=t||'📥 স্টক যোগ'}
-function impCloseUI(){$('impBox').style.display='none';document.body.style.overflow='';imp=null;bc=null}
+function impShow(t){if(!hasLayer('imp'))layerOpen('imp',impCloseUI);$('impBox').style.display='block';document.body.style.overflow='hidden';$('impTitle').textContent=t||'📥 স্টক যোগ';$('impTitle').dataset.p=''}
+function impCloseUI(){$('impBox').style.display='none';document.body.style.overflow='';imp=null;bc=null;ctProf=null}
 function impClose(){impCloseUI();layerShut('imp')}
 async function impPick(inp){
   const f=inp.files[0];if(!f)return;$('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
@@ -1373,7 +1373,7 @@ async function impPick(inp){
 }
 function impRender(){
   const M=imp.M;
-  $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📋 পড়া তথ্য (ঠিক করে নিতে পারবেন)</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="imp_sup" value="'+esc(M.supplier)+'" oninput="imp.M.supplier=this.value;impSum()"></div><div><label>অর্ডার / ইনভয়েস নম্বর</label><input id="imp_inv" value="'+esc(M.inv)+'" oninput="imp.M.inv=this.value;impSum()"></div><div><label>তারিখ'+(M.dateRaw?' (PDF-তে: '+esc(M.dateRaw)+')':'')+'</label><input id="imp_date" type="date" value="'+esc(M.date)+'" oninput="imp.M.date=this.value;impSum()"></div></div><div class="note" style="margin-top:6px">ফাইল: '+esc(imp.file)+' · '+imp.pages+' পৃষ্ঠা'+(imp.panels!==imp.pages?' ('+imp.panels+'টি অংশ পড়া হয়েছে)':'')+' · পদ্ধতি: '+esc(imp.method)+'</div></div>'
+  $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📋 পড়া তথ্য (ঠিক করে নিতে পারবেন)</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="imp_sup" value="'+esc(M.supplier)+'" oninput="imp.M.supplier=this.value;impSum()"><button class="sm" type="button" style="margin-top:6px" onclick="supPick(\'imp_sup\',null)">🔎 সাপ্লায়ার খুঁজুন</button></div><div><label>অর্ডার / ইনভয়েস নম্বর</label><input id="imp_inv" value="'+esc(M.inv)+'" oninput="imp.M.inv=this.value;impSum()"></div><div><label>তারিখ'+(M.dateRaw?' (PDF-তে: '+esc(M.dateRaw)+')':'')+'</label><input id="imp_date" type="date" value="'+esc(M.date)+'" oninput="imp.M.date=this.value;impSum()"></div></div><div class="note" style="margin-top:6px">ফাইল: '+esc(imp.file)+' · '+imp.pages+' পৃষ্ঠা'+(imp.panels!==imp.pages?' ('+imp.panels+'টি অংশ পড়া হয়েছে)':'')+' · পদ্ধতি: '+esc(imp.method)+'</div></div>'
    +'<div class="box imp" style="margin-top:12px"><h3>🧾 পণ্যের তালিকা</h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th>#</th><th>পণ্যের নাম</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট দাম</th><th>যাচাই</th><th></th></tr></thead><tbody id="impRows"></tbody></table></div><div class="actions"><button class="sm" onclick="impAdd()">➕ সারি যোগ</button><button class="sm" onclick="impFixAll()">🔁 সব সারির মোট = পরিমাণ × দাম</button></div></div><div id="impSum"></div><div id="impPlan"></div>';
   impRows();impSum();
 }
@@ -1479,7 +1479,7 @@ function bcLast(pid,sup){const L=[...db.purchases].sort(byTs).filter(x=>x.pid===
 function bcOpen(){
   if(!db.parts.length)return alert('আগে পার্টস যোগ করুন');
   bc={rows:[]};impShow('📥 স্টক যোগ');
-  $('impBody').innerHTML='<div class="box imp"><h3>🧺 এক বিলে অনেক মাল কেনা</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="bc_sup" list="bcSupList" autocomplete="off" oninput="bcSupIn()" placeholder="নাম লিখুন / আগের সাপ্লায়ার বাছুন"><button class="sm" type="button" style="margin-top:6px" onclick="pickContactInto(\'bc_sup\',\'bc_ph\')">📇 ফোনবুক থেকে</button><datalist id="bcSupList">'+bcSup().map(c=>'<option value="'+esc(c.name)+'">'+esc(c.phone)+'</option>').join('')+'</datalist></div><div><label>ফোন (ঐচ্ছিক)</label><input id="bc_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="bc_paid" type="number" min="0" step=".01" oninput="bcSum()"></div></div></div>'
+  $('impBody').innerHTML='<div class="box imp"><h3>🧺 এক বিলে অনেক মাল কেনা</h3><div class="grid"><div><label>সাপ্লায়ারের নাম</label><input id="bc_sup" list="bcSupList" autocomplete="off" oninput="bcSupIn()" placeholder="নাম লিখুন / আগের সাপ্লায়ার বাছুন"><button class="sm" type="button" style="margin-top:6px" onclick="pickContactInto(\'bc_sup\',\'bc_ph\')">📇 ফোনবুক থেকে</button> <button class="sm" type="button" style="margin-top:6px" onclick="supPick(\'bc_sup\',\'bc_ph\')">🔎 সাপ্লায়ার খুঁজুন</button><datalist id="bcSupList">'+bcSup().map(c=>'<option value="'+esc(c.name)+'">'+esc(c.phone)+'</option>').join('')+'</datalist></div><div><label>ফোন (ঐচ্ছিক)</label><input id="bc_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="bc_paid" type="number" min="0" step=".01" oninput="bcSum()"></div></div></div>'
    +'<div class="box imp" style="margin-top:12px"><h3>মাল বাছুন (ট্যাপ করলে বিলে উঠবে)</h3><div class="row"><input id="bc_q" placeholder="নাম/কোড খুঁজুন" oninput="bcList()"><button class="sm" type="button" style="flex:0 0 auto" onclick="scanBarcode(bcScan)">📷 স্ক্যান</button></div><select id="bc_c" onchange="bcList()" style="margin-top:6px"><option value="">সব ক্যাটাগরি</option>'+catList().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select><div id="bc_list" style="max-height:260px;overflow:auto;margin-top:8px"></div><p class="note">নতুন মাল হলে "✍️ লিখে তালিকা" বা "PDF থেকে" ব্যবহার করুন।</p></div>'
    +'<div class="box imp" style="margin-top:12px"><h3>🧾 বিলের তালিকা</h3><div class="tablewrap"><table style="min-width:560px"><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট</th><th></th></tr></thead><tbody id="bc_rows"></tbody></table></div><div id="bc_sum" style="margin-top:8px;font-weight:700"></div><div class="actions"><button class="gold" onclick="bcCommit()">✅ নিশ্চিত করুন ও স্টকে যোগ করুন</button></div></div>';
   bcList();bcRows();
@@ -1489,7 +1489,7 @@ function bcList(){const q=($('bc_q').value||'').trim().toLowerCase(),c=$('bc_c')
   $('bc_list').innerHTML=L.slice(0,60).map(p=>{const l=bcLast(p.id,sup);return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="bcAdd(\''+esc(p.id)+'\')"><div style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><div class="note">'+esc(p.code)+(p.code?' · ':'')+'স্টক '+stock(p)+(l?' · শেষ কেনা '+money(l.cost):'')+'</div></div><span class="btnlike" style="color:#16845b;font-weight:700">+ যোগ</span></div>'}).join('')+(L.length>60?'<div class="note" style="padding:8px">আরও '+(L.length-60)+'টি আছে — খুঁজে সীমিত করুন</div>':'')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>'}
 function bcAdd(pid){const r=bc.rows.find(x=>x.pid===pid);if(r)r.q++;else{const p=part(pid),l=bcLast(pid,$('bc_sup').value);bc.rows.push({pid,q:1,u:l?l.cost:r2(avgCost(p)||0),last:l?l.cost:null})}bcRows();const e=$('bc_rows');e&&e.lastElementChild&&e.lastElementChild.scrollIntoView({block:'nearest'})}
 function bcScan(code){codeChoose(code,p=>bcAdd(p.id))}
-function bcRows(){$('bc_rows').innerHTML=bc.rows.map((r,i)=>{const p=part(r.pid);return '<tr><td>'+esc(p.name)+' <span class="note">('+esc(ulabel(unitOf(p)))+')</span><div class="note">স্টক '+qtxt(stock(p),p.unit)+(r.last!==null?' · শেষ কেনা '+money(r.last):' · আগে কেনা নেই')+'<span id="bh'+i+'"></span></div></td><td><input type="number" min="'+(unitDec(unitOf(p))?'0':'1')+'" step="'+(unitDec(unitOf(p))?'any':'1')+'" value="'+r.q+'" oninput="bcEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" min="0" step="any" value="'+r.u+'" oninput="bcEdit('+i+',\'u\',this.value)" style="width:100px"></td><td id="bt'+i+'"></td><td><button class="sm danger" onclick="bcDel('+i+')">✖</button></td></tr>'}).join('')||'<tr><td colspan="5" class="empty">ওপর থেকে মাল বাছুন</td></tr>';bcSum()}
+function bcRows(){$('bc_rows').innerHTML=bc.rows.map((r,i)=>{const p=part(r.pid);return '<tr><td>'+esc(p.name)+' <span class="note">('+esc(ulabel(unitOf(p)))+')</span><div class="note">স্টক '+qtxt(stock(p),p.unit)+(r.last!==null?' · শেষ কেনা '+money(r.last):' · আগে কেনা নেই')+rateTail(r.pid)+'<span id="bh'+i+'"></span></div></td><td><input type="number" min="'+(unitDec(unitOf(p))?'0':'1')+'" step="'+(unitDec(unitOf(p))?'any':'1')+'" value="'+r.q+'" oninput="bcEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" min="0" step="any" value="'+r.u+'" oninput="bcEdit('+i+',\'u\',this.value)" style="width:100px"></td><td id="bt'+i+'"></td><td><button class="sm danger" onclick="bcDel('+i+')">✖</button></td></tr>'}).join('')||'<tr><td colspan="5" class="empty">ওপর থেকে মাল বাছুন</td></tr>';bcSum()}
 function bcEdit(i,k,v){bc.rows[i][k]=v===''?null:+v;bcSum()}
 function bcDel(i){bc.rows.splice(i,1);bcRows()}
 function bcSum(){let tot=0;bc.rows.forEach((r,i)=>{const t=r2((r.q||0)*(r.u||0));tot+=t;const e=$('bt'+i);if(e)e.textContent=money(t);const h=$('bh'+i);if(h){const d=r.last>0&&r.u>0?Math.round((r.u-r.last)/r.last*100):0;h.innerHTML=d>=5?' <span class="wn">⚠ শেষ কেনার চেয়ে '+d+'% বেশি</span>':(d<=-5?' <span class="ok">✔ শেষ কেনার চেয়ে '+(-d)+'% কম</span>':'')}});
@@ -1577,13 +1577,14 @@ function ctParties(k){const f=ctF(k),g={};
   [...f.arr()].sort((a,b)=>b.ts-a.ts).forEach(x=>{const key=ctKey(k,x),nm=(x[f.nf]||'').trim(),ph=(x[f.pf]||'').trim(),a=g[key]||(g[key]={key,name:nm,phone:'',n:0,tot:0,due:0,last:x.ts});if(!a.phone&&ph)a.phone=ph;a.n++;a.tot=r2(a.tot+(x.total||0));a.due=r2(a.due+(x.due>0.004?x.due:0))});
   return Object.values(g)}
 function renderContacts(){
+  if(ctProf&&$('impBox').style.display==='block'&&$('impTitle').dataset.p==='1')ctProfRender();
   if(!$('contactsTab').classList.contains('active'))return;
   $('ctBc').className='sm'+(ctKind==='c'?' primary':'');$('ctBs').className='sm'+(ctKind==='s'?' primary':'');
   const f=ctF(ctKind),q=($('ctQ').value||'').trim().toLowerCase();let L=ctParties(ctKind);const all=L.reduce((a,x)=>a+x.tot,0),dueT=L.reduce((a,x)=>a+x.due,0);
-  const sf={tot:(a,b)=>b.tot-a.tot,due:(a,b)=>b.due-a.due,name:(a,b)=>(a.name||'~').localeCompare(b.name||'~'),last:(a,b)=>b.last-a.last}[$('ctS').value];
-  L=L.filter(x=>((x.name||f.dn)+' '+x.phone).toLowerCase().includes(q)).sort(sf);ctList=L;
+  const sf={tot:(a,b)=>b.tot-a.tot,due:(a,b)=>b.due-a.due,name:(a,b)=>(a.name||'~').localeCompare(b.name||'~'),last:(a,b)=>b.last-a.last,idle:(a,b)=>a.last-b.last}[$('ctS').value];
+  L=L.filter(x=>((x.name||f.dn)+' '+x.phone).toLowerCase().includes(q)&&($('ctS').value!=='idle'||Date.now()-x.last>30*864e5)).sort(sf);ctList=L;
   $('ctSum').textContent=L.length+' জন '+f.lab+' · মোট '+money(all)+(dueT>0?' · মোট বাকি '+money(dueT):'');
-  $('ctBody').innerHTML=L.map((x,i)=>'<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><b>'+esc(x.name||f.dn)+'</b><div class="note">'+(x.phone?esc(x.phone):'ফোন নেই')+' · '+x.n+'টি এন্ট্রি</div></div><div style="text-align:right;white-space:nowrap"><b>'+money(x.tot)+'</b><div class="note">'+(all?Math.round(x.tot/all*100):0)+'%'+(x.due>0?' · <span class="red">বাকি '+money(x.due)+'</span>':'')+'</div></div></div><div class="actions" style="margin-top:6px"><button class="sm" onclick="ctEdit('+i+')">✏️ এডিট</button><button class="sm" onclick="ctMerge('+i+')">🔗 এক করুন</button>'+(x.phone?'<a class="sm" style="padding:6px 10px;border-radius:8px;background:#e7ebf2;text-decoration:none;color:#243149" href="'+esc(telHref(x.phone))+'">📞 কল</a>':'')+'</div></div>').join('')||'<div class="empty">কোনো তথ্য নেই</div>';
+  $('ctBody').innerHTML=L.map((x,i)=>'<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><b>'+esc(x.name||f.dn)+'</b><div class="note">'+(x.phone?esc(x.phone):'ফোন নেই')+' · '+x.n+'টি এন্ট্রি</div></div><div style="text-align:right;white-space:nowrap"><b>'+money(x.tot)+'</b><div class="note">'+(all?Math.round(x.tot/all*100):0)+'%'+(x.due>0?' · <span class="red">বাকি '+money(x.due)+'</span>':'')+'</div></div></div><div class="actions" style="margin-top:6px"><button class="sm primary" onclick="ctProfOpen('+i+')">👤 প্রোফাইল</button><button class="sm" onclick="ctEdit('+i+')">✏️ এডিট</button><button class="sm" onclick="ctMerge('+i+')">🔗 এক করুন</button>'+(x.phone?'<a class="sm" style="padding:6px 10px;border-radius:8px;background:#e7ebf2;text-decoration:none;color:#243149" href="'+esc(telHref(x.phone))+'">📞 কল</a>':'')+'</div></div>').join('')||'<div class="empty">কোনো তথ্য নেই</div>';
 }
 function ctEdit(i){
   const x=ctList[i],k=ctKind,f=ctF(k);if(!x)return;
@@ -1612,6 +1613,88 @@ function ctMerge(i){
   });
 }
 
+
+/* ===================== ক্রেতা ও সাপ্লায়ার প্রোফাইল (ধাপ ৫) ===================== */
+let ctProf=null;
+function ctProfOpen(i){const x=ctList[i];if(!x)return;const f=ctF(ctKind),e=f.arr().find(z=>ctKey(ctKind,z)===x.key);if(!e)return;
+  ctProf={k:ctKind,anchor:e.id,p:'all'};impShow('👤 '+(x.name||f.dn));$('impTitle').dataset.p='1';ctProfRender()}
+function ctProfGo(act){const k=ctProf.k,f=ctF(k),a=f.arr().find(z=>z.id===ctProf.anchor);if(!a)return;const key=ctKey(k,a);ctKind=k;ctList=ctParties(k);const idx=ctList.findIndex(z=>z.key===key);if(idx>=0)(act==='e'?ctEdit:ctMerge)(idx)}
+function ctProfRender(){
+  if(!ctProf)return;const k=ctProf.k,f=ctF(k),A=f.arr(),a=A.find(z=>z.id===ctProf.anchor);
+  if(!a){impClose();return}
+  const key=ctKey(k,a),now=new Date(),per=ctProf.p,from=per==='30'?Date.now()-30*864e5:per==='90'?Date.now()-90*864e5:per==='y'?new Date(now.getFullYear(),0,1).getTime():0;
+  const nm=(a[f.nf]||'').trim(),ph=(A.filter(z=>ctKey(k,z)===key&&z[f.pf]).sort((p,q)=>q.ts-p.ts)[0]||{})[f.pf]||'';
+  const inP=A.filter(z=>z.ts>=from),mine=inP.filter(z=>ctKey(k,z)===key).sort((p,q)=>q.ts-p.ts),by={};
+  inP.forEach(z=>{const kk=ctKey(k,z);by[kk]=(by[kk]||0)+z.total});const allT=Object.values(by).reduce((p,q)=>p+q,0),rank=Object.values(by).filter(v=>v>(by[key]||0)).length+1,cnt=Object.keys(by).length;
+  $('impTitle').textContent='👤 '+(nm||f.dn);
+  const tot=r2(mine.reduce((p,z)=>p+z.total,0)),due=r2(mine.reduce((p,z)=>p+(z.due>0.004?z.due:0),0)),cost=mine.reduce((p,z)=>p+(z.cost||0),0),prof=r2(mine.reduce((p,z)=>p+(z.profit||0),0)),
+    bills=new Set(mine.map(z=>z.bid||(k==='s'?z.date+'|'+(z.supplier||''):z.id))).size,fd=t=>new Date(t).toLocaleDateString('bn-BD');
+  const pr={},ct={};mine.forEach(z=>{const pt=part(z.pid),pk=z.pid,g=pr[pk]||(pr[pk]={n:pt?pt.name:(z.name||'?'),u:unitOf(pt),q:0,t:0,pf:0,last:null,lt:0});g.q+=z.qty;g.t+=z.total;g.pf+=(z.profit||0);if(z.ts>=g.lt){g.lt=z.ts;g.last=k==='s'?z.cost:z.price};const c=pt?pt.cat:'অন্যান্য';ct[c]=(ct[c]||0)+z.total});
+  const PL=Object.values(pr).sort((p,q)=>q.t-p.t),CL=Object.entries(ct).sort((p,q)=>q[1]-p[1]),card=(t,v,cls,sub)=>'<div class="card"><div class="kicker">'+t+'</div><div class="value '+(cls||'')+'" style="font-size:21px">'+v+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';
+  $('impBody').innerHTML='<div class="box"><div class="row"><div style="flex:2"><h2 style="margin:0">'+esc(nm||f.dn)+'</h2><div class="note">'+(ph?esc(ph):'ফোন নেই')+' · '+f.lab+'</div></div><select id="ctPer" onchange="ctProf.p=this.value;ctProfRender()"><option value="all">সব সময়</option><option value="30">গত ৩০ দিন</option><option value="90">গত ৯০ দিন</option><option value="y">এই বছর</option></select></div>'
+   +'<div class="actions">'+(ph?'<a class="sm" style="padding:8px 12px;border-radius:8px;background:#e7ebf2;text-decoration:none;color:#243149" href="'+esc(telHref(ph))+'">📞 কল</a><a class="sm" style="padding:8px 12px;border-radius:8px;background:#dff3ea;text-decoration:none;color:#116546" href="'+esc(waHref(ph,'আসসালামু আলাইকুম'))+'" target="_blank">💬 WhatsApp</a>':'')+'<button class="sm" onclick="ctProfGo(\'e\')">✏️ এডিট</button><button class="sm" onclick="ctProfGo(\'m\')">🔗 এক করুন</button></div></div>'
+   +(mine.length?'<div class="cards" style="margin-top:12px">'
+    +card(k==='c'?'মোট কেনা':'মোট কেনা (আমাদের)',money(tot),'','আমাদের মোট '+(k==='c'?'বিক্রির ':'কেনার ')+'<b>'+(allT?Math.round(tot/allT*1000)/10:0)+'%</b>')
+    +card('র‍্যাঙ্ক','#'+rank,'',cnt+' জনের মধ্যে')
+    +card('কতবার',bills+' বার','','গড় বিল '+money(bills?r2(tot/bills):0))
+    +(k==='c'?card('এই ক্রেতা থেকে লাভ',money(prof),prof>=0?'green':'red','কেনা দামের ওপর '+pct(prof,cost)):card('পরিশোধ',money(r2(tot-due)),'green','মোটের '+pct(tot-due,tot)))
+    +card('বাকি',money(due),due>0?'red':'green',k==='c'?'ক্রেতার কাছে পাব':'সাপ্লায়ারকে দেব')
+    +card('প্রথম / শেষ',fd(mine[mine.length-1].ts),'',' শেষ: '+fd(mine[0].ts))+'</div>'
+   +'<div class="box" style="margin-top:12px"><h3>🧾 কোন পণ্যে কত টাকা ('+PL.length+' প্রকার)</h3><div class="tablewrap"><table style="min-width:460px"><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>টাকা</th><th>%</th><th>'+(k==='c'?'লাভ':'শেষ রেট')+'</th></tr></thead><tbody>'+PL.map(g=>'<tr><td>'+esc(g.n)+'</td><td>'+qtxt(g.q,g.u)+'</td><td>'+money(g.t)+'</td><td>'+(tot?Math.round(g.t/tot*100):0)+'%</td><td class="'+(k==='c'?(g.pf>=0?'green':'red'):'')+'">'+(k==='c'?money(r2(g.pf)):money(g.last))+'</td></tr>').join('')+'</tbody></table></div></div>'
+   +'<div class="box" style="margin-top:12px"><h3>📂 ক্যাটাগরি অনুযায়ী</h3>'+CL.map(([c,v])=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+esc(c)+'</span><span><b>'+money(v)+'</b> <span class="note">'+(tot?Math.round(v/tot*100):0)+'%</span></span></div>').join('')+'</div>'
+   +'<div class="box" style="margin-top:12px"><h3>🕘 শেষ '+Math.min(20,mine.length)+'টি '+(k==='c'?'কেনা':'ক্রয়')+'</h3>'+mine.slice(0,20).map(z=>{const pt=part(z.pid);return '<div style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(pt?pt.name:(z.name||'?'))+' × '+qtxt(z.qty,unitOf(pt))+' @ '+money(k==='c'?z.price:z.cost)+'</span><b>'+money(z.total)+'</b></div><div class="note">'+esc(z.date||fd(z.ts))+(z.due>0.004?' · <span class="red">বাকি '+money(z.due)+'</span>':'')+'</div></div>'}).join('')+'</div>'
+   :'<div class="box" style="margin-top:12px"><div class="empty">এই সময়ে কোনো এন্ট্রি নেই — উপরে "সব সময়" বাছুন</div></div>');
+  const sel=$('ctPer');if(sel)sel.value=per;
+}
+
+
+/* ===================== সাপ্লায়ার সার্চ, রেট তুলনা ও দামের ইতিহাস (ধাপ ৬) ===================== */
+let spList=[],supPickCb=null;
+function supPick(nid,pid){
+  spList=ctParties('s').filter(x=>x.name).sort((a,b)=>b.last-a.last);
+  if(!spList.length)return alert('এখনো কোনো সাপ্লায়ার নেই — ক্রয়ের সময় নাম লিখলে এখানে জমা হবে');
+  supPickCb=c=>{$(nid).value=c.name;if(pid&&c.phone&&$(pid))$(pid).value=c.phone;[nid,pid].forEach(i=>{if(i&&$(i))$(i).dispatchEvent(new Event('input'))});rateNoteUpd()};
+  openModal('সাপ্লায়ার খুঁজুন','<input id="sp_q" placeholder="নাম বা নম্বর লিখুন" oninput="supPickList()"><div id="sp_list" style="margin-top:8px;max-height:55vh;overflow:auto"></div>',()=>true);
+  $('mSave').style.display='none';$('mCancel').textContent='বাতিল';supPickList();
+}
+function supPickList(){const q=($('sp_q').value||'').trim().toLowerCase(),fd=t=>new Date(t).toLocaleDateString('bn-BD');
+  const L=spList.map((c,i)=>({c,i})).filter(o=>(o.c.name+' '+o.c.phone).toLowerCase().includes(q));
+  $('sp_list').innerHTML=L.map(o=>'<div style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="supPickSel('+o.i+')"><b>'+esc(o.c.name)+'</b> <span class="note">'+esc(o.c.phone)+'</span><div class="note">শেষ কেনা '+fd(o.c.last)+' · মোট '+money(o.c.tot)+(o.c.due>0?' · <span class="red">বাকি '+money(o.c.due)+'</span>':'')+'</div></div>').join('')||'<div class="empty">কেউ পাওয়া যায়নি</div>'}
+function supPickSel(i){const c=spList[i],cb=supPickCb;closeModal();if(c&&cb)cb(c)}
+function supInject(){const e=$('supplier');if(e&&!e.dataset.sp){e.dataset.sp=1;e.insertAdjacentHTML('afterend','<button class="sm" type="button" style="margin-top:6px" onclick="supPick(\'supplier\',\'supplierPhone\')">🔎 সাপ্লায়ার খুঁজুন</button>');
+    const c=$('buyCost');if(c&&c.parentElement)c.parentElement.insertAdjacentHTML('beforeend','<div id="rateNote" class="note" style="margin-top:6px"></div>');
+    ['buyPart','buyCost','supplier'].forEach(id=>{const x=$(id);if(x){x.addEventListener('input',rateNoteUpd);x.addEventListener('change',rateNoteUpd)}})}}
+function rateInfo(pid,sup){
+  const L=[...db.purchases].sort(byTs).filter(x=>x.pid===pid&&x.cost>0),by=new Map();
+  L.forEach(x=>{const k=(x.supplier||'').trim().toLowerCase()||'?';if(!by.has(k))by.set(k,x)});
+  const list=[...by.values()].sort((a,b)=>a.cost-b.cost),k=(sup||'').trim().toLowerCase();
+  return{last:L[0]||null,mine:k?by.get(k)||null:null,min:list[0]||null,list}}
+const rateTail=pid=>{const m=rateInfo(pid,'').min;return m?' · সর্বনিম্ন রেট '+money(m.cost)+(m.supplier?' ('+esc(m.supplier)+')':''):''};
+function rateNoteUpd(){
+  const e=$('rateNote');if(!e)return;const pid=$('buyPart').value,c=+$('buyCost').value,sup=$('supplier').value;if(!pid||!part(pid)){e.innerHTML='';return}
+  const r=rateInfo(pid,sup);if(!r.list.length){e.innerHTML='এই পণ্য আগে কেনা হয়নি।';return}
+  const top=r.list.slice(0,4).map((x,i)=>'<span'+(i===0?' class="ok"':'')+'>'+(i===0?'✔ ':'')+esc(x.supplier||'নাম ছাড়া')+' '+money(x.cost)+'</span>').join(' · ');
+  const ref=r.mine?r.mine.cost:(r.last?r.last.cost:0);let w='';
+  if(c>0&&ref>0&&c>=ref*1.05)w+='<div class="wn">⚠ শেষ রেটের ('+money(ref)+') চেয়ে '+Math.round((c-ref)/ref*100)+'% বেশি</div>';
+  if(c>0&&r.min&&c>r.min.cost*1.05&&(r.min.supplier||'')!==sup.trim())w+='<div class="wn">💡 '+esc(r.min.supplier||'আরেকজন')+' আগে '+money(r.min.cost)+'-এ দিয়েছে</div>';
+  e.innerHTML='সাপ্লায়ারভেদে শেষ রেট: '+top+' <a href="#" onclick="priceHist(document.getElementById(\'buyPart\').value);return false">📈 ইতিহাস</a>'+w}
+const _purchase0=purchase;
+purchase=function(){const c=+buyCost.value,pid=buyPart.value;
+  if(pid&&c>0){const r=rateInfo(pid,supplier.value),ref=r.mine?r.mine.cost:(r.last?r.last.cost:0);
+    if(ref>0&&c>=ref*1.05&&!confirm('⚠ এই রেট শেষ রেটের ('+money(ref)+') চেয়ে '+Math.round((c-ref)/ref*100)+'% বেশি। তবু সংরক্ষণ করবেন?'))return}
+  return _purchase0()};
+function priceHist(pid){
+  const pt=part(pid);if(!pt)return;const u=unitOf(pt),P=[...db.purchases].sort(byTs).filter(x=>x.pid===pid),S=[...db.sales].sort(byTs).filter(x=>x.pid===pid),r=rateInfo(pid,'');
+  const chg=(a,b)=>b>0?(a>b?'<span class="wn"> ▲'+Math.round((a-b)/b*100)+'%</span>':(a<b?'<span class="ok"> ▼'+Math.round((b-a)/b*100)+'%</span>':'')):'';
+  const cur=P[0],prev=P[1],ls=S[0],ps=S[1],tb=(h,rows)=>'<div class="tablewrap"><table style="min-width:420px"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  const sum=[['বর্তমান ক্রয় রেট',cur?money(cur.cost)+' ('+esc(cur.supplier||'নাম ছাড়া')+')':'—'],['আগের ক্রয় রেট',prev?money(prev.cost)+chg(cur.cost,prev.cost):'—'],['গড় ক্রয় রেট (স্টকে)',stock(pt)?money(avgCost(pt)):'—'],['শেষ বিক্রয় দাম',ls?money(ls.price)+(ls.customer?' ('+esc(ls.customer)+')':''):'—'],['আগের বিক্রয় দাম',ps?money(ps.price)+chg(ls.price,ps.price):'—'],['বিক্রয় দামের সীমা',(pt.smin||pt.smax)?rangeText(pt):'—']];
+  openModal('📈 দামের ইতিহাস: '+pt.name,'<table style="min-width:0">'+sum.map(x=>'<tr><td class="note">'+x[0]+'</td><td style="text-align:right"><b>'+x[1]+'</b></td></tr>').join('')+'</table>'
+   +'<h3 style="margin:14px 0 4px">সাপ্লায়ারভেদে শেষ রেট</h3>'+(r.list.length?tb(['সাপ্লায়ার','রেট','তারিখ'],r.list.map((x,i)=>'<tr><td>'+(i===0?'✔ ':'')+esc(x.supplier||'নাম ছাড়া')+'</td><td><b>'+money(x.cost)+'</b></td><td>'+esc(x.date||'')+'</td></tr>').join('')):'<div class="note">আগে কেনা হয়নি</div>')
+   +'<h3 style="margin:14px 0 4px">ক্রয়ের ইতিহাস</h3>'+(P.length?tb(['তারিখ','সাপ্লায়ার','পরিমাণ','রেট'],P.slice(0,20).map((x,i)=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.supplier||'')+'</td><td>'+qtxt(x.qty,u)+'</td><td>'+money(x.cost)+chg(x.cost,(P[i+1]||{}).cost)+'</td></tr>').join('')):'<div class="note">কোনো ক্রয় নেই</div>')
+   +'<h3 style="margin:14px 0 4px">বিক্রয় ও লাভের ইতিহাস</h3>'+(S.length?tb(['তারিখ','ক্রেতা','পরিমাণ','দাম','লাভ'],S.slice(0,20).map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.customer||'—')+'</td><td>'+qtxt(x.qty,u)+'</td><td>'+money(x.price)+'</td><td class="'+(x.profit>=0?'green':'red')+'">'+money(x.profit)+' <span class="note">'+pct(x.profit,x.cost)+'</span></td></tr>').join('')):'<div class="note">কোনো বিক্রয় নেই</div>'),()=>true);
+  $('mSave').style.display='none';$('mCancel').textContent='বন্ধ';
+}
+
 /* ===================== Start ===================== */
 db=loadDB();delete db.photos;
 lastTs=Math.max(0,...db.purchases.map(x=>x.ts),...db.sales.map(x=>x.ts));
@@ -1619,7 +1702,7 @@ undoStack=Array.isArray(rd(UNDO_KEY))?rd(UNDO_KEY):[];
 autoSnap();prunePhotos();
 if(!localStorage.getItem(KEY)&&(db.parts.length||db.history.length))persist();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
-ctInject();lockNow();render();
+ctInject();supInject();lockNow();render();
 try{const ac=localStorage.getItem('jsmotors_addcat');if(ac!==null){localStorage.removeItem('jsmotors_addcat');go('parts');setTimeout(()=>openProductWiz(ac?{cat:ac}:{}),50)}}catch(_){}
 setTimeout(()=>{if(driveDue()&&!driveBusy)driveUpload(false)},2500);
 </script></body></html>
