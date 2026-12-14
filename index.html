@@ -485,9 +485,9 @@ function wizCheck(s){
   const d=wiz.d,v=wizVals();
   if(s>=1){
     if(!v.name)return 'পণ্যের নাম লিখুন';
-    if(db.parts.some(p=>p.name.toLowerCase()===v.name.toLowerCase()))return 'এই নামে পণ্য আগে যোগ করা হয়েছে';
     if(!v.cat)return d.cat==='__new__'?'নতুন ক্যাটাগরির নাম লিখুন':'ক্যাটাগরি বাছুন';
     if(!v.brand)return 'নতুন ব্র্যান্ডের নাম লিখুন';
+    if(dupPart(v.name,v.brand,v.cat))return DUP_MSG;
     if(!v.uo)return 'নতুন এককের নাম লিখুন';
   }
   if(s>=2){
@@ -576,7 +576,7 @@ function closeModalUI(){stopScan();$('modal').classList.remove('show');modalSave
 function closeModal(){closeModalUI();layerShut('modal')}
 $('mSave').onclick=()=>{if(modalSave&&modalSave()!==false)closeModal()};
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-const partOpts=sel=>db.parts.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('');
+const partOpts=sel=>db.parts.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(pn(p))}</option>`).join('');
 const badPhone=v=>!!v&&!/^[+0-9\s-]{6,20}$/.test(v);
 const numOrNaN=id=>{const v=$(id).value;return v===''?NaN:+v};
 
@@ -591,9 +591,9 @@ function editPart(id){
   editPhotoVal=undefined;
   openModal('পণ্য সম্পাদনা',`<label>১. পণ্যের নাম *</label><input id="m_name" value="${esc(p.name)}"><label>২. ক্যাটাগরি</label><select id="m_cat" onchange="toggleCatNew('m_cat','m_catnew')">${catOpts(p.cat)}</select><input id="m_catnew" placeholder="নতুন ক্যাটাগরির নাম লিখুন" style="display:none;margin-top:6px"><label>৩. ব্র্যান্ড</label><select id="m_brand" onchange="toggleCatNew('m_brand','m_brandnew')">${brandOpts(p.brand||'অন্যান্য')}</select><input id="m_brandnew" placeholder="নতুন ব্র্যান্ডের নাম লিখুন" style="display:none;margin-top:6px"><label>৪. একক</label><select id="m_unit" onchange="$('m_unitbox').style.display=this.value==='__new__'?'':'none'">${unitOpts(unitOf(p))}</select>${unitNewBox('m_unitbox',false)}<label>৫. পার্ট নাম্বার / কোড নাম্বার</label><input id="m_code" value="${esc(p.code)}"><label>৬. ছবি</label>${photoCtl('m',photos[id])}<label>৭. ক্রয়মূল্য (৳) *</label><input id="m_cost" type="number" min="0" step=".01" value="${costDefault(p)||''}"><div class="note">এটি পণ্যের ডিফল্ট ক্রয়মূল্য। স্টকে থাকা ব্যাচের দাম বদলায় না — তা বদলাতে "ক্রয়" ট্যাবে সংশ্লিষ্ট ক্রয় এন্ট্রি এডিট করুন।</div><label>৮. সর্বনিম্ন স্টক সতর্কতা</label><input id="m_min" type="number" min="0" step="any" value="${p.min}"><label>বিক্রয়মূল্য (৳) — শেষ বিক্রয়ের দাম</label><input id="m_price" type="number" min="0" step=".01" value="${p.price||0}"><label>বিক্রয়ের সর্বনিম্ন দাম (৳, ঐচ্ছিক)</label><input id="m_smin" type="number" min="0" step=".01" value="${p.smin||''}"><label>বিক্রয়ের সর্বোচ্চ দাম (৳, ঐচ্ছিক)</label><input id="m_smax" type="number" min="0" step=".01" value="${p.smax||''}">`,()=>{
     const name=$('m_name').value.trim();if(!name){alert('পণ্যের নাম লিখুন');return false}
-    if(db.parts.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){alert('এই নামে আরেকটি পণ্য আছে');return false}
     const cat=getCat('m_cat','m_catnew');if(!cat){alert('নতুন ক্যাটাগরির নাম লিখুন');return false}
     const brand=getCat('m_brand','m_brandnew');if(!brand){alert('নতুন ব্র্যান্ডের নাম লিখুন');return false}
+    if(dupPart(name,brand,cat,id)){alert(DUP_MSG);return false}
     const uo=resolveUnit($('m_unit').value,$('m_unitbox_n').value,$('m_unitbox_d').checked);if(!uo){alert('নতুন এককের নাম লিখুন');return false}
     const cost=numOrNaN('m_cost');if(!costOk(cost)){alert(COST_MSG);return false}
     if(uo.isNew)regUnits([uo]);
@@ -771,7 +771,7 @@ function cartPrice(i){const c=cart[+i];if(!c)return;const v=prompt('নতুন
 function renderCart(){
   if(!cart.length){cartBox.innerHTML='';return}
   const cc=cartCost(),pr=r2(cc.tot-cc.cost),cl=pr>=0?'green':'red';
-  cartBox.innerHTML='<div class="box" style="margin-top:12px;background:#fffbea"><h3>🧾 এই বিলের তালিকা ('+cart.length+'টি)</h3>'+cart.map((c,i)=>{const p=part(c.pid),rm=rangeMsg(p,c.price);return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><span>'+esc(p?.name||'?')+' × '+qtxt(c.qty,unitOf(p))+' @ '+money(c.price)+' = <b>'+money(c.qty*c.price)+'</b></span><span style="white-space:nowrap"><button class="sm" data-act="cartPrice" data-id="'+i+'">✏️</button> <button class="sm danger" data-act="cartDel" data-id="'+i+'">✖</button></span></div>'+(rm?'<div class="note red">⚠ '+esc(rm)+'</div>':'')+(()=>{const h=lastSoldHtml(c.pid);return h?'<div class="note" style="margin-top:2px">'+h+'</div>':''})()+'</div>'}).join('')
+  cartBox.innerHTML='<div class="box" style="margin-top:12px;background:#fffbea"><h3>🧾 এই বিলের তালিকা ('+cart.length+'টি)</h3>'+cart.map((c,i)=>{const p=part(c.pid),rm=rangeMsg(p,c.price);return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><span>'+esc(p?pn(p):'?')+' × '+qtxt(c.qty,unitOf(p))+' @ '+money(c.price)+' = <b>'+money(c.qty*c.price)+'</b></span><span style="white-space:nowrap"><button class="sm" data-act="cartPrice" data-id="'+i+'">✏️</button> <button class="sm danger" data-act="cartDel" data-id="'+i+'">✖</button></span></div>'+(rm?'<div class="note red">⚠ '+esc(rm)+'</div>':'')+(()=>{const h=lastSoldHtml(c.pid);return h?'<div class="note" style="margin-top:2px">'+h+'</div>':''})()+'</div>'}).join('')
    +'<div style="padding-top:8px;font-weight:800">মোট বিল: '+money(cc.tot)+'</div><div class="note">ক্রয়মূল্য (FIFO) '+money(cc.cost)+' · <b class="'+cl+'">লাভ '+money(pr)+' ('+pct(pr,cc.cost)+')</b></div>'
    +'<div class="row" style="margin-top:8px"><div><label>ক্রেতা মোট কত দেবে (৳)</label><input id="fixTotal" type="number" min="0" value="'+esc(fixT)+'" oninput="fixT=this.value" placeholder="যেমন 5000"></div><div><label>অথবা মোট লাভ চাই (৳)</label><input id="fixProfit" type="number" min="0" value="'+esc(fixP)+'" oninput="fixP=this.value" placeholder="যেমন 700"></div></div>'
    +'<div class="actions"><button class="gold sm" onclick="cartFix()">📊 সর্বনিম্ন দামের ওপর সমান % এ ভাগ করুন</button><button class="sm" onclick="cartMin()">সর্বনিম্ন দামে ফেরান</button><button class="sm" onclick="sellPaid.value=cartCost().tot">💵 পুরো টাকা জমা</button></div><p class="note">নিচে "জমা টাকা" দিন (পুরো বিলের জন্য), তারপর "বিক্রয় নিশ্চিত করুন"। প্রতিটি পণ্য আলাদা বিক্রয় হিসেবে সেভ হবে, তাই স্টক ও লাভ ঠিক থাকবে।</p></div>';
@@ -786,7 +786,7 @@ function pickOpen(){
 function pickRender(){
   const q=($('pkQ').value||'').trim().toLowerCase(),c=$('pkC').value;
   const L=db.parts.filter(p=>stock(p)>0&&(!c||p.cat===c)&&(p.name+' '+p.code).toLowerCase().includes(q));
-  $('pkList').innerHTML=L.map(p=>'<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><div class="note">স্টক '+qtxt(stock(p),p.unit)+(p.smin||p.smax?' · দাম '+(p.smin||'')+'–'+(p.smax||''):'')+'</div>'+(()=>{const h=lastSoldHtml(p.id);return h?'<div class="note">'+h+'</div>':''})()+'</div><button class="sm" type="button" onclick="pickStep(\''+esc(p.id)+'\',-1)">−</button><b id="pq_'+esc(p.id)+'" style="min-width:24px;text-align:center">'+(pickQty[p.id]||0)+'</b><button class="sm primary" type="button" onclick="pickStep(\''+esc(p.id)+'\',1)">+</button></div>').join('')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>';pickSum();
+  $('pkList').innerHTML=L.map(p=>'<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><b>'+esc(pn(p))+'</b><div class="note">স্টক '+qtxt(stock(p),p.unit)+(p.smin||p.smax?' · দাম '+(p.smin||'')+'–'+(p.smax||''):'')+'</div>'+(()=>{const h=lastSoldHtml(p.id);return h?'<div class="note">'+h+'</div>':''})()+'</div><button class="sm" type="button" onclick="pickStep(\''+esc(p.id)+'\',-1)">−</button><b id="pq_'+esc(p.id)+'" style="min-width:24px;text-align:center">'+(pickQty[p.id]||0)+'</b><button class="sm primary" type="button" onclick="pickStep(\''+esc(p.id)+'\',1)">+</button></div>').join('')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>';pickSum();
 }
 function pickSum(){const k=Object.values(pickQty).filter(v=>v>0).length;$('pkSum').textContent=k?k+'টি পণ্য বাছা হয়েছে':''}
 function pickStep(id,d){const p=part(id);if(!p)return;const inC=r3(cart.filter(c=>c.pid===id).reduce((z,c)=>z+c.qty,0)),n=Math.max(0,r3(Math.min(stock(p)-inC,(pickQty[id]||0)+d)));pickQty[id]=n;const e=$('pq_'+id);if(e)e.textContent=n;pickSum()}
@@ -907,7 +907,7 @@ const ACTIONS={priceHist,cartPrice,labelPart,payflow:payFlow,receipt:receipt,car
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACTIONS[b.dataset.act];if(f)f(b.dataset.id)});
 const btns=(a,id)=>`<td class="act"><button class="sm" data-act="edit${a}" data-id="${esc(id)}">✏️ এডিট</button><button class="sm danger" data-act="del${a}" data-id="${esc(id)}">🗑 ডিলিট</button></td>`;
 const byTs=(a,b)=>b.ts-a.ts;
-function addOptions(){['buyPart','sellPart'].forEach(id=>{let el=$(id),old=el.value;const q=(($(id+'S')||{}).value||'').trim().toLowerCase();const list=db.parts.filter(p=>!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q));el.innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${qtxt(stock(p),p.unit)})</option>`).join('');if(old&&list.some(p=>p.id===old))el.value=old})}
+function addOptions(){['buyPart','sellPart'].forEach(id=>{let el=$(id),old=el.value;const q=(($(id+'S')||{}).value||'').trim().toLowerCase();const list=db.parts.filter(p=>!q||(p.name+' '+(p.brand||'')+' '+(p.code||'')).toLowerCase().includes(q));el.innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(pn(p))} (${qtxt(stock(p),p.unit)})</option>`).join('');if(old&&list.some(p=>p.id===old))el.value=old})}
 function partSearch(id){const s=$(id),before=s.value;addOptions();if(id==='sellPart'&&s.value!==before)suggestPrice()}
 function partPick(id){const s=$(id);if(s.options.length){s.selectedIndex=0;s.dispatchEvent(new Event('change'))}}
 function renderParts(){
@@ -1422,21 +1422,21 @@ function impTextGo(){
 }
 function impPlanOpen(){
   if(!imp.rows.length)return alert('কোনো সারি নেই');
-  const nrm=new Map(db.parts.map(p=>[impNorm(p.name),p.id]));
-  imp.plan=imp.rows.map(r=>{const k=impNorm(r.n);let pid=nrm.get(k)||'',hint='';if(!pid&&k.length>=5){const c=db.parts.filter(p=>{const z=impNorm(p.name);return z.includes(k)||k.includes(z)});if(c.length)hint=c[0].name}return{inc:true,pid,hint}});
-  const opts=db.parts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.code?' ('+esc(p.code)+')':'')+'</option>').join('');
+  const byName=new Map();db.parts.forEach(p=>{const k=pNorm(p.name),L=byName.get(k)||[];L.push(p);byName.set(k,L)});
+  imp.plan=imp.rows.map(r=>{const k=pNorm(r.n),c=byName.get(k)||[];let pid='',hint='';if(c.length===1)pid=c[0].id;else if(!c.length&&k.length>=5){const f=db.parts.filter(p=>{const z=pNorm(p.name);return z.includes(k)||k.includes(z)});if(f.length)hint=f[0].name}return{inc:true,pid,hint,multi:c.length>1}});
+  const opts=db.parts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>'<option value="'+esc(p.id)+'">'+esc(pn(p))+(p.code?' ('+esc(p.code)+')':'')+'</option>').join('');
   $('impPlan').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📥 স্টকে যোগ — মিলান</h3><div id="ppSum" class="note"></div>'
-   +'<div class="grid" style="margin-top:8px"><div><label>নতুন পার্টসের ক্যাটাগরি</label><select id="pp_cat" onchange="toggleCatNew(\'pp_cat\',\'pp_catn\')">'+catOpts(null)+'</select><input id="pp_catn" placeholder="নতুন ক্যাটাগরির নাম" style="display:none;margin-top:6px"></div><div><label>কম স্টক সতর্কতা (নতুনে)</label><input id="pp_min" type="number" min="0" value="3"></div><div><label>বিক্রয় দাম: কেনা দামের ওপর সর্বনিম্ন +%</label><input id="pp_p1" type="number" min="0" placeholder="ফাঁকা = সেট হবে না"></div><div><label>সর্বোচ্চ +%</label><input id="pp_p2" type="number" min="0" placeholder="ফাঁকা = সর্বনিম্নের সমান"></div><div><label>সাপ্লায়ারের ফোন (ঐচ্ছিক)</label><input id="pp_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="pp_paid" type="number" min="0" step=".01"></div></div>'
+   +'<div class="grid" style="margin-top:8px"><div><label>নতুন পার্টসের ক্যাটাগরি</label><select id="pp_cat" onchange="toggleCatNew(\'pp_cat\',\'pp_catn\')">'+catOpts(null)+'</select><input id="pp_catn" placeholder="নতুন ক্যাটাগরির নাম" style="display:none;margin-top:6px"></div><div><label>নতুন পার্টসের ব্র্যান্ড</label><input id="pp_brand" list="ppBrandList" value="অন্যান্য" autocomplete="off"><datalist id="ppBrandList">'+[...new Set(db.parts.map(p=>p.brand).filter(Boolean))].map(b=>'<option value="'+esc(b)+'">').join('')+'</datalist></div><div><label>কম স্টক সতর্কতা (নতুনে)</label><input id="pp_min" type="number" min="0" value="3"></div><div><label>বিক্রয় দাম: কেনা দামের ওপর সর্বনিম্ন +%</label><input id="pp_p1" type="number" min="0" placeholder="ফাঁকা = সেট হবে না"></div><div><label>সর্বোচ্চ +%</label><input id="pp_p2" type="number" min="0" placeholder="ফাঁকা = সর্বনিম্নের সমান"></div><div><label>সাপ্লায়ারের ফোন (ঐচ্ছিক)</label><input id="pp_ph" type="tel"></div><div><label>পরিশোধ টাকা (ফাঁকা = পুরো)</label><input id="pp_paid" type="number" min="0" step=".01"></div></div>'
    +'<div style="margin-top:10px">'+imp.rows.map((r,i)=>'<div id="pr'+i+'" style="padding:9px 0;border-top:1px solid var(--line)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin:0"><input type="checkbox" id="pc'+i+'" checked style="width:auto" onchange="imp.plan['+i+'].inc=this.checked;impPlanSum()"><b>'+esc(r.n)+'</b></label><div class="note">'+(r.q??'?')+' × '+money(r.u||0)+(r.sm?' · বিক্রয় '+r.sm+(r.sx&&r.sx!==r.sm?'–'+r.sx:''):'')+(r.cat?' · '+esc(r.cat):'')+'</div><select id="pm'+i+'" onchange="imp.plan['+i+'].pid=this.value;impPlanSum()" style="margin-top:4px"><option value="">➕ নতুন পার্টস বানান</option>'+opts+'</select><div class="note" id="ph'+i+'"></div></div>').join('')+'</div>'
    +'<div class="actions"><button class="gold" onclick="impCommit()">✅ নিশ্চিত করুন ও স্টকে যোগ করুন</button></div></div>';
   imp.plan.forEach((q,i)=>{$('pm'+i).value=q.pid});impPlanSum();$('impPlan').scrollIntoView({behavior:'smooth'});
 }
 function impPlanSum(){
-  let nw=0,old=0;imp.plan.forEach((q,i)=>{if(!q.inc)return;q.pid?old++:nw++;$('ph'+i).innerHTML=q.pid?'<span class="ok">✔ আগের মালে স্টক বাড়বে</span>':'<span class="wn">নতুন পার্টস হবে</span>'+(q.hint?' · <a href="#" onclick="impUse('+i+');return false">সম্ভাব্য মিল: '+esc(q.hint)+' — এটা ব্যবহার করুন</a>':'')});
+  let nw=0,old=0;imp.plan.forEach((q,i)=>{if(!q.inc)return;q.pid?old++:nw++;$('ph'+i).innerHTML=q.pid?'<span class="ok">✔ আগের মালে স্টক বাড়বে</span>':'<span class="wn">নতুন পার্টস হবে</span>'+(q.multi?' · <span class="wn">একই নামে একাধিক মাল আছে (ব্র্যান্ড আলাদা) — নিচের তালিকা থেকে ঠিকটি বাছুন</span>':'')+(q.hint?' · <a href="#" onclick="impUse('+i+');return false">সম্ভাব্য মিল: '+esc(q.hint)+' — এটা ব্যবহার করুন</a>':'')});
   $('ppSum').textContent='বাছা '+(nw+old)+'টি: আগের মালে '+old+'টি, নতুন পার্টস '+nw+'টি'}
 function impUse(i){const p=db.parts.find(x=>x.name===imp.plan[i].hint);if(p){imp.plan[i].pid=p.id;$('pm'+i).value=p.id;impPlanSum()}}
 function impCommit(){
-  const M=imp.M,sup=(M.supplier||'').trim(),sph=$('pp_ph').value.trim(),dcat=getCat('pp_cat','pp_catn'),dmin=Math.max(0,Math.floor(+$('pp_min').value||0)),p1=$('pp_p1').value,p2=$('pp_p2').value;
+  const M=imp.M,sup=(M.supplier||'').trim(),sph=$('pp_ph').value.trim(),dcat=getCat('pp_cat','pp_catn'),dbrand=($('pp_brand').value||'').trim()||'অন্যান্য',dmin=Math.max(0,Math.floor(+$('pp_min').value||0)),p1=$('pp_p1').value,p2=$('pp_p2').value;
   if(badPhone(sph))return alert('সাপ্লায়ারের ফোন নম্বর সঠিক নয়');
   const L=[];
   for(let i=0;i<imp.rows.length;i++){const r=imp.rows[i],q=imp.plan[i];if(!q.inc)continue;
@@ -1458,11 +1458,11 @@ function impCommit(){
   const ok=apply(d=>{
     const made={},addedNames=[],stockNames=[];let left=pd===-1?Infinity:pd;
     L.forEach(x=>{const r=x.r;let pid=x.pid;
-      if(!pid){const key=impNorm(r.n),ex=d.parts.find(p=>impNorm(p.name)===key);
+      if(!pid){const bb=r.brand||dbrand,key=pKey(r.n,bb,r.cat||dcat),ex=dupPart(r.n,bb,r.cat||dcat,null,d.parts);
         if(ex)pid=ex.id;else if(made[key])pid=made[key];else{
           const cd=((/(\d{3,})\s*$/.exec(r.n)||[])[1])||'',dupc=cd&&d.parts.some(p=>String(p.code||'').trim().toLowerCase()===cd.toLowerCase());
           let smin=r.sm?+r.sm:pc(r.u,p1),smax=r.sx?+r.sx:(p2!==''?pc(r.u,p2):smin);if(smin&&smax&&smin>smax)smax=smin;
-          const np={id:uid(),name:r.n.trim(),code:dupc?'':cd,cat:r.cat||dcat,brand:'অন্যান্য',unit:'Piece',cost:r.u,min:dmin,price:0,smin:smin||0,smax:smax||0,batches:[]};d.parts.push(np);made[key]=np.id;pid=np.id;addedNames.push(np.name)}}
+          const np={id:uid(),name:r.n.trim(),code:dupc?'':cd,cat:r.cat||dcat,brand:bb,unit:'Piece',cost:r.u,min:dmin,price:0,smin:smin||0,smax:smax||0,batches:[]};d.parts.push(np);made[key]=np.id;pid=np.id;addedNames.push(np.name)}}
       const pt=d.parts.find(p=>p.id===pid),tot=r2(r.q*r.u),pay=left===Infinity?tot:Math.min(tot,left);if(left!==Infinity)left-=pay;
       d.purchases.unshift({id:uid(),ts:nextTs(),date:dstr,pid,name:pt.name,qty:r.q,cost:r.u,total:tot,supplier:sup||r.sup||'',sphone:sph,paid:pd===-1||pay>=tot-1e-9?-1:pay});
       if(!x.pid)stockNames.push(pt.name)});
@@ -1485,11 +1485,11 @@ function bcOpen(){
   bcList();bcRows();
 }
 function bcSupIn(){const c=bcSup().find(x=>x.name.toLowerCase()===$('bc_sup').value.trim().toLowerCase());if(c&&c.phone&&!$('bc_ph').value)$('bc_ph').value=c.phone}
-function bcList(){const q=($('bc_q').value||'').trim().toLowerCase(),c=$('bc_c').value,L=db.parts.filter(p=>(!c||p.cat===c)&&(p.name+' '+p.code).toLowerCase().includes(q)),sup=$('bc_sup').value;
-  $('bc_list').innerHTML=L.slice(0,60).map(p=>{const l=bcLast(p.id,sup);return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="bcAdd(\''+esc(p.id)+'\')"><div style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><div class="note">'+esc(p.code)+(p.code?' · ':'')+'স্টক '+stock(p)+(l?' · শেষ কেনা '+money(l.cost):'')+'</div></div><span class="btnlike" style="color:#16845b;font-weight:700">+ যোগ</span></div>'}).join('')+(L.length>60?'<div class="note" style="padding:8px">আরও '+(L.length-60)+'টি আছে — খুঁজে সীমিত করুন</div>':'')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>'}
+function bcList(){const q=($('bc_q').value||'').trim().toLowerCase(),c=$('bc_c').value,L=db.parts.filter(p=>(!c||p.cat===c)&&(p.name+' '+(p.brand||'')+' '+p.code).toLowerCase().includes(q)),sup=$('bc_sup').value;
+  $('bc_list').innerHTML=L.slice(0,60).map(p=>{const l=bcLast(p.id,sup);return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="bcAdd(\''+esc(p.id)+'\')"><div style="flex:1;min-width:0"><b>'+esc(pn(p))+'</b><div class="note">'+esc(p.code)+(p.code?' · ':'')+'স্টক '+stock(p)+(l?' · শেষ কেনা '+money(l.cost):'')+'</div></div><span class="btnlike" style="color:#16845b;font-weight:700">+ যোগ</span></div>'}).join('')+(L.length>60?'<div class="note" style="padding:8px">আরও '+(L.length-60)+'টি আছে — খুঁজে সীমিত করুন</div>':'')||'<div class="empty">কোনো পার্টস পাওয়া যায়নি</div>'}
 function bcAdd(pid){const r=bc.rows.find(x=>x.pid===pid);if(r)r.q++;else{const p=part(pid),l=bcLast(pid,$('bc_sup').value);bc.rows.push({pid,q:1,u:l?l.cost:r2(avgCost(p)||0),last:l?l.cost:null})}bcRows();const e=$('bc_rows');e&&e.lastElementChild&&e.lastElementChild.scrollIntoView({block:'nearest'})}
 function bcScan(code){codeChoose(code,p=>bcAdd(p.id))}
-function bcRows(){$('bc_rows').innerHTML=bc.rows.map((r,i)=>{const p=part(r.pid);return '<tr><td>'+esc(p.name)+' <span class="note">('+esc(ulabel(unitOf(p)))+')</span><div class="note">স্টক '+qtxt(stock(p),p.unit)+(r.last!==null?' · শেষ কেনা '+money(r.last):' · আগে কেনা নেই')+rateTail(r.pid)+'<span id="bh'+i+'"></span></div></td><td><input type="number" min="'+(unitDec(unitOf(p))?'0':'1')+'" step="'+(unitDec(unitOf(p))?'any':'1')+'" value="'+r.q+'" oninput="bcEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" min="0" step="any" value="'+r.u+'" oninput="bcEdit('+i+',\'u\',this.value)" style="width:100px"></td><td id="bt'+i+'"></td><td><button class="sm danger" onclick="bcDel('+i+')">✖</button></td></tr>'}).join('')||'<tr><td colspan="5" class="empty">ওপর থেকে মাল বাছুন</td></tr>';bcSum()}
+function bcRows(){$('bc_rows').innerHTML=bc.rows.map((r,i)=>{const p=part(r.pid);return '<tr><td>'+esc(pn(p))+' <span class="note">('+esc(ulabel(unitOf(p)))+')</span><div class="note">স্টক '+qtxt(stock(p),p.unit)+(r.last!==null?' · শেষ কেনা '+money(r.last):' · আগে কেনা নেই')+rateTail(r.pid)+'<span id="bh'+i+'"></span></div></td><td><input type="number" min="'+(unitDec(unitOf(p))?'0':'1')+'" step="'+(unitDec(unitOf(p))?'any':'1')+'" value="'+r.q+'" oninput="bcEdit('+i+',\'q\',this.value)" style="width:80px"></td><td><input type="number" min="0" step="any" value="'+r.u+'" oninput="bcEdit('+i+',\'u\',this.value)" style="width:100px"></td><td id="bt'+i+'"></td><td><button class="sm danger" onclick="bcDel('+i+')">✖</button></td></tr>'}).join('')||'<tr><td colspan="5" class="empty">ওপর থেকে মাল বাছুন</td></tr>';bcSum()}
 function bcEdit(i,k,v){bc.rows[i][k]=v===''?null:+v;bcSum()}
 function bcDel(i){bc.rows.splice(i,1);bcRows()}
 function bcSum(){let tot=0;bc.rows.forEach((r,i)=>{const t=r2((r.q||0)*(r.u||0));tot+=t;const e=$('bt'+i);if(e)e.textContent=money(t);const h=$('bh'+i);if(h){const d=r.last>0&&r.u>0?Math.round((r.u-r.last)/r.last*100):0;h.innerHTML=d>=5?' <span class="wn">⚠ শেষ কেনার চেয়ে '+d+'% বেশি</span>':(d<=-5?' <span class="ok">✔ শেষ কেনার চেয়ে '+(-d)+'% কম</span>':'')}});
@@ -1532,7 +1532,7 @@ function codePlan(){
   let mx=0;db.parts.forEach(p=>{const m=/^JS(\d+)$/i.exec(String(p.code||'').trim());if(m)mx=Math.max(mx,+m[1])});
   const uniq=(base,brand)=>{let c=base;if(used.has(codeKey(c))&&brand)c=base+'-'+brand;let n=2;while(used.has(codeKey(c)))c=base+'-'+(n++);used.add(codeKey(c));return c};
   const rows=[];
-  db.parts.forEach(p=>{const k=codeKey(p.code);if(k&&dup.has(k)){const cur=String(p.code).trim();rows.push({p,type:'dup',sug:uniq(cur+'-'+(codeBrand(p.name,cur)||'2'),'')})}});
+  db.parts.forEach(p=>{const k=codeKey(p.code);if(k&&dup.has(k)){const cur=String(p.code).trim();rows.push({p,type:'dup',sug:uniq(cur+'-'+(((p.brand&&p.brand!=='অন্যান্য')?p.brand.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8):'')||codeBrand(p.name,cur)||'2'),'')})}});
   db.parts.forEach(p=>{if(codeKey(p.code))return;const m=/(\d{3,})(?!.*\d{3,})/.exec(p.name),brand=codeBrand(p.name,m&&m[1]);
     rows.push({p,type:'none',sug:m?uniq(m[1],brand||'2'):(()=>{let c;do{c='JS'+String(++mx).padStart(4,'0')}while(used.has(codeKey(c)));used.add(codeKey(c));return c})()})});
   return rows;
@@ -1694,6 +1694,14 @@ function priceHist(pid){
    +'<h3 style="margin:14px 0 4px">বিক্রয় ও লাভের ইতিহাস</h3>'+(S.length?tb(['তারিখ','ক্রেতা','পরিমাণ','দাম','লাভ'],S.slice(0,20).map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.customer||'—')+'</td><td>'+qtxt(x.qty,u)+'</td><td>'+money(x.price)+'</td><td class="'+(x.profit>=0?'green':'red')+'">'+money(x.profit)+' <span class="note">'+pct(x.profit,x.cost)+'</span></td></tr>').join('')):'<div class="note">কোনো বিক্রয় নেই</div>'),()=>true);
   $('mSave').style.display='none';$('mCancel').textContent='বন্ধ';
 }
+
+
+/* ===================== একই নাম: ব্র্যান্ড/ক্যাটাগরি আলাদা হলে অনুমোদিত ===================== */
+const pNorm=t=>bn2en(t||'').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g,'');
+const pKey=(n,b,c)=>pNorm(n)+'|'+pNorm(b)+'|'+pNorm(c);
+const DUP_MSG='এই নাম, ব্র্যান্ড ও ক্যাটাগরিতে পণ্য আগে যোগ করা হয়েছে। ব্র্যান্ড বা ক্যাটাগরি আলাদা হলে একই নামে যোগ করা যায়।';
+function dupPart(name,brand,cat,exceptId,arr){const k=pKey(name,brand,cat);return (arr||db.parts).find(p=>p.id!==exceptId&&pKey(p.name,p.brand,p.cat)===k)}
+function pn(p){if(!p)return '?';const same=db.parts.filter(x=>pNorm(x.name)===pNorm(p.name));if(same.length<2)return p.name;let t=' · '+(p.brand||'—');if(same.filter(x=>pNorm(x.brand)===pNorm(p.brand)).length>1)t+=' · '+p.cat;return p.name+t}
 
 /* ===================== Start ===================== */
 db=loadDB();delete db.photos;
