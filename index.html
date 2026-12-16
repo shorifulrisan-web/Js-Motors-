@@ -74,7 +74,7 @@ body.fs1{zoom:1.12}body.fs2{zoom:1.25}
 <div class="hright"><div class="hstock" onclick="location.href='stock.html'" style="cursor:pointer" title="স্টক বিস্তারিত দেখুন"><small>বর্তমান স্টক (ক্রয়মূল্যে)</small><b id="hStock">৳0</b></div><button id="installBtn" style="display:none" onclick="installApp()">📲 ইনস্টল</button><input id="userName" placeholder="আপনার নাম (ইতিহাসের জন্য)" onchange="setUser(this.value)"><button id="undoBtn" onclick="undo()" disabled>↩ Undo</button><button id="redoBtn" onclick="redo()" disabled>↪ Redo</button><div class="pill">অফলাইন · V2</div></div></header>
 <div class="wrap">
 <nav class="tabs">
-<button class="tab active" data-tab="home">ড্যাশবোর্ড</button><button class="tab" data-tab="parts">পার্টস</button><button class="tab" data-tab="buy">ক্রয়</button><button class="tab" data-tab="sell">বিক্রয়</button><button class="tab" data-tab="dueTab">বাকি আদায়</button><button class="tab" data-tab="cashTab">টাকার খাতা</button><button class="tab" data-tab="vizTab">📊 গ্রাফ</button><button class="tab" data-tab="contactsTab">👥 যোগাযোগ</button><button class="tab" data-tab="vehTab">🚗 গাড়ি</button><button class="tab" data-tab="reports">লাভ ও রিপোর্ট</button><button class="tab" data-tab="logTab">ইতিহাস</button><button class="tab" data-tab="backupTab">ব্যাকআপ</button>
+<button class="tab active" data-tab="home">ড্যাশবোর্ড</button><button class="tab" data-tab="parts">পার্টস</button><button class="tab" data-tab="buy">ক্রয়</button><button class="tab" data-tab="sell">বিক্রয়</button><button class="tab" data-tab="dueTab">বাকি আদায়</button><button class="tab" data-tab="cashTab">টাকার খাতা</button><button class="tab" data-tab="vizTab">📊 গ্রাফ</button><button class="tab" data-tab="contactsTab">👥 যোগাযোগ</button><button class="tab" data-tab="vehTab">🚗 গাড়ি</button><button class="tab" data-tab="topTab">🏆 টপ ২০</button><button class="tab" data-tab="reports">লাভ ও রিপোর্ট</button><button class="tab" data-tab="logTab">ইতিহাস</button><button class="tab" data-tab="backupTab">ব্যাকআপ</button>
 </nav>
 <section id="home" class="panel active">
 <div id="backupNote"></div>
@@ -129,6 +129,7 @@ body.fs1{zoom:1.12}body.fs2{zoom:1.25}
 <section id="vizTab" class="panel"><div class="viz"><div class="row" style="margin-bottom:10px"><h3 style="flex:2;margin:0">ব্যবসার লাভ-লসের ঢেউ</h3><select id="vizPeriod" onchange="renderViz()"><option value="d7">৭ দিন</option><option value="d30">৩০ দিন</option><option value="m6" selected>৬ মাস</option><option value="m12">১২ মাস</option></select></div><div id="vizBody"></div></div></section>
 <section id="contactsTab" class="panel"><div class="box"><h2>👥 যোগাযোগ</h2><div style="display:flex;gap:8px;margin-bottom:10px"><button class="sm" id="ctBc" onclick="ctKind='c';renderContacts()">ক্রেতা</button><button class="sm" id="ctBs" onclick="ctKind='s';renderContacts()">সাপ্লায়ার</button></div><div class="row"><input id="ctQ" placeholder="নাম বা নম্বর খুঁজুন" oninput="renderContacts()"><select id="ctS" onchange="renderContacts()"><option value="tot">বেশি কেনা/বেচা আগে</option><option value="due">বেশি বাকি আগে</option><option value="name">নাম অনুযায়ী</option><option value="last">সাম্প্রতিক আগে</option><option value="idle">৩০ দিনের বেশি আসেনি/কেনেনি</option></select></div><div id="ctSum" class="note" style="margin:8px 0"></div><div id="ctBody"></div><p class="note">নাম বা নম্বর এডিট করলে ওই ব্যক্তির আগের সব এন্ট্রিতেও বদলে যায়। একই মানুষ দুই নামে থাকলে "এক করুন" দিন। সব পরিবর্তন ইতিহাসে লেখা থাকে এবং ↩ Undo করা যায়।</p></div></section>
 <section id="vehTab" class="panel"><div class="box"><div class="row"><h2 style="flex:2">🚗 গাড়ির মডেল ও পার্টস</h2><input id="vehQ" placeholder="গাড়ি খুঁজুন" oninput="vehRender()"><button class="primary sm" style="flex:0 0 auto" onclick="vehEdit()">➕ নতুন গাড়ি</button></div><p class="note">প্রতিটি গাড়ির মডেলে কোন কোন পার্টস, ফিল্টার ও অয়েল লাগে তা জমিয়ে রাখুন। তালিকা আপনার নিজের দেওয়া — সঠিক পার্টস নিশ্চিত করার দায়িত্ব আপনার।</p><div id="vehList"></div></div><div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">👥 ক্রেতার গাড়ি</h2><button class="sm" style="flex:0 0 auto" onclick="cvEdit()">➕ ক্রেতার গাড়ি যোগ</button></div><div id="cvList"></div></div></section>
+<section id="topTab" class="panel"><div class="box"><div class="row"><h2 style="flex:2">🏆 টপ ২০ — সেরাদের তালিকা</h2><select id="topP" onchange="topRender()"><option value="30">৩০ দিন</option><option value="90">৩ মাস</option><option value="365">১ বছর</option><option value="0" selected>সব সময়</option></select></div><p class="note">সময় বদলালে সব তালিকা বদলায় (শুধু "সবচেয়ে বেশি বাকি" সব সময়ের)। 🥇🥈🥉 প্রথম তিনজনের জন্য।</p></div><div id="topBody"></div></section>
 <section id="reports" class="panel"><div class="cards">
 <div class="card"><div class="kicker">মোট ক্রয়</div><div class="value" id="rBuy">৳0</div></div><div class="card"><div class="kicker">মোট বিক্রয়</div><div class="value" id="rSale">৳0</div></div><div class="card"><div class="kicker">বিক্রিত পণ্যের ক্রয়মূল্য</div><div class="value" id="rCogs">৳0</div></div><div class="card"><div class="kicker">মোট গ্রস লাভ</div><div class="value green" id="rProfit">৳0</div></div><div class="card"><div class="kicker">গড় লাভের হার</div><div class="value green" id="rPct">—</div></div><div class="card"><div class="kicker">দোকানের খরচ (টাকার খাতা)</div><div class="value red" id="rExp">৳0</div></div><div class="card"><div class="kicker">নিট লাভ (গ্রস লাভ − খরচ)</div><div class="value green" id="rNet">৳0</div></div>
 </div><div class="box"><h2>লাভের হিসাব</h2><p class="note">গ্রস লাভ = বিক্রয়মূল্য − বিক্রিত পণ্যের ক্রয়মূল্য (FIFO)। লাভ % = লাভ ÷ ক্রয়মূল্য × ১০০ (যেমন ১০০ টাকায় কিনে ১২০ টাকায় বিক্রি = ২০%)। গ্রস লাভ থেকে দোকানের খরচ বাদ যায় না; "টাকার খাতা"-য় খরচ এন্ট্রি দিলে উপরে নিট লাভ আলাদা দেখায়। মালিকের উত্তোলন লাভ থেকে বাদ যায় না। কোনো এন্ট্রি এডিট/ডিলিট করলে স্টক ও লাভ স্বয়ংক্রিয়ভাবে নতুন করে হিসাব হয়।</p><div class="tablewrap"><table><thead><tr><th>পার্টস</th><th>বিক্রিত পরিমাণ</th><th>বিক্রয়</th><th>বিক্রিত পণ্যের ক্রয়মূল্য</th><th>গ্রস লাভ</th><th>লাভ %</th></tr></thead><tbody id="profitBody"></tbody></table></div></div>
@@ -913,7 +914,7 @@ function renderMoney(){
   {const sel=cCat.value;cCat.innerHTML=expOpts(null);if(sel&&[...cCat.options].some(o=>o.value===sel))cCat.value=sel}
   const row=(l,v,cls)=>`<tr><td>${l}</td><td class="${cls||''}" style="text-align:right">${money(v)}</td></tr>`,byCat={};
   exps.filter(c=>!from||c.ts>=from).forEach(c=>byCat[c.cat]=r2((byCat[c.cat]||0)+c.amount));
-  eodRefresh();duePlus();slowRender();shopFill();vehRender();cvBoxRender();partSortInit();cashSum.innerHTML='<tr><th colspan="2">জমা</th></tr>'+row('শুরুর নগদ',P.open)+row('বিক্রয়ের সময় আদায়',P.salesIn)+row('বাকি আদায়',P.collect)+row('সাপ্লায়ারের ফেরত টাকা',P.sref)+row('<b>মোট জমা</b>',inn,'green')
+  eodRefresh();duePlus();slowRender();shopFill();vehRender();cvBoxRender();partSortInit();topRender();cashSum.innerHTML='<tr><th colspan="2">জমা</th></tr>'+row('শুরুর নগদ',P.open)+row('বিক্রয়ের সময় আদায়',P.salesIn)+row('বাকি আদায়',P.collect)+row('সাপ্লায়ারের ফেরত টাকা',P.sref)+row('<b>মোট জমা</b>',inn,'green')
     +'<tr><th colspan="2">খরচ</th></tr>'+row('মালামাল ক্রয় (নগদ পরিশোধ)',P.buy)+row('সাপ্লায়ারকে বাকি পরিশোধ',P.spay)+row('ক্রেতাকে টাকা ফেরত',P.refund)+row('মালিকের উত্তোলন',P.draw)+Object.keys(byCat).map(k=>row(esc(k),byCat[k])).join('')+row('<b>মোট খরচ ও উত্তোলন</b>',out,'red')
     +row('<b>এই সময়ের নিট নগদ প্রবাহ</b>',r2(inn-out),inn-out>=0?'green':'red')+pmRows(from);
   const cl=[...db.cash].sort(byTs).filter(c=>!from||c.ts>=from);
@@ -2131,6 +2132,49 @@ function vchkChanged(id,pid){if(!$(id))return false;const now=vchkSel(id).sort()
 function vchkApply(id,pid){const sel=vchkSel(id),p=part(pid);vehs().forEach(v=>{const has=v.items.findIndex(i=>i.pid===pid);if(sel.includes(v.id)&&has<0)v.items.push({pid,g:vgGuess(p),q:1});if(!sel.includes(v.id)&&has>=0)v.items.splice(has,1)});save()}
 function wuseHtml(d){return '<label>৬. কোন কোন গাড়িতে লাগে (ঐচ্ছিক)</label>'+vchkHtml('w_veh',d.use||[])+'<label>গাড়ির মডেল / ট্যাগ লিখুন (কমা দিয়ে, ঐচ্ছিক)</label><input id="w_tags" value="'+esc(d.tags||'')+'" placeholder="যেমন: Toyota Premio, Allion" oninput="wiz.d.tags=this.value">'}
 function wuseApply(n){const sel=(wiz.d.use||[]);if(!sel.length)return;vehs().forEach(v=>{if(sel.includes(v.id)&&!v.items.some(i=>i.pid===n.id))v.items.push({pid:n.id,g:vgGuess(n),q:1})});save();vehRender()}
+
+
+
+
+/* ===== টপ ২০ প্রোফাইল ===== */
+let topMC='t';
+function topRank(title,L,fmt,extra){
+  const medal=['🥇','🥈','🥉'];
+  return '<div class="box" style="margin-top:14px"><h2>'+title+'</h2>'+(L.length?L.map((a,i)=>'<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div style="width:40px;text-align:center;font-weight:800;font-size:'+(i<3?'22':'15')+'px">'+(i<3?medal[i]:(i+1))+'</div><div style="flex:1;min-width:0"><b>'+esc(a.n)+'</b>'+(i<3?' <span class="note" style="color:var(--gold)">★</span>':'')+(a.s?'<div class="note">'+a.s+'</div>':'')+'</div><div style="text-align:right;white-space:nowrap"><b>'+fmt(a)+'</b>'+(extra?extra(a):'')+'</div></div>').join(''):'<p class="empty">এই সময়ে কোনো তথ্য নেই</p>')+'</div>'}
+function topRender(){
+  const e=$('topBody');if(!e||!$('topTab').classList.contains('active'))return;const D=+$('topP').value,cut=D?Date.now()-D*864e5:0,emp=document.body.classList.contains('emp'),S=db.sales.filter(x=>!x.loss&&x.ts>=cut),top=(o,k,f)=>Object.values(o).filter(f||(a=>a[k]>0)).sort((a,b)=>b[k]-a[k]).slice(0,20);
+  const grp=(arr,kf,init,add)=>{const o={};arr.forEach(x=>{const k=kf(x);if(k===null)return;const a=o[k]||(o[k]=init(x,k));add(a,x)});return o};
+  // customers
+  const C=grp(S,x=>{const k=ctKey('c',x);return k==='__none__'?null:k},(x,k)=>({key:k,n:(x.customer||'').trim()||x.cphone||'নাম নেই',phone:'',t:0,q:0,g:0,ord:new Set(),last:0}),(a,x)=>{if(!a.phone&&x.cphone)a.phone=x.cphone;if(x.customer&&a.n==='নাম নেই')a.n=x.customer;a.t+=x.total;a.q+=sEq(x);a.g+=x.profit;a.ord.add(x.bid||x.id);if(x.ts>a.last)a.last=x.ts});
+  Object.values(C).forEach(a=>{a.c=a.ord.size;a.s=a.c+' বার · মোট '+money(r2(a.t))+(emp?'':' · লাভ '+money(r2(a.g)))+' · শেষ '+new Date(a.last).toLocaleDateString('bn-BD')});
+  const cm={t:['টাকা',a=>money(r2(a.t))],q:['পিস',a=>r3(a.q)+' পিস'],g:['লাভ',a=>money(r2(a.g))],c:['বার',a=>a.c+' বার']};if(emp)delete cm.g;if(!cm[topMC])topMC='t';
+  const cl=top(C,topMC,a=>a[topMC]>0||topMC==='g');
+  let h='<div class="box" style="margin-top:14px"><div class="row"><h2 style="flex:2">👑 সেরা ২০ ক্রেতা</h2><select id="topMC" onchange="topMC=this.value;topRender()">'+Object.keys(cm).map(k=>'<option value="'+k+'"'+(k===topMC?' selected':'')+'>'+cm[k][0]+' অনুযায়ী</option>').join('')+'</select></div>'
+   +(cl.length?cl.map((a,i)=>'<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div style="width:40px;text-align:center;font-weight:800;font-size:'+(i<3?'22':'15')+'px">'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</div><div style="flex:1;min-width:0"><b>'+esc(a.n)+'</b>'+(i<3?' <span class="note" style="color:var(--gold)">★ শীর্ষ '+(i+1)+'</span>':'')+'<div class="note">'+a.s+'</div></div><div style="text-align:right;white-space:nowrap"><b>'+cm[topMC][1](a)+'</b><div class="actions" style="margin:4px 0 0;justify-content:flex-end"><button class="sm" onclick="topProf(\''+esc(a.key).replace(/'/g,"\\'")+'\')">👤</button>'+(a.phone?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(waHref(a.phone,'আসসালামু আলাইকুম '+(a.n!=='নাম নেই'?a.n+', ':'')+((db.settings.shop||{}).name||'JS Motors')+'-এ আপনার নিয়মিত কেনাকাটার জন্য ধন্যবাদ। আবার আসবেন।'))+'">📲</a>':'')+'</div></div></div>').join(''):'<p class="empty">এই সময়ে কোনো তথ্য নেই</p>')+'</div>';
+  // products
+  const Pm=grp(S,x=>x.pid,(x,k)=>({n:pname(x),p:part(x.pid),q:0,t:0,g:0,c:0}),(a,x)=>{a.q+=sEq(x);a.t+=x.total;a.g+=x.profit;a.c++});
+  Object.values(Pm).forEach(a=>{a.n=a.p?pn(a.p):a.n;a.pc=a.t-a.g>0?a.g/(a.t-a.g)*100:0;a.s='স্টক '+(a.p?qtxt(stock(a.p),a.p.unit):'—')+' · '+a.c+' বার বিক্রি'});
+  const U=a=>a.p?ulabel(unitOf(a.p)):'';
+  h+=topRank('📦 সবচেয়ে বেশি বিক্রি হওয়া ২০ পণ্য (পরিমাণ)',top(Pm,'q'),a=>(a.p?qtxt(r3(a.q),a.p.unit):r3(a.q)));
+  h+=topRank('💰 সবচেয়ে বেশি টাকার বিক্রি ২০ পণ্য',top(Pm,'t'),a=>money(r2(a.t)));
+  if(!emp){h+=topRank('📈 সবচেয়ে বেশি লাভের ২০ পণ্য (টাকায়)',top(Pm,'g'),a=>money(r2(a.g)));
+    h+=topRank('🎯 লাভের হার সবচেয়ে বেশি ২০ পণ্য (ক্রয়মূল্যের ওপর %)',top(Pm,'pc',a=>a.pc>0&&a.c>=2),a=>(Math.round(a.pc*10)/10)+'%')}
+  // brand / category
+  const Bm=grp(S,x=>(part(x.pid)||{}).brand||'—',(x,k)=>({n:k,t:0,g:0,q:0}),(a,x)=>{a.t+=x.total;a.g+=x.profit;a.q+=sEq(x)});Object.values(Bm).forEach(a=>a.s=emp?'':'লাভ '+money(r2(a.g)));
+  h+=topRank('🏷 সেরা ব্র্যান্ড (বিক্রয় টাকা)',top(Bm,'t'),a=>money(r2(a.t)));
+  const Cm=grp(S,x=>(part(x.pid)||{}).cat||'—',(x,k)=>({n:k,t:0,g:0}),(a,x)=>{a.t+=x.total;a.g+=x.profit});Object.values(Cm).forEach(a=>a.s=emp?'':'লাভ '+money(r2(a.g)));
+  h+=topRank('🗂 সেরা ক্যাটাগরি (বিক্রয় টাকা)',top(Cm,'t'),a=>money(r2(a.t)));
+  // suppliers
+  const Sm=grp(db.purchases.filter(x=>!x.adj&&x.ts>=cut),x=>(x.supplier||'').trim()?(x.supplier||'').trim().toLowerCase():null,(x,k)=>({n:(x.supplier||'').trim(),t:0,c:0}),(a,x)=>{a.t+=x.total;a.c++});Object.values(Sm).forEach(a=>a.s=a.c+'টি ক্রয়');
+  h+=topRank('🚚 সেরা ২০ সাপ্লায়ার (আপনি যাদের কাছ থেকে বেশি কিনেছেন)',top(Sm,'t'),a=>money(r2(a.t)));
+  // sellers
+  const Lm=grp(S,x=>(x.seller||'').trim()?(x.seller||'').trim().toLowerCase():null,(x,k)=>({n:(x.seller||'').trim(),t:0,g:0,c:0}),(a,x)=>{a.t+=x.total;a.g+=x.profit;a.c++});Object.values(Lm).forEach(a=>a.s=a.c+'টি বিক্রয়'+(emp?'':' · লাভ '+money(r2(a.g))));
+  if(Object.keys(Lm).length)h+=topRank('🧑‍💼 সেরা বিক্রেতা',top(Lm,'t'),a=>money(r2(a.t)));
+  // dues
+  const Dm=dueGroups().map(g=>({n:g.name,due:g.due,s:g.phone||'ফোন নেই',phone:g.phone})).slice(0,20);
+  h+=topRank('⚠️ সবচেয়ে বেশি বাকি ২০ ক্রেতা (সব সময়)',Dm,a=>'<span class="red">'+money(a.due)+'</span>');
+  e.innerHTML=h}
+function topProf(key){ctKind='c';ctList=ctParties('c');const i=ctList.findIndex(z=>z.key===key);if(i>=0)ctProfOpen(i)}
 
 /* ===================== Start ===================== */
 ['sellPm','buyPm','cPm'].forEach(i=>{const e=$(i);if(e)e.innerHTML=PMS.map(m=>'<option>'+m+'</option>').join('')});
