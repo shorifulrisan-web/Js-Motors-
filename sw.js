@@ -1,6 +1,6 @@
 // JS Motors offline cache. আপডেট দিলে নিচের VERSION নম্বর বাড়ান।
-const VERSION='jsm-v4-27',CDN_CACHE='jsm-cdn';
-const FILES=['./','./index.html','./stock.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./pdfjs-lib.js','./pdfjs-worker.js'];
+const VERSION='jsm-v4-37',CDN_CACHE='jsm-cdn';
+const FILES=['./','./index.html','./stock.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./logo.png','./pdfjs-lib.js','./pdfjs-worker.js'];
 const CDN=['cdnjs.cloudflare.com','cdn.jsdelivr.net','tessdata.projectnaptha.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!==CDN_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
