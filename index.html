@@ -68,6 +68,7 @@ body.dark #wizBox,body.dark #impBox{background:#0e1626!important}body.dark .tab{
 body.dark [style*="#fffbea"],body.dark [style*="#fff6dd"],body.dark [style*="#e9f8f1"],body.dark .warn{background:#2c2a18!important;color:#f1e3b0!important}body.dark table th{background:#1d2b46;color:var(--ink)}body.dark a{color:#8fc1ff}
 body.dark button:not(.primary):not(.gold):not(.danger):not(.tab){background:#243455;color:#e6eaf3}body.dark .more{background:#243455}
 body.fs1{zoom:1.12}body.fs2{zoom:1.25}
+.kcard{cursor:pointer;transition:transform .08s}.kcard:active{transform:scale(.97)}.kgo{float:right;opacity:.55;font-size:18px;line-height:1}.kdt{width:100%;border-collapse:collapse;font-size:14px}.kdt td,.kdt th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}.kdt td:last-child,.kdt th:last-child{text-align:right}.kdsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.kdsum>div{border:1px solid var(--line);border-radius:10px;padding:8px}.kdsum b{display:block;font-size:17px}
 </style></head>
 <body>
 <div id="empBar">👤 কর্মচারী মোড — ক্রয়মূল্য ও লাভ লুকানো <button class="sm" onclick="empExit()" style="margin-left:8px">🔓 মালিক</button></div><header><div class="brand">JS MOTORS <small>PARTS & BUSINESS MANAGER</small></div>
@@ -79,14 +80,14 @@ body.fs1{zoom:1.12}body.fs2{zoom:1.25}
 <section id="home" class="panel active">
 <div id="backupNote"></div>
 <div class="cards">
-<div class="card"><div class="kicker">পার্টসের ধরন</div><div class="value" id="kParts">0</div></div>
-<div class="card"><div class="kicker">মোট স্টক</div><div class="value" id="kStock">0</div></div>
-<div class="card"><div class="kicker">মোট বিক্রয়</div><div class="value" id="kSales">৳0</div></div>
-<div class="card"><div class="kicker">আনুমানিক মোট লাভ</div><div class="value green" id="kProfit">৳0</div></div>
-<div class="card"><div class="kicker">গড় লাভের হার (ক্রয়মূল্যের উপর)</div><div class="value green" id="kPct">—</div></div>
-<div class="card"><div class="kicker">কাস্টমারের কাছে মোট বাকি</div><div class="value red" id="kDue">৳0</div></div>
-<div class="card"><div class="kicker">সাপ্লায়ারকে দিতে বাকি</div><div class="value red" id="kSup">৳0</div></div>
-<div class="card"><div class="kicker">হাতে নগদ (হিসাবমতো)</div><div class="value" id="kCash">৳0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('parts')" onkeydown="if(event.key==='Enter')kdOpen('parts')"><div class="kicker">পার্টসের ধরন <span class="kgo">›</span></div><div class="value" id="kParts">0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('stock')" onkeydown="if(event.key==='Enter')kdOpen('stock')"><div class="kicker">মোট স্টক <span class="kgo">›</span></div><div class="value" id="kStock">0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('sales')" onkeydown="if(event.key==='Enter')kdOpen('sales')"><div class="kicker">মোট বিক্রয় <span class="kgo">›</span></div><div class="value" id="kSales">৳0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('profit')" onkeydown="if(event.key==='Enter')kdOpen('profit')"><div class="kicker">আনুমানিক মোট লাভ <span class="kgo">›</span></div><div class="value green" id="kProfit">৳0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('pct')" onkeydown="if(event.key==='Enter')kdOpen('pct')"><div class="kicker">গড় লাভের হার (ক্রয়মূল্যের উপর) <span class="kgo">›</span></div><div class="value green" id="kPct">—</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('due')" onkeydown="if(event.key==='Enter')kdOpen('due')"><div class="kicker">কাস্টমারের কাছে মোট বাকি <span class="kgo">›</span></div><div class="value red" id="kDue">৳0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('sup')" onkeydown="if(event.key==='Enter')kdOpen('sup')"><div class="kicker">সাপ্লায়ারকে দিতে বাকি <span class="kgo">›</span></div><div class="value red" id="kSup">৳0</div></div>
+<div class="card kcard" role="button" tabindex="0" onclick="kdOpen('cash')" onkeydown="if(event.key==='Enter')kdOpen('cash')"><div class="kicker">হাতে নগদ (হিসাবমতো) <span class="kgo">›</span></div><div class="value" id="kCash">৳0</div></div>
 </div>
 <div class="box" style="margin-bottom:14px"><div class="row"><h2 style="flex:2">সময় অনুযায়ী রিপোর্ট</h2><select id="homePeriod" onchange="renderHomeRep()"><option value="d1">আজ</option><option value="d7" selected>১ সপ্তাহ (৭ দিন)</option><option value="d30">১ মাস (৩০ দিন)</option><option value="cm">এই মাস</option><option value="all">সব সময়</option></select></div><div id="homeRep"></div></div>
 <div class="box"><h2>দ্রুত কাজ</h2><div class="actions"><button class="primary" onclick="location.href='stock.html'">📦 স্টক ও দাম দেখুন</button><button class="primary" onclick="openProductWiz()">+ নতুন পণ্য যোগ</button><button class="primary" onclick="go('buy')">+ মাল ক্রয়</button><button class="gold" onclick="go('sell')">+ বিক্রয় করুন</button></div><p class="note">স্টক বাড়াতে ক্রয় এন্ট্রি করুন। বিক্রয় এন্ট্রি করলে স্টক কমবে এবং বিক্রিত পণ্যের ক্রয়মূল্য ধরে লাভ হিসাব হবে। ভুল হলে এডিট/ডিলিট করুন বা উপরের ↩ Undo চাপুন।</p></div>
@@ -2175,6 +2176,87 @@ function topRender(){
   h+=topRank('⚠️ সবচেয়ে বেশি বাকি ২০ ক্রেতা (সব সময়)',Dm,a=>'<span class="red">'+money(a.due)+'</span>');
   e.innerHTML=h}
 function topProf(key){ctKind='c';ctList=ctParties('c');const i=ctList.findIndex(z=>z.key===key);if(i>=0)ctProfOpen(i)}
+
+
+/* ===== ড্যাশবোর্ড কার্ড → বিস্তারিত ===== */
+let kd=null;
+const KD_T={parts:'🔩 পার্টসের ধরন',stock:'📦 মোট স্টক',sales:'💰 মোট বিক্রয়',profit:'📈 মোট লাভ',pct:'🎯 লাভের হার',due:'👥 ক্রেতার বাকি',sup:'🚚 সাপ্লায়ারের বাকি',cash:'💵 হাতে নগদ'};
+function kdOpen(k){kd={k,p:0,q:'',lim:40,cat:''};impShow(KD_T[k]);kdRender()}
+const kdMon=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')},kdMonL=k=>{const[y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('bn-BD',{month:'long',year:'numeric'})};
+const kdSum=a=>'<div class="kdsum">'+a.map(x=>'<div><span class="note">'+x[0]+'</span><b class="'+(x[2]||'')+'">'+x[1]+'</b></div>').join('')+'</div>';
+const kdTab=(h,rows)=>'<table class="kdt"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows.join('')||'<tr><td colspan="'+h.length+'" class="empty">কিছু নেই</td></tr>')+'</tbody></table>';
+const kdTr=c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function kdSel(){return '<select onchange="kd.p=+this.value;kd.lim=40;kdRender()" style="margin-bottom:10px"><option value="0"'+(kd.p===0?' selected':'')+'>সব সময়</option><option value="7"'+(kd.p===7?' selected':'')+'>৭ দিন</option><option value="30"'+(kd.p===30?' selected':'')+'>৩০ দিন</option><option value="90"'+(kd.p===90?' selected':'')+'>৩ মাস</option><option value="365"'+(kd.p===365?' selected':'')+'>১ বছর</option></select>'}
+function kdSearch(ph){return '<input id="kdq" placeholder="'+ph+'" value="'+esc(kd.q)+'" oninput="kd.q=this.value;kd.lim=40;kdRender(1)" style="margin-bottom:8px">'}
+function kdMore(n){return n>kd.lim?'<div class="actions"><button class="sm" onclick="kd.lim+=40;kdRender(1)">আরও দেখান ('+(n-kd.lim)+')</button></div>':''}
+function kdGo(tab){impClose();go(tab)}
+function kdRender(keep){
+  if(!kd)return;const k=kd.k,cut=kd.p?Date.now()-kd.p*864e5:0,S=db.sales.filter(x=>!x.loss&&x.ts>=cut),emp=document.body.classList.contains('emp');let h='';
+  const pv=p=>r2(p.batches.reduce((a,b)=>a+b.qty*b.cost,0)),q=(kd.q||'').trim().toLowerCase(),pf=p=>!q||(p.name+' '+(p.brand||'')+' '+(p.code||'')+' '+(p.cat||'')+' '+(p.tags||'')).toLowerCase().includes(q);
+  if(k==='parts'){
+    const C={};db.parts.forEach(p=>{const a=C[p.cat]||(C[p.cat]={n:p.cat,c:0,v:0,o:0,u:[]});a.c++;a.v+=pv(p);if(stock(p)<=0)a.o++;a.u.push([unitOf(p),stock(p)])});
+    const L=Object.values(C).sort((a,b)=>b.c-a.c);
+    h=kdSum([['মোট পার্টস',db.parts.length],['ক্যাটাগরি',L.length],['স্টক শেষ',db.parts.filter(p=>stock(p)<=0).length,'red'],['ব্র্যান্ড',new Set(db.parts.map(p=>p.brand||'—')).size]])
+     +'<h3>ক্যাটাগরি অনুযায়ী</h3>'+kdTab(['ক্যাটাগরি','পার্টস','স্টক শেষ',''],L.map(a=>kdTr(['<a href="#" onclick="kd.cat='+JSON.stringify(a.n).replace(/"/g,'&quot;')+';kd.lim=40;kdRender(1);return false">'+esc(a.n)+'</a>',a.c,a.o||'—','<span class="note">'+unitSumTxt(unitSum(a.u))+'</span>'])))
+     +'<h3 style="margin-top:14px">'+(kd.cat?esc(kd.cat)+' এর পার্টস <button class="sm" onclick="kd.cat=\'\';kdRender(1)">সব</button>':'সব পার্টস')+'</h3>'+kdSearch('খুঁজুন (নাম/কোড/ব্র্যান্ড/ট্যাগ)');
+    const P=db.parts.filter(p=>(!kd.cat||p.cat===kd.cat)&&pf(p)).sort((a,b)=>a.name.localeCompare(b.name));
+    h+=kdTab(['পার্টস','ব্র্যান্ড','স্টক'],P.slice(0,kd.lim).map(p=>kdTr([esc(p.name),esc(p.brand||'—'),qtxt(stock(p),p.unit)])))+kdMore(P.length);
+  }else if(k==='stock'){
+    const val=r2(db.parts.reduce((a,p)=>a+pv(p),0)),out=db.parts.filter(p=>stock(p)<=0),low=db.parts.filter(p=>stock(p)>0&&stock(p)<=(p.min||0));
+    h=kdSum([['মোট স্টক',unitSumTxt(unitSum(db.parts.map(p=>[unitOf(p),stock(p)])))],...(emp?[]:[['স্টকের মূল্য (ক্রয়মূল্যে)',money(val)]]),['স্টক শেষ',out.length,'red'],['কম স্টক',low.length,'red']])
+     +'<h3>একক অনুযায়ী</h3>'+kdTab(['একক','মোট'],Object.entries(unitSum(db.parts.map(p=>[unitOf(p),stock(p)]))).filter(x=>x[1]).map(([u,v])=>kdTr([esc(ulabel(u)),qtxt(v,u)])))
+     +'<h3 style="margin-top:14px">স্টকের তালিকা (টাকার মূল্যে বেশি আগে)</h3>'+kdSearch('খুঁজুন');
+    const P=db.parts.filter(p=>stock(p)>0&&pf(p)).sort((a,b)=>pv(b)-pv(a));
+    h+=kdTab(['পার্টস','স্টক','মূল্য'],P.slice(0,kd.lim).map(p=>kdTr([esc(pn(p)),qtxt(stock(p),p.unit),money(pv(p))])))+kdMore(P.length)
+     +(low.length?'<h3 style="margin-top:14px">⚠️ কম স্টক</h3>'+kdTab(['পার্টস','স্টক','সীমা'],low.slice(0,40).map(p=>kdTr([esc(pn(p)),qtxt(stock(p),p.unit),p.min])) ):'');
+  }else if(k==='sales'||k==='profit'||k==='pct'){
+    if(emp&&k!=='sales'){h='<p class="empty">কর্মচারী মোডে এটি দেখা যায় না</p>';}
+    else{
+      const T=r2(S.reduce((a,x)=>a+x.total,0)),G=r2(S.reduce((a,x)=>a+x.profit,0)),Cg=r2(T-G),bills=new Set(S.map(x=>x.bid||x.id)).size,lossAmt=r2(db.sales.filter(x=>x.loss&&x.ts>=cut).reduce((a,x)=>a+x.profit,0));
+      const M={};S.forEach(x=>{const m=M[kdMon(x.ts)]||(M[kdMon(x.ts)]={t:0,g:0,c:new Set()});m.t+=x.total;m.g+=x.profit;m.c.add(x.bid||x.id)});const ML=Object.keys(M).sort().reverse();
+      const C={};S.forEach(x=>{const c=(part(x.pid)||{}).cat||'—',a=C[c]||(C[c]={n:c,t:0,g:0});a.t+=x.total;a.g+=x.profit});
+      const Pm={};S.forEach(x=>{const a=Pm[x.pid]||(Pm[x.pid]={n:pname(x),p:part(x.pid),t:0,g:0,q:0,c:0});a.t+=x.total;a.g+=x.profit;a.q+=sEq(x);a.c++});Object.values(Pm).forEach(a=>{a.n=a.p?pn(a.p):a.n;a.pc=a.t-a.g>0?a.g/(a.t-a.g)*100:0});
+      const pc=v=>(Math.round(v*10)/10)+'%';
+      if(k==='sales'){
+        h=kdSel()+kdSum([['মোট বিক্রয়',money(T)],['বিল/বিক্রয়',bills],['গড় বিল',money(bills?r2(T/bills):0)],['আদায় হয়নি',money(r2(S.reduce((a,x)=>a+x.due,0))),'red']])
+         +'<h3>মাস অনুযায়ী</h3>'+kdTab(['মাস','বিল','বিক্রয়'],ML.map(m=>kdTr([kdMonL(m),M[m].c.size,money(r2(M[m].t))])))
+         +'<h3 style="margin-top:14px">সেরা পণ্য (টাকায়)</h3>'+kdTab(['পণ্য','পরিমাণ','টাকা'],Object.values(Pm).sort((a,b)=>b.t-a.t).slice(0,10).map(a=>kdTr([esc(a.n),a.p?qtxt(r3(a.q),a.p.unit):a.q,money(r2(a.t))])))
+         +'<h3 style="margin-top:14px">সাম্প্রতিক বিক্রয়</h3>'+kdTab(['তারিখ','পণ্য','টাকা'],[...S].sort((a,b)=>b.ts-a.ts).slice(0,kd.lim).map(x=>kdTr([esc(x.date.split(',')[0]),esc(pname(x))+(x.customer?'<div class="note">'+esc(x.customer)+'</div>':''),money(x.total)])))+kdMore(S.length)
+         +'<div class="actions"><button class="gold" onclick="kdGo(\'sell\')">বিক্রয় ট্যাবে যান</button><button onclick="kdGo(\'topTab\')">🏆 টপ ২০</button></div>';
+      }else if(k==='profit'){
+        h=kdSel()+kdSum([['মোট লাভ',money(G),'green'],['বিক্রয়',money(T)],['ক্রয়মূল্য (বিক্রিত মালের)',money(Cg)],['নষ্ট/হারানো ক্ষতি',money(Math.abs(lossAmt)),'red']])
+         +'<h3>মাস অনুযায়ী</h3>'+kdTab(['মাস','বিক্রয়','লাভ'],ML.map(m=>kdTr([kdMonL(m),money(r2(M[m].t)),'<span class="green">'+money(r2(M[m].g))+'</span>'])))
+         +'<h3 style="margin-top:14px">ক্যাটাগরি অনুযায়ী লাভ</h3>'+kdTab(['ক্যাটাগরি','বিক্রয়','লাভ'],Object.values(C).sort((a,b)=>b.g-a.g).map(a=>kdTr([esc(a.n),money(r2(a.t)),money(r2(a.g))])))
+         +'<h3 style="margin-top:14px">সবচেয়ে বেশি লাভের ১০ পণ্য</h3>'+kdTab(['পণ্য','বার','লাভ'],Object.values(Pm).sort((a,b)=>b.g-a.g).slice(0,10).map(a=>kdTr([esc(a.n),a.c,money(r2(a.g))])))
+         +'<div class="actions"><button class="gold" onclick="kdGo(\'reports\')">লাভ ও রিপোর্ট ট্যাবে যান</button></div>';
+      }else{
+        const AP=Object.values(Pm).filter(a=>a.c>=1);
+        h=kdSel()+kdSum([['গড় লাভের হার (ক্রয়মূল্যের ওপর)',Cg>0?pc(G/Cg*100):'—','green'],['বিক্রয়ের ওপর লাভ %',T>0?pc(G/T*100):'—'],['মোট লাভ',money(G)]])
+         +'<h3>ক্যাটাগরি অনুযায়ী হার</h3>'+kdTab(['ক্যাটাগরি','বিক্রয়','হার'],Object.values(C).map(a=>({a,pcv:a.t-a.g>0?a.g/(a.t-a.g)*100:0})).sort((x,y)=>y.pcv-x.pcv).map(x=>kdTr([esc(x.a.n),money(r2(x.a.t)),pc(x.pcv)])))
+         +'<h3 style="margin-top:14px">🎯 সর্বোচ্চ হারের ১০ পণ্য</h3>'+kdTab(['পণ্য','বার','হার'],[...AP].sort((a,b)=>b.pc-a.pc).slice(0,10).map(a=>kdTr([esc(a.n),a.c,pc(a.pc)])))
+         +'<h3 style="margin-top:14px">⚠️ সবচেয়ে কম হারের ১০ পণ্য</h3>'+kdTab(['পণ্য','বার','হার'],[...AP].sort((a,b)=>a.pc-b.pc).slice(0,10).map(a=>kdTr([esc(a.n),a.c,'<span class="'+(a.pc<=0?'red':'')+'">'+pc(a.pc)+'</span>'])))
+         +'<p class="note">কম হারের পণ্যের দাম আবার দেখুন।</p>';
+      }
+    }
+  }else if(k==='due'){
+    const L=dueGroups(),T=r2(L.reduce((a,g)=>a+g.due,0)),now=Date.now();
+    h=kdSum([['মোট বাকি',money(T),'red'],['ক্রেতা',L.length],['সবচেয়ে বেশি',L[0]?money(L[0].due):'—']])+'<h3>কার কত বাকি</h3>'+(L.map(g=>{const t=Math.min(...g.sales.map(x=>x.ts)),age=Math.floor((now-t)/864e5),msg='আসসালামু আলাইকুম '+(g.key==='__none__'?'':g.name+', ')+((db.settings.shop||{}).name||'JS Motors')+'-এ আপনার '+money(g.due)+' বাকি আছে। অনুগ্রহ করে সুবিধামতো পরিশোধ করবেন। ধন্যবাদ।';
+      return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div><b>'+esc(g.name)+'</b><div class="note">'+g.sales.length+'টি বিল · সবচেয়ে পুরনো '+age+' দিন</div></div><div style="text-align:right"><b class="red">'+money(g.due)+'</b><div class="actions" style="margin:4px 0 0;justify-content:flex-end">'+(g.phone?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(waHref(g.phone,msg))+'">📲</a>':'')+'<button class="sm" onclick="topProf(\''+esc(g.key).replace(/'/g,"\\'")+'\')">👤</button></div></div></div>'}).join('')||'<p class="empty">কোনো বাকি নেই ✔</p>')
+     +'<div class="actions"><button class="gold" onclick="kdGo(\'dueTab\')">বাকি ট্যাবে যান (আদায় করতে)</button></div>';
+  }else if(k==='sup'){
+    const L=supGroups(),T=r2(L.reduce((a,g)=>a+g.due,0));
+    h=kdSum([['মোট দেনা',money(T),'red'],['সাপ্লায়ার',L.length]])+'<h3>কাকে কত দিতে হবে</h3>'+(L.map(g=>'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div><b>'+esc(g.name)+'</b><div class="note">'+g.items.length+'টি ক্রয়'+(g.phone?' · '+esc(g.phone):'')+'</div></div><div style="text-align:right"><b class="red">'+money(g.due)+'</b>'+(g.phone?'<div class="actions" style="margin:4px 0 0;justify-content:flex-end"><a class="lnk" href="tel:'+esc(g.phone)+'">📞</a></div>':'')+'</div></div>').join('')||'<p class="empty">কোনো দেনা নেই ✔</p>')
+     +'<div class="actions"><button class="gold" onclick="kdGo(\'dueTab\')">দেনা ট্যাবে যান (পরিশোধ করতে)</button></div>';
+  }else if(k==='cash'){
+    const r=cashCalc(db,0);
+    h=kdSum([['হাতে নগদ (হিসাবমতো)',money(r.cash),r.cash>=0?'green':'red'],['মোট এসেছে',money(r2(r.open+r.salesIn+r.collect+r.sref))],['মোট গেছে',money(r2(r.buy+r.spay+r.exp+r.draw+r.refund))]])
+     +'<h3>কোথা থেকে এসেছে</h3>'+kdTab(['খাত','টাকা'],[kdTr(['শুরুর নগদ',money(r.open)]),kdTr(['বিক্রয়ে জমা',money(r.salesIn)]),kdTr(['বাকি আদায়',money(r.collect)]),kdTr(['সাপ্লায়ারের ফেরত',money(r.sref)])])
+     +'<h3 style="margin-top:14px">কোথায় গেছে</h3>'+kdTab(['খাত','টাকা'],[kdTr(['মাল ক্রয়',money(r.buy)]),kdTr(['সাপ্লায়ারকে পরিশোধ',money(r.spay)]),kdTr(['খরচ',money(r.exp)]),kdTr(['মালিকের উত্তোলন',money(r.draw)]),kdTr(['ক্রেতাকে ফেরত',money(r.refund)])])
+     +'<h3 style="margin-top:14px">পদ্ধতি অনুযায়ী (ক্যাশ/বিকাশ/ব্যাংক…)</h3><table class="kdt">'+pmRows(0)+'</table><div class="actions"><button class="gold" onclick="kdGo(\'cashTab\')">টাকার হিসাব ট্যাবে যান</button></div>';
+  }
+  $('impBody').innerHTML='<div class="box">'+h+'</div>';
+  if(keep&&$('kdq')){const e=$('kdq');e.focus();const l=e.value.length;e.setSelectionRange(l,l)}
+}
 
 /* ===================== Start ===================== */
 ['sellPm','buyPm','cPm'].forEach(i=>{const e=$(i);if(e)e.innerHTML=PMS.map(m=>'<option>'+m+'</option>').join('')});
