@@ -120,13 +120,13 @@ body.dark .aim.a{background:#17233a;border-color:#2c3d60}body.dark .aichip{backg
 .inv .isig{display:flex;justify-content:space-between;margin-top:46px;font-size:12px}.inv .isig div{border-top:1px solid #777;padding-top:4px;width:40%;text-align:center}
 .inv.th{font-size:12px;padding:4px;margin:auto}.inv.th .c{text-align:center}.inv.th .b{font-weight:700}.inv.th .big{font-size:14px}.inv.th .hr{border-top:1px dashed #000;margin:5px 0}.inv.th .r2{display:flex;justify-content:space-between;gap:6px}
 @media print{#printArea .inv{min-width:0}#printArea .inv th{background:#eef2f8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printArea .inv .tot .gt{-webkit-print-color-adjust:exact;print-color-adjust:exact}#printArea:has(.inv.th){padding:0}}
-.hrow2{grid-area:s;display:flex;gap:6px;align-items:center;min-width:0}header .hnoti{background:#ffffff1a!important;color:#fff!important;border:0;border-radius:20px;padding:2px 10px;font-size:13px;margin:3px 0 0;line-height:1.6}header .hnoti.has{background:#e5484d55!important}.hnoti .nbd{background:#e5484d;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-left:4px;font-weight:800}
+.hrow2{grid-area:s;display:flex;gap:6px;align-items:center;min-width:0}header .hnoti{background:#ffffff1a!important;color:#fff!important;border:0;border-radius:20px;padding:2px 10px;font-size:13px;margin:3px 0 0;line-height:1.6}header .hnoti.has{background:#e5484d55!important}#lockUsers .ulist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}#lockUsers .ulist button{border:1px solid #d6dbe4;background:#f4f6fa;color:#172033;border-radius:12px;padding:8px 12px;font-weight:700;display:flex;flex-direction:column;align-items:center;min-width:90px}#lockUsers .ulist button small{font-weight:500;font-size:11px;opacity:.75}#lockUsers .ulist button.on{background:#d6aa45;border-color:#d6aa45}.hhl b{font-weight:800}.hhl.g{background:#16845b99!important}.hhl.y{background:#d6aa4580!important}.hhl.r{background:#c4484899!important}.hnoti .nbd{background:#e5484d;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-left:4px;font-weight:800}
 .noti.rd{opacity:.6}.nnew{background:#e5484d;color:#fff;border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
 .hlogo{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:8px;box-shadow:0 0 0 1px #ffffff26}@media(max-width:440px){header .brand{font-size:15.5px!important}.hlogo{width:27px;height:27px;margin-right:6px;vertical-align:-7px}}@media(max-width:400px){header .brand .btxt{display:none}.hlogo{width:34px;height:34px}}
 .aichip.on{background:var(--gold)!important;color:#201a0b!important;font-weight:700}body.dark .lrow[style*='#fff8e1']{background:#2a2410!important}
 </style></head>
 <body>
-<div id="empBar">👤 কর্মচারী মোড — ক্রয়মূল্য ও লাভ লুকানো <button class="sm" onclick="empExit()" style="margin-left:8px">🔓 মালিক</button></div><header><div class="hl"><div class="brand"><img class="hlogo" src="icon-192.png" alt=""><span class="btxt">JS MOTORS</span> <small>PARTS & BUSINESS MANAGER</small></div><div class="hrow2"><button type="button" class="hstock" onclick="kdOpen('stock')" title="স্টক বিস্তারিত দেখুন">📦 স্টক <b id="hStock">৳0</b> <span>›</span></button><button type="button" id="notiBtn" class="hnoti" onclick="nv('noti','')" title="নোটিফিকেশন">🔔</button></div></div>
+<div id="empBar"><span id="empBarT">👤 কর্মচারী মোড — ক্রয়মূল্য ও লাভ লুকানো</span> <button class="sm" onclick="empExit()" style="margin-left:8px" id="empBarB">🔓 মালিক</button></div><header><div class="hl"><div class="brand"><img class="hlogo" src="icon-192.png" alt=""><span class="btxt">JS MOTORS</span> <small>PARTS & BUSINESS MANAGER</small></div><div class="hrow2"><button type="button" class="hstock" onclick="kdOpen('stock')" title="স্টক বিস্তারিত দেখুন">📦 স্টক <b id="hStock">৳0</b> <span>›</span></button><button type="button" id="hHealth" class="hnoti hhl ownerOnly" onclick="nv('hl','')" title="ব্যবসার হেল্থ" style="display:none">❤️</button><button type="button" id="notiBtn" class="hnoti" onclick="nv('noti','')" title="নোটিফিকেশন">🔔</button></div></div>
 <div class="hright"><button id="installBtn" style="display:none" onclick="installApp()">📲 ইনস্টল</button><input id="userName" placeholder="আপনার নাম (ইতিহাসের জন্য)" onchange="setUser(this.value)"><button id="gsBtn" onclick="nv('q','')" title="পণ্য, ক্রেতা, গাড়ি, বিল — সব জায়গায় খুঁজুন">🔍<span class="hlab"> খুঁজুন</span></button><button id="undoBtn" onclick="undo()" disabled>↩ Undo</button><button id="redoBtn" onclick="redo()" disabled>↪ Redo</button><button id="dotBtn" onclick="dotOpen()" title="আরও অপশন" aria-label="আরও অপশন">⋮</button><div class="pill">অফলাইন · V2</div></div></header>
 <div class="wrap">
 <nav class="tabs">
@@ -220,7 +220,7 @@ body.dark .aim.a{background:#17233a;border-color:#2c3d60}body.dark .aichip{backg
 <div class="modal" id="modal"><div class="sheet"><h2 id="mTitle"></h2><div id="mBody"></div><div class="actions"><button class="primary" id="mSave">সংরক্ষণ</button><button id="mCancel" onclick="closeModal()">বাতিল</button></div></div></div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="gold" onclick="undo()">↩ Undo</button></div>
 
-<div id="lockScreen" style="display:none;position:fixed;inset:0;background:#101d35;z-index:100;align-items:center;justify-content:center;padding:20px"><div style="background:white;border-radius:16px;padding:22px;width:100%;max-width:340px;text-align:center"><h2>🔒 JS MOTORS</h2><input id="lockIn" type="password" inputmode="numeric" placeholder="পিন লিখুন" style="text-align:center;font-size:20px" onkeydown="if(event.key==='Enter')tryUnlock()"><div id="lockMsg" class="red" style="min-height:22px;margin:6px 0"></div><button class="primary" style="width:100%" onclick="tryUnlock()">খুলুন</button><button class="sm" style="margin-top:12px" onclick="forgotPin()">পিন ভুলে গেছি</button></div></div>
+<div id="lockScreen" style="display:none;position:fixed;inset:0;background:#101d35;z-index:100;align-items:center;justify-content:center;padding:20px"><div style="background:white;border-radius:16px;padding:22px;width:100%;max-width:340px;text-align:center"><h2>🔒 JS MOTORS</h2><div id="lockUsers"></div><input id="lockIn" type="password" inputmode="numeric" placeholder="পিন লিখুন" style="text-align:center;font-size:20px" onkeydown="if(event.key==='Enter')tryUnlock()"><div id="lockMsg" class="red" style="min-height:22px;margin:6px 0"></div><button class="primary" style="width:100%" onclick="tryUnlock()">খুলুন</button><button class="sm" style="margin-top:12px" onclick="forgotPin()">পিন ভুলে গেছি</button></div></div>
 <script>
 /* ===================== Storage keys & helpers ===================== */
 const KEY='jsmotors_v2',OLD_KEY='jsmotors_v1',MIRROR='jsmotors_v2_mirror',UNDO_KEY='jsmotors_v2_undo',AUTO_KEY='jsmotors_v2_auto';
@@ -258,7 +258,7 @@ async function idbBoot(){
   if(lsHas(AUTO_KEY)){autoArr=rd(AUTO_KEY)||[];idbW('auto',autoArr);lsDel(AUTO_KEY)}else if(Array.isArray(RA))autoArr=RA;
   lsDel(MIRROR);
   bootFin(ch)}
-function bootFin(ch){bootWait=false;bootReady=true;try{autoSnap();prunePhotos()}catch(_){}bootOv(0);if(ch)render();stoRefresh()}
+function bootFin(ch){bootWait=false;bootReady=true;try{roleApply();if(usersOn()&&lockScreen.style.display!=='flex')lockNow();else lockUsers()}catch(_){}try{autoSnap();prunePhotos()}catch(_){}bootOv(0);if(ch)render();stoRefresh()}
 let stoTxt='',stoAt=0;const fmtB=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':(n/1048576).toFixed(1)+' MB';
 async function stoRefresh(){stoAt=Date.now();let u='',p='';
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();if(e&&e.quota)u=' · ব্যবহৃত ≈ '+fmtB(e.usage||0)+', আরও জায়গা আছে ≈ '+fmtB(Math.max(0,e.quota-(e.usage||0)))}}catch(_){}
@@ -402,7 +402,7 @@ function sanitize(x){
   const hs=new Set();
   d.history=(Array.isArray(x.history)?x.history:[]).filter(h=>h&&h.ts&&h.text&&!hs.has(h.id)&&hs.add(h.id)).slice(0,3000).map(h=>({id:String(h.id||uid()),ts:+h.ts,user:String(h.user||''),type:String(h.type||'system'),action:String(h.action||'system'),text:String(h.text),details:Array.isArray(h.details)?h.details.map(String):[]}));
   d.cash=(Array.isArray(x.cash)?x.cash:[]).map(c=>{const ts=num(c.ts,Date.now()),sid=String(c.sid||'');return{id:fix(c.id),ts,date:String(c.date||new Date(ts).toLocaleString('bn-BD')),kind:['collect','spay','exp','draw','open','refund','sref','inc'].includes(c.kind)?c.kind:'exp',sid,cat:String(c.cat||''),amount:num(c.amount,NaN),note:String(c.note||''),pm:PMS.includes(c.pm)?c.pm:''}});
-  d.settings={veh:(()=>{const L=x.settings&&x.settings.veh;return Array.isArray(L)?L.filter(v=>v&&v.name).slice(0,500).map(v=>({id:String(v.id||uid()),name:String(v.name).slice(0,80),note:String(v.note||'').slice(0,200),items:(Array.isArray(v.items)?v.items:[]).slice(0,300).map(i=>({pid:String(i.pid||''),g:String(i.g||'অন্যান্য').slice(0,40),q:Math.max(0,+i.q||1)})).filter(i=>i.pid)})):[]})(),cveh:(()=>{const L=x.settings&&x.settings.cveh;return Array.isArray(L)?L.filter(v=>v&&v.ck&&v.vid).slice(0,3000).map(v=>({id:String(v.id||uid()),ck:String(v.ck).slice(0,80),cn:String(v.cn||v.ck).slice(0,80),vid:String(v.vid),plate:String(v.plate||'').slice(0,30),note:String(v.note||'').slice(0,200)})):[]})(),ctype:(()=>{const o={},L=x.settings&&x.settings.ctype;if(L&&typeof L==='object')Object.keys(L).forEach(k=>{if(L[k]==='w')o[String(k).slice(0,80)]='w'});return o})(),shop:{logo:(v=>/^data:image\/(png|jpeg|webp);base64,/.test(v)&&v.length<300000?v:'')(String(x.settings?.shop?.logo||'')),name:String(x.settings?.shop?.name||'').slice(0,60),phone:String(x.settings?.shop?.phone||'').slice(0,30),addr:String(x.settings?.shop?.addr||'').slice(0,120)},limits:(()=>{const o={},L=x.settings&&x.settings.limits;if(L&&typeof L==='object')Object.keys(L).forEach(k=>{if(+L[k]>=0)o[String(k).slice(0,80)]=+L[k]});return o})(),defLimit:Math.max(0,+(x.settings&&x.settings.defLimit)||0),remDays:Math.max(1,Math.floor(+(x.settings&&x.settings.remDays)||15)),user:String(x.settings?.user||''),lastBackup:x.settings?.lastBackup||null,units:(Array.isArray(x.settings?.units)?x.settings.units:[]).map(u=>({n:String(u&&u.n||'').trim(),dec:!!(u&&u.dec)})).filter(u=>u.n),brands:(Array.isArray(x.settings?.brands)?x.settings.brands:[]).map(b=>String(b||'').trim()).filter(Boolean),dem:(()=>{const L=x.settings&&x.settings.dem;return Array.isArray(L)?L.filter(v=>v&&(v.pid||v.nm)).slice(0,5000).map(v=>({id:String(v.id||uid()),ts:+v.ts||Date.now(),pid:String(v.pid||''),nm:String(v.nm||'').slice(0,120),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),q:Math.max(0,+v.q||1),note:String(v.note||'').slice(0,200),st:['open','done','cancel'].includes(v.st)?v.st:'open',dts:+v.dts||0,ntf:+v.ntf||0,auto:v.auto?1:0})):[]})(),quo:(()=>{const L=x.settings&&x.settings.quo;return Array.isArray(L)?L.filter(v=>v&&Array.isArray(v.items)).slice(0,3000).map(v=>({id:String(v.id||uid()),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),cid:String(v.cid||''),items:v.items.slice(0,200).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0)})).filter(i=>i.pid&&i.q>0),note:String(v.note||'').slice(0,300),st:['open','accepted','billed','cancel'].includes(v.st)?v.st:'open',bts:+v.bts||0,vd:Math.max(1,Math.min(365,Math.floor(+v.vd||7)))})):[]})(),quoN:Math.max(0,Math.floor(+(x.settings&&x.settings.quoN)||0)),po:(()=>{const L=x.settings&&x.settings.po;return Array.isArray(L)?L.filter(v=>v&&v.id).slice(0,3000).map(v=>({id:String(v.id),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),sup:String(v.sup||'').slice(0,80),ph:String(v.ph||'').slice(0,30),due:+v.due||0,items:(Array.isArray(v.items)?v.items:[]).slice(0,200).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0),rcv:Math.max(0,+(i&&i.rcv)||0)})).filter(i=>i.pid),note:String(v.note||'').slice(0,300),st:['open','partial','done','cancel'].includes(v.st)?v.st:'open'})):[]})(),poN:Math.max(0,Math.floor(+(x.settings&&x.settings.poN)||0)),jobs:(()=>{const L=x.settings&&x.settings.jobs;return Array.isArray(L)?L.filter(v=>v&&v.id).slice(0,5000).map(v=>({id:String(v.id),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),cid:String(v.cid||''),veh:String(v.veh||'').slice(0,80),plate:String(v.plate||'').slice(0,30),prob:String(v.prob||'').slice(0,1000),mech:String(v.mech||'').slice(0,60),st:['pending','progress','done','delivered'].includes(v.st)?v.st:'pending',parts:(Array.isArray(v.parts)?v.parts:[]).slice(0,100).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0)})).filter(i=>i.pid),labor:(Array.isArray(v.labor)?v.labor:[]).slice(0,50).map(l=>({t:String(l&&l.t||'').slice(0,120),a:Math.max(0,+(l&&l.a)||0)})),svc:Math.max(0,+v.svc||0),disc:Math.max(0,+v.disc||0),adv:Math.max(0,+v.adv||0),out:(Array.isArray(v.out)?v.out:[]).slice(0,50).map(l=>({t:String(l&&l.t||'').slice(0,120),a:Math.max(0,+(l&&l.a)||0)})),note:String(v.note||'').slice(0,500),bid:String(v.bid||''),dts:+v.dts||0,lb:+v.lb||0})):[]})(),jobN:Math.max(0,Math.floor(+(x.settings&&x.settings.jobN)||0)),owner:{wa:String(x.settings?.owner?.wa||'').slice(0,20),email:String(x.settings?.owner?.email||'').slice(0,120)},cinfo:(()=>{const o={},L=x.settings&&x.settings.cinfo;if(L&&typeof L==='object')Object.keys(L).slice(0,8000).forEach(k=>{const v=L[k]||{};o[String(k).slice(0,90)]={addr:String(v.addr||'').slice(0,200),note:String(v.note||'').slice(0,1000)}});return o})(),staff:(()=>{const L=x.settings&&x.settings.staff;return Array.isArray(L)?L.filter(v=>v&&v.name).slice(0,200).map(v=>({id:String(v.id||uid()),name:String(v.name).slice(0,80),ph:String(v.ph||'').slice(0,30),sal:Math.max(0,+v.sal||0),ts:+v.ts||Date.now(),act:v.act!==false})):[]})(),lostSent:(()=>{const o={},L=x.settings&&x.settings.lostSent;if(L&&typeof L==='object')Object.keys(L).slice(0,5000).forEach(k=>{if(+L[k]>0)o[String(k).slice(0,90)]=+L[k]});return o})(),svc:{days:Math.max(15,Math.min(730,Math.floor(+(x.settings?.svc?.days)||90))),sent:(()=>{const o={},L=x.settings?.svc?.sent;if(L&&typeof L==='object')Object.keys(L).slice(0,3000).forEach(k=>{if(+L[k]>0)o[String(k).slice(0,40)]=+L[k]});return o})()}};
+  d.settings={veh:(()=>{const L=x.settings&&x.settings.veh;return Array.isArray(L)?L.filter(v=>v&&v.name).slice(0,500).map(v=>({id:String(v.id||uid()),name:String(v.name).slice(0,80),note:String(v.note||'').slice(0,200),items:(Array.isArray(v.items)?v.items:[]).slice(0,300).map(i=>({pid:String(i.pid||''),g:String(i.g||'অন্যান্য').slice(0,40),q:Math.max(0,+i.q||1)})).filter(i=>i.pid)})):[]})(),cveh:(()=>{const L=x.settings&&x.settings.cveh;return Array.isArray(L)?L.filter(v=>v&&v.ck&&v.vid).slice(0,3000).map(v=>({id:String(v.id||uid()),ck:String(v.ck).slice(0,80),cn:String(v.cn||v.ck).slice(0,80),vid:String(v.vid),plate:String(v.plate||'').slice(0,30),note:String(v.note||'').slice(0,200)})):[]})(),ctype:(()=>{const o={},L=x.settings&&x.settings.ctype;if(L&&typeof L==='object')Object.keys(L).forEach(k=>{if(L[k]==='w')o[String(k).slice(0,80)]='w'});return o})(),shop:{logo:(v=>/^data:image\/(png|jpeg|webp);base64,/.test(v)&&v.length<300000?v:'')(String(x.settings?.shop?.logo||'')),name:String(x.settings?.shop?.name||'').slice(0,60),phone:String(x.settings?.shop?.phone||'').slice(0,30),addr:String(x.settings?.shop?.addr||'').slice(0,120)},limits:(()=>{const o={},L=x.settings&&x.settings.limits;if(L&&typeof L==='object')Object.keys(L).forEach(k=>{if(+L[k]>=0)o[String(k).slice(0,80)]=+L[k]});return o})(),defLimit:Math.max(0,+(x.settings&&x.settings.defLimit)||0),remDays:Math.max(1,Math.floor(+(x.settings&&x.settings.remDays)||15)),user:String(x.settings?.user||''),lastBackup:x.settings?.lastBackup||null,units:(Array.isArray(x.settings?.units)?x.settings.units:[]).map(u=>({n:String(u&&u.n||'').trim(),dec:!!(u&&u.dec)})).filter(u=>u.n),brands:(Array.isArray(x.settings?.brands)?x.settings.brands:[]).map(b=>String(b||'').trim()).filter(Boolean),dem:(()=>{const L=x.settings&&x.settings.dem;return Array.isArray(L)?L.filter(v=>v&&(v.pid||v.nm)).slice(0,5000).map(v=>({id:String(v.id||uid()),ts:+v.ts||Date.now(),pid:String(v.pid||''),nm:String(v.nm||'').slice(0,120),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),q:Math.max(0,+v.q||1),note:String(v.note||'').slice(0,200),st:['open','done','cancel'].includes(v.st)?v.st:'open',dts:+v.dts||0,ntf:+v.ntf||0,auto:v.auto?1:0})):[]})(),quo:(()=>{const L=x.settings&&x.settings.quo;return Array.isArray(L)?L.filter(v=>v&&Array.isArray(v.items)).slice(0,3000).map(v=>({id:String(v.id||uid()),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),cid:String(v.cid||''),items:v.items.slice(0,200).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0)})).filter(i=>i.pid&&i.q>0),note:String(v.note||'').slice(0,300),st:['open','accepted','billed','cancel'].includes(v.st)?v.st:'open',bts:+v.bts||0,vd:Math.max(1,Math.min(365,Math.floor(+v.vd||7)))})):[]})(),quoN:Math.max(0,Math.floor(+(x.settings&&x.settings.quoN)||0)),po:(()=>{const L=x.settings&&x.settings.po;return Array.isArray(L)?L.filter(v=>v&&v.id).slice(0,3000).map(v=>({id:String(v.id),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),sup:String(v.sup||'').slice(0,80),ph:String(v.ph||'').slice(0,30),due:+v.due||0,items:(Array.isArray(v.items)?v.items:[]).slice(0,200).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0),rcv:Math.max(0,+(i&&i.rcv)||0)})).filter(i=>i.pid),note:String(v.note||'').slice(0,300),st:['open','partial','done','cancel'].includes(v.st)?v.st:'open'})):[]})(),poN:Math.max(0,Math.floor(+(x.settings&&x.settings.poN)||0)),jobs:(()=>{const L=x.settings&&x.settings.jobs;return Array.isArray(L)?L.filter(v=>v&&v.id).slice(0,5000).map(v=>({id:String(v.id),no:Math.max(1,Math.floor(+v.no||1)),ts:+v.ts||Date.now(),cn:String(v.cn||'').slice(0,80),ph:String(v.ph||'').slice(0,30),cid:String(v.cid||''),veh:String(v.veh||'').slice(0,80),plate:String(v.plate||'').slice(0,30),prob:String(v.prob||'').slice(0,1000),mech:String(v.mech||'').slice(0,60),st:['pending','progress','done','delivered'].includes(v.st)?v.st:'pending',parts:(Array.isArray(v.parts)?v.parts:[]).slice(0,100).map(i=>({pid:String(i&&i.pid||''),q:Math.max(0,+(i&&i.q)||0),pr:Math.max(0,+(i&&i.pr)||0)})).filter(i=>i.pid),labor:(Array.isArray(v.labor)?v.labor:[]).slice(0,50).map(l=>({t:String(l&&l.t||'').slice(0,120),a:Math.max(0,+(l&&l.a)||0)})),svc:Math.max(0,+v.svc||0),disc:Math.max(0,+v.disc||0),adv:Math.max(0,+v.adv||0),out:(Array.isArray(v.out)?v.out:[]).slice(0,50).map(l=>({t:String(l&&l.t||'').slice(0,120),a:Math.max(0,+(l&&l.a)||0)})),note:String(v.note||'').slice(0,500),bid:String(v.bid||''),dts:+v.dts||0,lb:+v.lb||0})):[]})(),jobN:Math.max(0,Math.floor(+(x.settings&&x.settings.jobN)||0)),owner:{wa:String(x.settings?.owner?.wa||'').slice(0,20),email:String(x.settings?.owner?.email||'').slice(0,120)},cinfo:(()=>{const o={},L=x.settings&&x.settings.cinfo;if(L&&typeof L==='object')Object.keys(L).slice(0,8000).forEach(k=>{const v=L[k]||{};o[String(k).slice(0,90)]={addr:String(v.addr||'').slice(0,200),note:String(v.note||'').slice(0,1000)}});return o})(),staff:(()=>{const L=x.settings&&x.settings.staff;return Array.isArray(L)?L.filter(v=>v&&v.name).slice(0,200).map(v=>({id:String(v.id||uid()),name:String(v.name).slice(0,80),ph:String(v.ph||'').slice(0,30),sal:Math.max(0,+v.sal||0),ts:+v.ts||Date.now(),act:v.act!==false})):[]})(),users:(()=>{const L=x.settings&&x.settings.users;return Array.isArray(L)?L.filter(u=>u&&u.name&&u.pin).slice(0,30).map(u=>({id:String(u.id||uid()),name:String(u.name).slice(0,40),role:['owner','manager','emp'].includes(u.role)?u.role:'emp',pin:String(u.pin).slice(0,40),ts:+u.ts||Date.now()})):[]})(),lostSent:(()=>{const o={},L=x.settings&&x.settings.lostSent;if(L&&typeof L==='object')Object.keys(L).slice(0,5000).forEach(k=>{if(+L[k]>0)o[String(k).slice(0,90)]=+L[k]});return o})(),svc:{days:Math.max(15,Math.min(730,Math.floor(+(x.settings?.svc?.days)||90))),sent:(()=>{const o={},L=x.settings?.svc?.sent;if(L&&typeof L==='object')Object.keys(L).slice(0,3000).forEach(k=>{if(+L[k]>0)o[String(k).slice(0,40)]=+L[k]});return o})()}};
   const err=recompute(d);if(err)throw new Error(err);
   return d;
 }
@@ -445,7 +445,7 @@ function persist(){
 }
 function save(){persist();render()}
 function setUser(v){db.settings.user=v.trim();persist()}
-const actor=()=>(db.settings.user||'').trim()||'নাম দেওয়া হয়নি';
+const actor=()=>meName()||'নাম দেওয়া হয়নি';
 
 /* ===================== Undo ===================== */
 const core=d=>({parts:d.parts.map(({batches,...p})=>p),purchases:d.purchases,sales:d.sales,cash:d.cash||[]});
@@ -818,7 +818,7 @@ function updatePreview(){
 }
 function sale(){
   if(cart.length)return saleCart();
-  const pid=sellPart.value,q=parseQ(sellQty.value,unitOf(part(sellPart.value))),ps=sellPrice.value,price=+ps,paid=+sellPaid.value,cust=customer.value.trim(),cph=customerPhone.value.trim(),sel=seller.value.trim()||(db.settings.user||'').trim();
+  const pid=sellPart.value,q=parseQ(sellQty.value,unitOf(part(sellPart.value))),ps=sellPrice.value,price=+ps,paid=+sellPaid.value,cust=customer.value.trim(),cph=customerPhone.value.trim(),sel=seller.value.trim()||meName();
   const p=part(pid);if(!p)return alert('আগে পার্টস যোগ করুন');
   if(!qtyOk(q,unitOf(p))||ps===''||!(price>=0)||!(paid>=0))return alert(!qtyOk(q,unitOf(p))?qtyMsg(unitOf(p)):'পরিমাণ ও দাম ঠিকভাবে দিন');
   if(badPhone(cph))return alert('কাস্টমারের ফোন নম্বর সঠিক নয়');
@@ -867,7 +867,7 @@ function addToCart(){
   cart.push({pid,qty:q,price});sellQty.value=1;sellPrice.value='';render();return true;
 }
 function saleCart(){
-  const cust=customer.value.trim(),cph=customerPhone.value.trim(),sel=seller.value.trim()||(db.settings.user||'').trim(),paid=+sellPaid.value,lines=cart.map(c=>({...c}));
+  const cust=customer.value.trim(),cph=customerPhone.value.trim(),sel=seller.value.trim()||meName(),paid=+sellPaid.value,lines=cart.map(c=>({...c}));
   const sub=r2(lines.reduce((z,c)=>z+c.qty*c.price-(c.disc||0),0)),bd=discOf(sub),total=r2(sub-bd);{let left=bd;lines.forEach((c,i)=>{const n=r2(c.qty*c.price-(c.disc||0)),sh=Math.min(n,i===lines.length-1?left:r2(sub>0?bd*n/sub:0));c.d2=r2((c.disc||0)+sh);left=r2(left-sh)})}
   if(!(paid>=0))return alert('জমা টাকা ঠিকভাবে দিন');
   if(paid>total+1e-9)return alert('জমা টাকা মোট বিলের চেয়ে বেশি হতে পারে না');
@@ -1014,7 +1014,7 @@ function renderMoney(){
   kDue.textContent=money(dueAll);kCash.textContent=money(all.cash);rExp.textContent=money(totExp);rNet.textContent=money(net);rNet.className='value '+(net>=0?'green':'red');
   const sgs=supGroups(),supAll=r2(sgs.reduce((z,g)=>z+g.due,0));kSup.textContent=dSup.textContent=money(supAll);
   supList.innerHTML=sgs.map(g=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${g.key==='__none__'?esc(g.name):lk('ct',{k:'s',key:g.key},esc(g.name))}</b>${g.phone?'<div class="note">📞 '+esc(g.phone)+'</div>':''}</div><div class="red" style="font-size:20px;font-weight:800">${money(g.due)}</div></div><ul class="dl">${g.items.map(x=>'<li>'+lk('prod',x.pid,esc(pname(x)))+' × '+qtxt(x.qty,unitOf(part(x.pid)))+' — বাকি '+money(x.due)+' ('+esc(x.date)+')</li>').join('')}</ul><div class="actions" style="margin-top:8px"><button class="gold sm" data-act="payflow" data-id="${esc(g.key)}">💸 টাকা দিলাম</button>${g.phone?`<a class="lnk" href="${esc(telHref(g.phone))}">📞 কল</a>`:''}</div></div>`).join('')||'<div class="empty">সাপ্লায়ারের কাছে কোনো বাকি নেই</div>';
-  pinStatus.textContent=hasPin()?'🔒 পিন লক চালু আছে':'পিন লক বন্ধ আছে';
+  pinStatus.textContent=usersOn()?'👥 ব্যবহারকারী লগইন চালু — প্রত্যেকের আলাদা পিন (⋮ → ব্যবহারকারী ও অনুমতি)':hasPin()?'🔒 পিন লক চালু আছে':'পিন লক বন্ধ আছে';
   dTotal.textContent=money(dueAll);dCount.textContent=groups.length;cCash.textContent=money(all.cash);
   const inn=r2(P.open+P.salesIn+P.collect+P.sref+P.inc),out=r2(P.buy+P.spay+P.exp+P.draw+P.refund);cIn.textContent=money(inn);cOut.textContent=money(out);
   {const sel=cCat.value;cCat.innerHTML=expOpts(null);if(sel&&[...cCat.options].some(o=>o.value===sel))cCat.value=sel}
@@ -1245,11 +1245,11 @@ function exportCsv(k){
 }
 const PIN_KEY='jsmotors_pin';
 const hashPin=p=>{let h1=0xdeadbeef,h2=0x41c6ce57;const t='jsm:'+p;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
-const hasPin=()=>{try{return !!localStorage.getItem(PIN_KEY)}catch(_){return false}};
-function lockNow(){if(hasPin()){lockScreen.style.display='flex';lockIn.value='';lockMsg.textContent=''}}
-function tryUnlock(){if(hashPin(lockIn.value.trim())===localStorage.getItem(PIN_KEY)){lockScreen.style.display='none';lockIn.value='';lockMsg.textContent=''}else{lockMsg.textContent='পিন ঠিক নয়';lockIn.value=''}}
-function setPin(){const v=pinNew.value.trim();if(!/^\d{4,8}$/.test(v))return alert('৪ থেকে ৮ সংখ্যার পিন দিন');try{localStorage.setItem(PIN_KEY,hashPin(v))}catch(_){return alert('পিন সংরক্ষণ করা যায়নি')}pinNew.value='';render();toast('পিন চালু হয়েছে। অ্যাপ খুললে বা ২ মিনিট পরে ফিরলে পিন চাইবে।',false)}
-function clearPin(){if(!hasPin())return;const v=prompt('বর্তমান পিন লিখুন');if(v===null)return;if(hashPin(v.trim())!==localStorage.getItem(PIN_KEY))return alert('পিন ঠিক নয়');localStorage.removeItem(PIN_KEY);render();toast('পিন বন্ধ হয়েছে',false)}
+const hasPin=()=>{if(usersOn())return true;try{return !!localStorage.getItem(PIN_KEY)}catch(_){return false}};
+function lockNow(){if(hasPin()){lockScreen.style.display='flex';lockIn.value='';lockMsg.textContent='';lockUsers()}}
+function tryUnlock(){if(usersOn())return userLogin();if(hashPin(lockIn.value.trim())===localStorage.getItem(PIN_KEY)){lockScreen.style.display='none';lockIn.value='';lockMsg.textContent=''}else{lockMsg.textContent='পিন ঠিক নয়';lockIn.value=''}}
+function setPin(){if(usersOn())return alert('ব্যবহারকারী লগইন চালু আছে। প্রত্যেকের পিন ⋮ → "👥 ব্যবহারকারী ও অনুমতি" থেকে বদলান।');const v=pinNew.value.trim();if(!/^\d{4,8}$/.test(v))return alert('৪ থেকে ৮ সংখ্যার পিন দিন');try{localStorage.setItem(PIN_KEY,hashPin(v))}catch(_){return alert('পিন সংরক্ষণ করা যায়নি')}pinNew.value='';render();toast('পিন চালু হয়েছে। অ্যাপ খুললে বা ২ মিনিট পরে ফিরলে পিন চাইবে।',false)}
+function clearPin(){if(usersOn())return alert('ব্যবহারকারী লগইন চালু আছে। পিন ⋮ → "👥 ব্যবহারকারী ও অনুমতি" থেকে ঠিক করুন।');if(!hasPin())return;const v=prompt('বর্তমান পিন লিখুন');if(v===null)return;if(hashPin(v.trim())!==localStorage.getItem(PIN_KEY))return alert('পিন ঠিক নয়');localStorage.removeItem(PIN_KEY);render();toast('পিন বন্ধ হয়েছে',false)}
 function forgotPin(){if(confirm('পিন ভুলে গেলে রিসেট করতে এই ডিভাইসের সব JS Motors ডেটা মুছে যাবে। পরে ব্যাকআপ ফাইল বা Drive থেকে ফিরিয়ে আনতে পারবেন।\n\nমুছে রিসেট করবেন?')){try{Object.keys(localStorage).filter(k=>k.startsWith('jsmotors')).forEach(k=>localStorage.removeItem(k))}catch(_){}let gone=false;const rl=()=>{if(!gone){gone=true;location.reload()}};try{if(IDB.db)IDB.db.close();IDB.st='fail';const q=indexedDB.deleteDatabase('jsmotors');q.onsuccess=q.onerror=q.onblocked=rl}catch(_){rl()}setTimeout(rl,2000)}}
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>120000){hiddenAt=0;lockNow()}});
@@ -1376,7 +1376,8 @@ function renderViz(){
    +'<div class="vc span2"><h3>নিট লাভ-লসের ঢেউ</h3>'+wave+'<div class="note" style="color:#8f9bc4">নীল = লাভের সময়, গোলাপি = লসের সময় (লাভ − দোকানের খরচ)</div><div class="vbtn" onclick="go(\'reports\')"><span>সম্পূর্ণ রিপোর্ট দেখুন</span><b>•••</b></div></div>'
    +'<div class="vc"><h3>ক্যাটাগরি অনুযায়ী বিক্রয়</h3>'+vDonut(cat,cols,vSh(tot),'মোট বিক্রয়')+'</div><div class="vc"><h3>আদায় বনাম বাকি</h3>'+vDonut([{l:'আদায়',v:Math.max(0,tot-due)},{l:'বাকি',v:due}],['#c85ff0','#ff5c8a'],vSh(due),'মোট বাকি')+'</div><div class="vc span2"><h3>সপ্তাহের কোন দিন কত বিক্রয়</h3>'+bars+'</div></div>';
 }
-function renderHStock(){const v=r2(db.parts.reduce((z,p)=>z+p.batches.reduce((q,b)=>q+b.qty*b.cost,0),0));$('hStock').textContent=money(v)}
+function renderHStock(){const v=r2(db.parts.reduce((z,p)=>z+p.batches.reduce((q,b)=>q+b.qty*b.cost,0),0));$('hStock').textContent=money(v);hlChip()}
+function hlChip(){const e=$('hHealth');if(!e)return;try{if(!db.sales.length&&!db.purchases.length){e.style.display='none';return}const sc=hlData().score;e.style.display='';e.className='hnoti hhl ownerOnly'+(sc===null?'':sc>=75?' g':sc>=50?' y':' r');e.innerHTML='❤️ '+(sc===null?'হেল্থ':'<b>'+sc+'</b>')}catch(_){e.style.display='none'}}
 function renderHomeRep(){
   const v=$('homePeriod').value,now=new Date(),sd=n=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-n).getTime();
   let a,p0;if(v==='all'){a=0;p0=null}else if(v==='cm'){a=new Date(now.getFullYear(),now.getMonth(),1).getTime();p0=new Date(now.getFullYear(),now.getMonth()-1,1).getTime()}else{const n=+v.slice(1);a=sd(n-1);p0=sd(2*n-1)}
@@ -1482,19 +1483,19 @@ async function impOcr(cv){
   return out}
 function impOpen(){
   imp=null;impShow('📥 স্টক যোগ');
-  $('impBody').innerHTML='<div class="box"><p><b>PDF থেকে তথ্য পড়ে স্টকে যোগ।</b> প্রিভিউ ও মিলানোর পর আপনি <u>নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div class="box" style="margin-top:10px;border:2px solid var(--gold,#c9a227)"><p><b>📚 ক্যাটালগ/প্রাইস-লিস্ট থেকে শুধু পণ্য যোগ</b> (স্টক বা ক্রয় হবে না, সংখ্যা ০)। একবার সব পণ্য যোগ করে রাখলে পরে নতুন মাল এলে সার্চ দিয়ে স্টক বাড়াবেন।</p><input type="file" accept="application/pdf,image/*" onchange="catPick(this)"></div><div id="impRes"></div>';
+  $('impBody').innerHTML='<div class="box"><p><b>📦 স্টকের ফাইল (ইনভয়েস/মেমো/চালান) থেকে স্টকসহ যোগ</b> — পরিমাণ, কেনা দাম আর মোট টাকা PDF থেকেই আসবে। প্রিভিউ ও মিলানোর পর আপনি <u>নিশ্চিত না করা পর্যন্ত কিছুই বদলায় না</u>।</p><input type="file" accept="application/pdf,image/*" onchange="impPick(this)"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="impForce" style="width:auto"> জোর করে OCR চালান (স্ক্যান করা ফাইলের জন্য)</label><p class="note">টেক্সট-ওয়ালা PDF সরাসরি পড়া হয়। স্ক্যান করা PDF/ছবি OCR দিয়ে পড়া হয়, যার সঠিকতা কম হতে পারে, তাই সব সারি মিলিয়ে নেবেন। টেক্সট-ওয়ালা PDF ইন্টারনেট ছাড়াই পড়া যায়; OCR প্রথমবার চালাতে ইন্টারনেট লাগে।</p><div id="impSt" class="note"></div></div><div class="box" style="margin-top:10px;border:2px solid var(--gold,#c9a227)"><p><b>📚 ক্যাটালগ/প্রাইস-লিস্ট থেকে শুধু পণ্যের তালিকা</b></p><p class="note" style="margin-top:0">নাম, কোড, ক্যাটাগরি আর বিবরণ (কোন গাড়িতে লাগে, সাইজ, OEM নম্বর) যোগ হবে। দাম, পরিমাণ, মোট টাকা যোগ হবে না, স্টক ০ থাকবে। আগে থেকে থাকা পণ্য বাদ যাবে। পরে মাল কিনলে "ক্রয়" থেকে পরিমাণ আর দাম লিখবেন।</p><input type="file" accept="application/pdf,image/*" onchange="catPick(this)"></div><div id="impRes"></div>';
 }
 function impShow(t){if(!hasLayer('imp'))layerOpen('imp',impCloseUI);$('impBox').style.display='block';document.body.style.overflow='hidden';$('impTitle').textContent=t||'📥 স্টক যোগ';$('impTitle').dataset.p=''}
 function impCloseUI(){$('impBox').style.display='none';document.body.style.overflow='';imp=null;bc=null;ctProf=null;NV=[];kd=null;vd=null;$('impBack').style.display='none'}
 function impClose(){const n=NAVL.filter(l=>l.id==='nv').length;impCloseUI();layerShut([...Array(n).fill('nv'),'imp'])}
-async function impPick(inp){
-  const f=inp.files[0];if(!f)return;$('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
-  try{const r=await impRead(f,$('impForce').checked),pr=impParse(r.pages);
+async function impPick(inp){const f=inp.files[0];inp.value='';if(f)impPickF(f)}
+async function impPickF(f){
+  $('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
+  try{const r=await impRead(f,!!($('impForce')&&$('impForce').checked)),pr=impParse(r.pages);
     const cf=r.pages.flatMap(P=>P.items.map(t=>t.c).filter(c=>c!==undefined));const lowc=cf.length&&cf.reduce((a,b)=>a+b,0)/cf.length<70;
     imp={file:f.name,method:r.method,pages:r.pages.length,panels:pr.panels,M:pr.M,rows:pr.rows,warn:pr.warn.slice()};if(lowc)imp.warn.push('OCR-এর নিশ্চয়তা কম — নাম ও সংখ্যা ভালো করে মিলিয়ে নিন');
     impSt('✔ পড়া শেষ ('+esc(r.method)+')');impRender();
   }catch(e){impSt('<span class="wn">❌ '+esc(e.message||e)+'</span>')}
-  inp.value='';
 }
 function impRender(){
   const M=imp.M;
@@ -1907,57 +1908,158 @@ function impParseRetail(pages){
   return{rows,skipped};
 }
 
+/* ===== ক্যাটালগ টেবিল পড়া (কলামের শিরোনাম দেখে: কোড, গাড়ি, সাইজ, OEM, ক্যাটাগরি; দাম ও পরিমাণ বাদ) ===== */
+const TBL_ROLE=[['sl',c=>/^(SL|SLNO|SL#|SL\/NO|SN|SNO|NO|SERIAL.*|S\/N)$/.test(c)],
+  ['qty',(c,t)=>/qty|quantity|\bctn\b|carton/i.test(t)],
+  ['pack',(c,t)=>/\bpack/i.test(t)],
+  ['price',(c,t)=>/price|rate|mrp|amount|total|^new\b|\bp\.$|^tk\b|টাকা|দাম|মূল্য/i.test(t)],
+  ['oem',(c,t)=>/o\.?\s*e\.?\s*m|other\s*part|^part(\s*number)?$|part\s*number|\bref/i.test(t)],
+  ['code',(c,t)=>/part\s*\.?\s*no|partno|filter\s*no|sakura\s*no|^code$|item\s*code|model\s*no|কোড/i.test(t)],
+  ['name',(c,t)=>/description|product|item\s*name|particular|বিবরণ|পণ্য/i.test(t)],
+  ['veh',(c,t)=>/vehicle|application|used\s*in|usable|গাড়ি/i.test(t)],
+  ['size',(c,t)=>/size|dimension/i.test(t)],
+  ['cat',(c,t)=>/category|^type$/i.test(t)]];
+const tblRole=t=>{const c=t.toUpperCase().replace(/[^A-Z#\/]/g,'');for(const[r,f]of TBL_ROLE)if(f(c,t.trim()))return r;return ''};
+const TBL_SEC=/filter|brand|items?\b|element|\boil\b|grease|seal|bearing|\bkit\b|type|body|rubber|hose|belt|\bpad|shoe|lining|bush|coolant|fluid|box|lubricant|spare|parts/i;
+const tblCodeLike=s=>/\d/.test(s)&&/^[A-Za-z0-9(]/.test(s);
+const tblPre=s=>((/^[A-Za-z]+/.exec(String(s).trim())||[''])[0]).toUpperCase();
+function tblHeader(P){
+  const L=impLines(P.items,3);
+  for(let i=0;i<L.length;i++){const l=L[i],roles=l.t.map(t=>tblRole(t.s)).filter(Boolean);
+    if(roles.length<2||!roles.some(r=>r==='code'||r==='name')||l.t.some(t=>/\d{3,}/.test(t.s)&&!tblRole(t.s)))continue;
+    const H=[l];for(const dir of[-1,1]){let j=i+dir,last=l.y;while(L[j]&&Math.abs(L[j].y-last)<=14&&L[j].t.every(t=>!/\d/.test(t.s)&&t.s.length<=24)){H.push(L[j]);last=L[j].y;j+=dir}}
+    const cells=[];H.sort((a,b)=>a.y-b.y).forEach(h=>h.t.forEach(t=>{const x0=t.x,x1=t.x+t.w,c=cells.find(z=>x0<z.x1-2&&x1>z.x0+2);if(c){c.s+=' '+t.s;c.x0=Math.min(c.x0,x0);c.x1=Math.max(c.x1,x1)}else cells.push({s:t.s,x0,x1})}));
+    cells.sort((a,b)=>a.x0-b.x0).forEach(c=>c.r=tblRole(c.s)||'x');
+    const yb=Math.max(...H.map(h=>h.y));
+    /* একই পাতায় পাশাপাশি দুটি টেবিল */
+    const cd=cells.filter(c=>c.r==='code'||c.r==='sl'),groups=[];let g=[];cells.forEach(c=>{if(g.length&&g.some(z=>z.r===c.r&&(c.r==='code'||c.r==='sl'))&&c.x0-g[0].x0>P.W*0.3){groups.push(g);g=[]}g.push(c)});if(g.length)groups.push(g);
+    return{y:yb,groups:groups.map((gr,k)=>({cells:gr,xl:k?(gr[0].x0+groups[k-1][groups[k-1].length-1].x1)/2:-1e9,xr:k<groups.length-1?(gr[gr.length-1].x1+groups[k+1][0].x0)/2:1e9}))}}
+  return null}
+function impParseTable(pages){
+  const rows=[];let skipped=0,cols=null,sec='',grp='',hdrSeen=false;
+  pages.forEach((P0,pi)=>{
+    const P={W:P0.W,H:P0.H,items:P0.items.map(t=>({...t,s:bn2en(t.s).replace(/\s+/g,' ').trim()})).filter(t=>t.s)};
+    const h=tblHeader(P);let top=-1e9;
+    if(h){cols=h.groups;top=h.y+2;hdrSeen=true;
+      impLines(P.items.filter(t=>t.y<h.y-12),3).forEach(l=>{const s=l.s.replace(/^[A-Z]\.\s*/,'').trim();if(!/\d/.test(s)&&TBL_SEC.test(s)&&s.length<=40&&!/price\s*list|marketing|application/i.test(s)){if(/brand$/i.test(s))grp=s.replace(/\s*brand$/i,'').trim();else sec=s}})}
+    if(!cols)return;
+    cols.forEach(G=>{
+      const C=G.cells,bd=C.slice(1).map((c,i)=>(C[i].x1+c.x0)/2),colOf=t=>{const m=t.x+t.w/2;let i=0;while(i<bd.length&&m>=bd[i])i++;return i};
+      const its=P.items.filter(t=>t.y>top&&t.x+t.w/2>=G.xl&&t.x+t.w/2<G.xr);let L=impLines(its,3);
+      const stop=L.findIndex(l=>/^(terms|note\b|authori[sz]ed|prepared by|signature|for,|\.{3,}|…)/i.test(l.s));if(stop>=0)L=L.slice(0,stop);
+      const cellsOf=l=>{const o={};l.t.forEach(t=>{const r=C[colOf(t)].r;o[r]=(o[r]?o[r]+' ':'')+t.s});return o};
+      const LL=L.map(l=>({l,c:cellsOf(l)})),hasSl=C.some(c=>c.r==='sl'),hasCode=C.some(c=>c.r==='code'),hasName=C.some(c=>c.r==='name');
+      const pc={};LL.forEach(o=>{if(o.c.sl&&/^\d+$/.test(o.c.sl.trim())&&o.c.code){const p=tblPre(o.c.code);pc[p]=(pc[p]||0)+1}});
+      const maj=Object.keys(pc).sort((a,b)=>pc[b]-pc[a])[0];
+      LL.forEach(o=>{const c=o.c,sl=c.sl&&/^\d{1,4}$/.test(c.sl.trim()),pr=c.price&&/\d|oob/i.test(c.price),key=hasCode?c.code:c.name;
+        o.hdr=o.l.t.filter(t=>tblRole(t.s)).length>=2&&!/\d{2,}/.test(o.l.s);
+        o.anchor=!o.hdr&&!!key&&((sl||pr)?true:(hasCode?tblCodeLike(c.code.split(' ')[0]):true)&&(!hasSl||(maj!==undefined&&tblPre(key)===maj&&maj!=='')))});
+      const A=LL.filter(o=>o.anchor);if(!A.length)return;
+      const gaps=A.slice(1).map((o,i)=>o.l.y-A[i].l.y).sort((a,b)=>a-b),med=gaps.length?gaps[Math.floor(gaps.length/2)]:20,maxG=Math.max(16,med*0.95);
+      const R=new Map(A.map(o=>[o,{y:o.l.y,parts:[o],sec,grp}]));
+      const hs=its.map(t=>t.h||0).filter(Boolean).sort((a,b)=>a-b),th=Math.max(4,(hs[Math.floor(hs.length/2)]||8)*0.8);
+      const NA=LL.filter(o=>!o.anchor&&!o.hdr),cen=NA.filter(o=>A.some(a=>a.l.y>o.l.y&&a.l.y-o.l.y<=th)).length>=Math.max(2,NA.length*0.2);
+      LL.forEach(o=>{if(o.hdr)return;if(o.anchor){const r=R.get(o);r.sec=sec;r.grp=grp;return}
+        const s=o.l.s.replace(/^[A-Z]\.\s*/,'').trim(),span=new Set(o.l.t.flatMap(t=>[colOf({x:t.x+1,w:0}),colOf({x:t.x+t.w-1,w:0})])).size;
+        if(!/\d/.test(s)&&s.length<=45&&!o.c.sl&&!o.c.code&&(TBL_SEC.test(s)&&(span>=2||!LL.some(z=>z.anchor&&Math.abs(z.l.y-o.l.y)<=14))||span>=3&&/^[A-Z][A-Z .&()\/-]+$/.test(s))){if(/brand$/i.test(s))grp=s.replace(/\s*brand$/i,'').trim();else{sec=s;grp=grp}return}
+        let b=null,bd2=1e9;
+        if(cen)A.forEach(a=>{const d=Math.abs(a.l.y-o.l.y);if(d<bd2){bd2=d;b=a}});
+        else{A.forEach(a=>{if(a.l.y<o.l.y&&o.l.y-a.l.y<bd2){bd2=o.l.y-a.l.y;b=a}});if(!b||bd2>Math.max(45,med*2.2)){b=null;bd2=1e9}}
+        if(b&&(cen?bd2<=maxG:true))R.get(b).parts.push(o);else if(/\d/.test(o.l.s))skipped++});
+      A.forEach(a=>{const r=R.get(a),F={};r.parts.sort((x,y)=>x.l.y-y.l.y).forEach(o=>Object.entries(o.c).forEach(([k,v])=>{F[k]=(F[k]?F[k]+' ':'')+v}));
+        const cl=v=>(v||'').replace(/\s*\|\s*/g,' – ').replace(/\s+/g,' ').replace(/\s*\/-\s*$/,'').trim();
+        const code=cl(F.code),nm0=cl(F.name)||code;if(!nm0){skipped++;return}
+        let nm=nm0;const other=[F.oem,F.veh,F.x].filter(Boolean).join(' ');
+        if(!/\b(inn|inner|in)\b/i.test(nm)&&/\b(inner|inn)\b|\(in\)/i.test(other))nm+=' (Inner)';
+        let veh=cl(F.veh);const g=r.grp;if(g&&veh&&!new RegExp('\\b'+g.split(' ')[0].replace(/[^\w]/g,''),'i').test(veh))veh=g+' '+veh;else if(g&&!veh)veh=g;
+        const xc=C.filter(c=>c.r==='x'),ex=[F.pack?'প্যাক: '+cl(F.pack):'',F.x?(xc.length===1?xc[0].s.replace(/[:.]+$/,'').trim()+': ':'')+cl(F.x):''];
+        const isSz=v=>/(^|\s)(H|OD|ID)\s*-\s*[\d.]|thread|\d\s*x\s*\d|’’|''|"/i.test(v||'');let sz=cl(F.size),oem=cl(F.oem),typ='';
+        if(isSz(oem)&&!isSz(sz)){typ=sz;sz=oem;oem=''}
+        const D=[veh?'গাড়ি: '+veh:'',sz?'সাইজ: '+sz:'',typ?'ধরন: '+typ:'',oem?'OEM: '+oem:'',...ex].filter(Boolean);
+        const catv=cl(F.cat);
+        rows.push({n:nm,code:code.length>32?code.split(' ')[0]:code,desc:D.join(' · '),sec:catv||r.sec||'',type:catv&&r.sec?r.sec:'',pg:pi+1})});
+    });
+  });
+  return{rows,skipped,ok:hdrSeen};
+}
+
+const tblCatNorm=c=>{let s=String(c||'').replace(/\s+/g,' ').trim();if(!s)return '';if(/[a-z]/i.test(s)&&!/[\u0980-\u09ff]/.test(s))s=s.toUpperCase();
+  s=s.replace(/\bFULE\b/g,'FUEL').replace(/\bFITER\b/g,'FILTER').replace(/\bPEPER\b/g,'PAPER').replace(/\bSTAINER\b/g,'STRAINER').replace(/\(\s+/g,'(').replace(/\s+\)/g,')');
+  const m=/^(.*?\bFILTER)\b(?!\s*\()\s*(.+)$/.exec(s);if(m&&m[2])s=m[1];return s};
+function impLooksInvoice(pages){const P=pages[0];if(!P)return false;const txt=impLines(P.items.map(t=>({...t,s:bn2en(t.s).trim()}))).map(l=>l.s).join('\n');
+  const h=tblHeader({W:P.W,H:P.H,items:P.items.map(t=>({...t,s:bn2en(t.s).replace(/\s+/g,' ').trim()})).filter(t=>t.s)}),roles=h?h.groups[0].cells.map(c=>c.r):[];
+  return (/qty|quantity|পরিমাণ/i.test(txt)&&/(invoice|challan|delivery|sales order|memo|bill\s*no|do\s*no|total\s*(amount|quantity))/i.test(txt)&&!roles.includes('code'))}
+function impBrandGuess(pages,rows,fname){const t=(pages[0]?pages[0].items.map(x=>x.s).join(' '):'')+' '+fname;
+  if(/autocom/i.test(t))return 'Autocom';if(/\bAP\s*Oil\b/i.test(t))return 'AP Oil';if(/sakura/i.test(t))return 'Sakura';if(/mobil|\bMJL\b/i.test(t))return 'Mobil';
+  const pc={};rows.forEach(r=>{const p=tblPre(r.code||r.n);if(p)pc[p]=(pc[p]||0)+1});const top=Object.keys(pc).sort((a,b)=>pc[b]-pc[a])[0];
+  if(top&&pc[top]>=rows.length*0.6){if(top==='AB'||top==='AIL')return 'Autocom';return top}return ''}
+
 /* ===================== ক্যাটালগ → শুধু পণ্য (স্টক ছাড়া) ===================== */
 let cat=null;
-async function catPick(inp){
-  const f=inp.files[0];if(!f)return;$('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');
-  try{const r=await impRead(f,false),retail=r.pages.some(P=>P.items.some(t=>/^Pack Size$/i.test(t.s.trim()))&&P.items.some(t=>/^MRP$/i.test(t.s.trim()))),pr=retail?impParseRetail(r.pages):impParseCatalog(r.pages);
-    if(!pr.rows.length)throw new Error('এই ফাইল থেকে কোনো পণ্য পড়া যায়নি। অন্য ফাইল বা পরিষ্কার ছবি দিন।');
-    const g=(f.name.match(/sakura|bm|autocom|mjl|mobil|\bab\b|tata|ap[ _-]?oil/i)||[''])[0];
-    const seen=new Set();
-    cat={file:f.name,retail,method:r.method,skipped:pr.skipped,brand:g?g.replace(/^./,x=>x.toUpperCase()):'',rows:pr.rows.map(x=>({n:x.n,desc:x.desc||'',sec:x.sec||'',u:x.u,inc:true,pg:x.pg}))};
-    cat.rows.forEach(x=>{const k=pNorm(x.n);if(seen.has(k)){x.inc=false;x.rep=true}else seen.add(k)});
-    impSt('✔ '+cat.rows.length+'টি সারি পড়া হয়েছে ('+esc(r.method)+')');catRender();
+let catFile=null;
+async function catPick(inp){const f=inp.files[0];inp.value='';if(f)catPickF(f)}
+async function catPickF(f){
+  $('impRes').innerHTML='';impSt('⏳ ফাইল পড়া হচ্ছে…');catFile=f;
+  try{const r=await impRead(f,false);
+    if(impLooksInvoice(r.pages)){impSt('<span class="wn">⚠ এটা স্টকের ফাইল (ইনভয়েস/মেমো/চালান) মনে হচ্ছে — এতে পরিমাণ আর দাম আছে।</span><div class="actions"><button class="gold" onclick="impPickF(catFile)">📦 স্টকসহ যোগ করুন (পরিমাণ ও দাম সহ)</button><button onclick="catGo(catFile)">📚 তবু শুধু পণ্যের তালিকা</button></div>');catR=r;return}
+    catR=r;catBuild(f,r)
   }catch(e){impSt('<span class="wn">❌ '+esc(e.message||e)+'</span>')}
-  inp.value='';
 }
+let catR=null;
+function catGo(f){try{catBuild(f,catR)}catch(e){impSt('<span class="wn">❌ '+esc(e.message||e)+'</span>')}}
+function catBuild(f,r){
+    const retail=r.pages.some(P=>P.items.some(t=>/^Pack Size$/i.test(t.s.trim()))&&P.items.some(t=>/^MRP$/i.test(t.s.trim())));let pr;
+    if(retail)pr=impParseRetail(r.pages);else{const t=impParseTable(r.pages),c=impParseCatalog(r.pages);pr=t.ok&&t.rows.length>=Math.max(3,c.rows.length*0.7)?t:c}
+    if(!pr.rows.length)throw new Error('এই ফাইল থেকে কোনো পণ্য পড়া যায়নি। অন্য ফাইল বা পরিষ্কার ছবি দিন।');
+    const seen=new Set();
+    cat={file:f.name,retail,method:r.method,skipped:pr.skipped,brand:impBrandGuess(r.pages,pr.rows,f.name),rows:pr.rows.map(x=>({n:x.n,code:x.code||'',desc:[x.desc||'',x.type?'ধরন: '+x.type:''].filter(Boolean).join(' · '),sec:tblCatNorm(x.sec||''),inc:true,pg:x.pg}))};
+    cat.hasSec=cat.rows.some(x=>x.sec);
+    cat.rows.forEach(x=>{const k=pNorm(x.n);if(seen.has(k)){x.inc=false;x.rep=true}else seen.add(k)});
+    impSt('✔ '+cat.rows.length+'টি পণ্য পড়া হয়েছে ('+esc(r.method)+')');catRender();
+}
+function catExists(r){const k=pNorm(r.n),c=pNorm(r.code);if(!k)return null;return db.parts.find(p=>pNorm(p.name)===k||(c&&c===k&&(pNorm(p.code)===c||pNorm(p.name)===c)))||null}
 function catStatus(r){
-  const bb=($('ct_brand').value||'').trim()||'অন্যান্য',cat0=catCatOf(r);if(!cat0)return 'ক্যাটাগরি দিন';
-  if(dupPart(r.n,bb,cat0))return 'আগেই আছে';if(r.rep)return 'ফাইলে আবার এসেছে';return '';
+  const cat0=catCatOf(r);if(catExists(r))return 'আগেই আছে';if(r.rep)return 'ফাইলে আবার এসেছে';if(!cat0)return 'ক্যাটাগরি দিন';return '';
 }
-function catCatOf(r){const bySec=$('ct_sec')&&$('ct_sec').checked;if(bySec&&r.sec)return r.sec;return getCat('ct_cat','ct_catn')}
+function catCatOf(r){const bySec=$('ct_sec')&&$('ct_sec').checked;if(bySec&&r.sec)return impCat(r.sec);return getCat('ct_cat','ct_catn')}
 function catRender(){
-  $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📚 ক্যাটালগের পণ্য ('+esc(cat.file)+')</h3><p class="note">'+(cat.retail?'<b class="wn">⚠ এটি প্যাক-সাইজ ওয়ালা অয়েল/গ্রীজ লিস্ট। প্রতিটি প্যাক আলাদা পণ্য (দাম = প্যাকের দাম)। পণ্যের নাম ও প্যাকের মিল ছক থেকে অনুমান করা, তাই নাম ভালো করে মিলিয়ে নিন; একক বেছে নিন পিস।</b><br>':'')+'নিশ্চিত না করা পর্যন্ত কিছু বদলাবে না। শুধু পণ্য তৈরি হবে — স্টক ০, কোনো ক্রয় বা টাকার হিসাব হবে না।</p><div class="grid"><div><label>ব্র্যান্ড</label><input id="ct_brand" value="'+esc(cat.brand)+'" placeholder="যেমন Sakura" oninput="catSum()"></div><div><label>ক্যাটাগরি</label><select id="ct_cat" onchange="toggleCatNew(\'ct_cat\',\'ct_catn\');catSum()">'+catOpts(null)+'</select><input id="ct_catn" placeholder="নতুন ক্যাটাগরির নাম" style="display:none;margin-top:6px" oninput="catSum()"></div><div><label>একক</label><select id="ct_unit">'+UNIT_BASE.map(u=>'<option value="'+u.n+'">'+u.bn+'</option>').join('')+'</select></div><div><label>তালিকার দাম কী হিসেবে রাখবেন</label><select id="ct_pm"><option value="none">রাখব না</option><option value="sell" selected>বিক্রয়মূল্য (সর্বনিম্ন = সর্বোচ্চ)</option></select></div><div><label>সর্বনিম্ন স্টক সতর্কতা</label><input id="ct_min" type="number" min="0" value="3"></div><div><label>গাড়ির মডেল / ট্যাগ (সব পণ্যে, ঐচ্ছিক)</label><input id="ct_tags" placeholder="যেমন: Toyota Premio"></div></div><label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:8px"><input type="checkbox" id="ct_sec" style="width:auto" onchange="catSum()"> ফাইলের সেকশনের নামকে ক্যাটাগরি ধরুন (যেখানে সেকশন পাওয়া গেছে)</label><div class="actions"><button type="button" class="sm" onclick="catAll(true)">সব বাছুন</button><button type="button" class="sm" onclick="catAll(false)">সব বাদ</button></div><div id="ctSum" class="note"></div></div>'
-   +'<div class="box imp" style="margin-top:12px"><div class="tablewrap"><table style="min-width:560px"><thead><tr><th></th><th>পণ্যের নাম</th><th>বিবরণ</th><th>দাম</th><th>অবস্থা</th></tr></thead><tbody id="ctRows"></tbody></table></div><div class="actions"><button class="primary" onclick="catCommit()">✔ বাছাই করা পণ্য যোগ করুন</button><button onclick="impClose()">বাতিল</button></div></div>';
-  $('ctRows').innerHTML=cat.rows.map((r,i)=>'<tr id="cr'+i+'"><td><input type="checkbox" style="width:auto" '+(r.inc?'checked':'')+' onchange="cat.rows['+i+'].inc=this.checked;catSum()"></td><td><input value="'+esc(r.n)+'" oninput="cat.rows['+i+'].n=this.value;catSum()" style="min-width:170px"></td><td class="note">'+esc(r.desc.slice(0,60))+'</td><td><input type="number" step="any" value="'+(r.u??'')+'" oninput="cat.rows['+i+'].u=+this.value" style="width:80px"></td><td id="cs'+i+'" class="note"></td></tr>').join('');
-  catSum();
+  $('impRes').innerHTML='<div class="box imp" style="margin-top:12px"><h3>📚 শুধু পণ্যের তালিকা ('+esc(cat.file)+')</h3><p class="note">'+(cat.retail?'<b class="wn">⚠ এটি প্যাক-সাইজ ওয়ালা অয়েল/গ্রীজ লিস্ট। প্রতিটি প্যাক আলাদা পণ্য হিসেবে যোগ হবে। নাম ও প্যাকের মিল ছক থেকে অনুমান করা, তাই নাম মিলিয়ে নিন।</b><br>':'')+'শুধু পণ্যের নাম, কোড, ক্যাটাগরি আর বিবরণ (কোন গাড়িতে লাগে, সাইজ, OEM নম্বর) যোগ হবে। <b>দাম, পরিমাণ, মোট টাকা — কিছুই যোগ হবে না</b>; স্টক ০ থাকবে, কোনো ক্রয় বা টাকার হিসাব হবে না। যে পণ্য আগে থেকেই আছে তা বাদ যাবে। নিশ্চিত না করা পর্যন্ত কিছু বদলাবে না।</p>'
+   +'<div class="grid"><div><label>ব্র্যান্ড</label><input id="ct_brand" value="'+esc(cat.brand)+'" placeholder="যেমন Sakura" oninput="catSum()"></div><div><label>ক্যাটাগরি</label><select id="ct_cat" onchange="toggleCatNew(\'ct_cat\',\'ct_catn\');catRows();catSum()">'+catOpts(null)+'</select><input id="ct_catn" placeholder="নতুন ক্যাটাগরির নাম" style="display:none;margin-top:6px" onchange="catRows();catSum()" oninput="catSum()"></div><div><label>একক</label><select id="ct_unit">'+UNIT_BASE.map(u=>'<option value="'+u.n+'"'+(u.n==='Piece'?' selected':'')+'>'+u.bn+'</option>').join('')+'</select></div><div><label>সর্বনিম্ন স্টক সতর্কতা</label><input id="ct_min" type="number" min="0" value="3"></div><div><label>সব পণ্যে বাড়তি বিবরণ (ঐচ্ছিক)</label><input id="ct_tags" placeholder="যেমন: ট্রাক"></div></div>'
+   +'<label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:8px"><input type="checkbox" id="ct_sec" style="width:auto" onchange="catRows();catSum()"'+(cat.hasSec?'':' disabled')+'> PDF-এর নিজের ক্যাটাগরি/সেকশন (যেমন "AIR FILTER (PU RUBBER)") আলাদা ক্যাটাগরি হিসেবে রাখুন'+(cat.hasSec?' <span class="note">(টিক না দিলে এগুলো বিবরণে "ধরন" হিসেবে থাকবে)</span>':' (এই ফাইলে পাওয়া যায়নি)')+'</label>'
+   +'<div class="actions"><button type="button" class="sm" onclick="catAll(true)">সব বাছুন</button><button type="button" class="sm" onclick="catAll(false)">সব বাদ</button></div><div id="catSumEl" class="note"></div></div>'
+   +'<div class="box imp" style="margin-top:12px"><h3 style="margin:0 0 4px">পণ্যের তালিকা</h3><p class="note" style="margin:0">নাম আর বিবরণ চাইলে এখানেই ঠিক করতে পারেন।</p><div id="ctRows"></div><div class="actions"><button class="primary" onclick="catCommit()">✔ বাছাই করা পণ্য যোগ করুন</button><button onclick="impClose()">বাতিল</button></div></div>';
+  {const t=(cat.file+' '+cat.rows.slice(0,40).map(r=>r.n+' '+r.sec+' '+r.desc).join(' ')).toLowerCase(),sel=$('ct_cat'),O=[...sel.options].map(x=>x.value);
+   const want=/filter|ফিল্টার/.test(t)?/ফিল্টার|filter/i:/\boil\b|lube|grease|mobil|atf|coolant|fluid|lubricant|delvac|sae/.test(t)?/মবিল|লুব্রি|oil/i:null,hit=want&&O.find(v=>want.test(v));if(hit){sel.value=hit;toggleCatNew('ct_cat','ct_catn')}}
+  catRows();catSum();
 }
+function catRows(){const bySec=$('ct_sec')&&$('ct_sec').checked;
+  $('ctRows').innerHTML=cat.rows.map((r,i)=>'<div id="cr'+i+'" style="padding:9px 0;border-top:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto;flex:0 0 auto" '+(r.inc?'checked':'')+' onchange="cat.rows['+i+'].inc=this.checked;catSum()"><input value="'+esc(r.n)+'" oninput="cat.rows['+i+'].n=this.value;catSum()" style="flex:1;min-width:0;font-weight:700"></div>'
+    +'<div class="note" style="margin:4px 0 4px 26px">'+(r.code&&r.code!==r.n?'কোড '+esc(r.code)+' · ':'')+'📂 '+esc(catCatOf(r)||'ক্যাটাগরি বাছুন')+' · <span id="cs'+i+'"></span></div>'
+    +'<input value="'+esc(r.desc)+'" placeholder="বিবরণ: কোন গাড়িতে লাগে, সাইজ…" oninput="cat.rows['+i+'].desc=this.value" style="margin-left:26px;width:calc(100% - 26px);font-size:13px"></div>').join('')}
 function catAll(v){cat.rows.forEach((r,i)=>{if(v&&(r.rep||catStatus(r)==='আগেই আছে'))return;r.inc=v;const c=document.querySelector('#cr'+i+' input[type=checkbox]');if(c)c.checked=v});catSum()}
 function catSum(){
   let ok=0,dup=0,rep=0;const seen=new Set(),bb=($('ct_brand').value||'').trim()||'অন্যান্য';
   cat.rows.forEach((r,i)=>{const st=catStatus(r),e=$('cs'+i);let msg=st;
-    if(r.inc&&!st){const k=pKey(r.n,bb,catCatOf(r)||'');if(seen.has(k))msg='ফাইলে আবার এসেছে';else seen.add(k)}
+    if(r.inc&&!st){const k=pNorm(r.n);if(seen.has(k))msg='ফাইলে আবার এসেছে';else seen.add(k)}
     if(e)e.innerHTML=r.inc?(msg?'<span class="wn">'+esc(msg)+(msg==='ক্যাটাগরি দিন'?'':' — বাদ যাবে')+'</span>':'<span class="ok">✔ নতুন পণ্য</span>'):(st?'<span class="note">'+esc(st)+'</span>':'');
     if(r.inc){if(!msg)ok++;else if(st==='আগেই আছে')dup++;else rep++}});
-  $('ctSum').innerHTML='নতুন পণ্য হবে: <b>'+ok+'</b>'+(dup?' · আগেই আছে (বাদ): '+dup:'')+(rep?' · একই নাম আবার (বাদ): '+rep:'')+(cat.skipped?' · পড়া যায়নি: '+cat.skipped+' সারি':'');
+  $('catSumEl').innerHTML='নতুন পণ্য হবে: <b>'+ok+'</b>'+(dup?' · আগেই আছে (বাদ): '+dup:'')+(rep?' · একই নাম আবার (বাদ): '+rep:'')+(cat.skipped?' · পড়া যায়নি: '+cat.skipped+' লাইন':'')+'<br>দাম বা পরিমাণ যোগ হবে না।';
 }
 function catCommit(){
-  const bb=($('ct_brand').value||'').trim()||'অন্যান্য',unit=$('ct_unit').value,pm=$('ct_pm').value,mn=Math.max(0,Math.floor(+$('ct_min').value||0)),tg=($('ct_tags').value||'').trim();
-  if(!$('ct_sec').checked&&!getCat('ct_cat','ct_catn'))return alert('ক্যাটাগরি বাছুন বা লিখুন');
-  const L=[],seen=new Set();
-  for(const r of cat.rows){if(!r.inc)continue;const n=(r.n||'').trim();if(!n)continue;const c=catCatOf(r);if(!c)return alert('“'+n+'”-এর ক্যাটাগরি নেই — সেকশন না থাকলে একটি ক্যাটাগরি বাছুন');
-    if(dupPart(n,bb,c))continue;const k=pKey(n,bb,c);if(seen.has(k))continue;seen.add(k);
-    const pr=pm==='sell'&&r.u>0?r2(+r.u):0;L.push({n,c,pr})}
-  if(!L.length)return alert('যোগ করার মতো নতুন পণ্য নেই');
-  if(!confirm(L.length+'টি নতুন পণ্য যোগ হবে (ব্র্যান্ড: '+bb+', স্টক ০, কোনো ক্রয় নয়)।\nনিশ্চিত?'))return;
+  const bb=($('ct_brand').value||'').trim()||'অন্যান্য',unit=$('ct_unit').value,mn=Math.max(0,Math.floor(+$('ct_min').value||0)),tg=($('ct_tags').value||'').trim(),bySec=$('ct_sec').checked;
+  const L=[],seen=new Set(),codes=new Set(db.parts.map(p=>pNorm(p.code)).filter(Boolean));let ex=0;
+  for(const r of cat.rows){if(!r.inc)continue;const n=(r.n||'').trim();if(!n)continue;if(catExists(r)){ex++;continue}const c=catCatOf(r);if(!c)return alert('“'+n+'”-এর ক্যাটাগরি নেই — উপরে একটি ক্যাটাগরি বাছুন');
+    const k=pNorm(n);if(seen.has(k))continue;seen.add(k);
+    let cd=(r.code||'').trim();if(cd&&codes.has(pNorm(cd)))cd='';if(cd)codes.add(pNorm(cd));
+    const desc=[(!bySec&&r.sec)?'ধরন: '+r.sec:'',(r.desc||'').trim(),tg].filter(Boolean).join(' · ').slice(0,200);
+    L.push({n,c,cd,desc})}
+  if(!L.length)return alert('যোগ করার মতো নতুন পণ্য নেই'+(ex?' ('+ex+'টি আগে থেকেই আছে)':''));
+  if(!confirm(L.length+'টি নতুন পণ্য যোগ হবে (ব্র্যান্ড: '+bb+')।\n• স্টক ০ — কোনো দাম, পরিমাণ বা ক্রয় যোগ হবে না\n'+(ex?'• আগে থেকেই আছে বলে বাদ: '+ex+'টি\n':'')+'\nনিশ্চিত?'))return;
   const ok=apply(d=>{
-    L.forEach(x=>{const cd=((/(\d{3,})\s*$/.exec(x.n)||[])[1])||'',dc=cd&&d.parts.some(p=>String(p.code||'').trim().toLowerCase()===cd.toLowerCase());
-      d.parts.push({id:uid(),name:x.n,code:dc?'':cd,cat:x.c,brand:bb,unit,cost:0,min:mn,price:0,smin:x.pr,smax:x.pr,tags:tg,batches:[]})});
-    return{type:'part',action:'add',text:'ক্যাটালগ ('+cat.file+') থেকে '+L.length+'টি পণ্য যোগ',details:['ব্র্যান্ড: '+bb,'স্টক ০ — কোনো ক্রয় হয়নি','প্রথম কয়টি: '+L.slice(0,8).map(x=>x.n).join(', ')],toast:'✔ '+L.length+'টি পণ্য যোগ হয়েছে (স্টক ০)'}});
+    L.forEach(x=>{d.parts.push({id:uid(),name:x.n,code:x.cd,cat:x.c,brand:bb,unit,cost:0,min:mn,price:0,smin:0,smax:0,tags:x.desc,batches:[]})});
+    return{type:'part',action:'add',text:'ক্যাটালগ ('+cat.file+') থেকে '+L.length+'টি পণ্য যোগ',details:['ব্র্যান্ড: '+bb,'স্টক ০ — দাম/পরিমাণ/ক্রয় যোগ হয়নি',ex?'আগে থেকেই ছিল বলে বাদ: '+ex+'টি':'','প্রথম কয়টি: '+L.slice(0,8).map(x=>x.n).join(', ')].filter(Boolean),toast:'✔ '+L.length+'টি পণ্য যোগ হয়েছে (স্টক ০)'}});
   if(ok){impClose();go('parts')}
 }
-
-
 /* ===== ধাপ ৭: পেমেন্ট পদ্ধতি ===== */
 const PMS=['ক্যাশ','বিকাশ','নগদ অ্যাপ','রকেট','ব্যাংক'];
 const pmOf=x=>(x&&x.pm&&PMS.includes(x.pm))?x.pm:'ক্যাশ';
@@ -2054,7 +2156,7 @@ function lossFlow(){
     const p=part($('m_p').value);if(!p){alert('পার্টস বাছুন');return false}const q=parseQ($('m_qty').value,p.unit);if(!qtyOk(q,p.unit)){alert(qtyMsg(p.unit));return false}
     if(q>stock(p)+1e-9){alert('স্টকে মাত্র '+qtxt(stock(p),p.unit)+' আছে');return false}
     const why=$('m_r').value,pid=p.id;
-    return apply(d=>{d.sales.unshift({id:uid(),ts:nextTs(),date:today(),pid,name:p.name,qty:q,price:0,paid:0,customer:'',cphone:'',seller:(db.settings.user||''),pm:'',ret:0,loss:true,reason:why});
+    return apply(d=>{d.sales.unshift({id:uid(),ts:nextTs(),date:today(),pid,name:p.name,qty:q,price:0,paid:0,customer:'',cphone:'',seller:meName(),pm:'',ret:0,loss:true,reason:why});
       return{type:'sale',action:'add',text:'নষ্ট/হারানো: '+p.name+' × '+q,details:['কারণ: '+why,'স্টক থেকে বাদ, ক্রয়মূল্য ক্ষতি হিসেবে ধরা হয়েছে']}})})}
 
 
@@ -2137,8 +2239,8 @@ function empEnable(){
   if(!lsG(OWN_K)){const c=prompt('প্রথমে একটি মালিকের কোড দিন (কমপক্ষে ৪ অক্ষর)। কর্মচারী মোড থেকে ফিরতে এই কোড লাগবে। কোডটি মনে রাখুন — ভুলে গেলে ফোনের ব্রাউজার ডেটা মুছতে হবে (অ্যাপের ডেটা ব্যাকআপ রাখুন)।');if(!c)return;if(c.trim().length<4)return alert('কোড কমপক্ষে ৪ অক্ষরের হতে হবে');lsS(OWN_K,empHash(c.trim()))}
   if(!confirm('এই ফোনে কর্মচারী মোড চালু হবে: ক্রয়মূল্য, লাভ, রিপোর্ট, টাকার খাতা, ব্যাকআপ ও ইতিহাস লুকানো থাকবে। শুধু পার্টস দেখা ও বিক্রয় করা যাবে। চালু করবেন?'))return;
   lsS(EMP_K,'1');empApply();go('sell')}
-function empExit(){const c=prompt('মালিকের কোড দিন');if(c===null)return;if(empHash(c.trim())!==lsG(OWN_K))return alert('কোড ঠিক নয়');lsS(EMP_K,null);empApply();go('home');toast('মালিক মোড চালু')}
-function empToggle(){lsG(EMP_K)==='1'?empExit():empEnable()}
+function empExit(){if(usersOn())return userSwitch();const c=prompt('মালিকের কোড দিন');if(c===null)return;if(empHash(c.trim())!==lsG(OWN_K))return alert('কোড ঠিক নয়');lsS(EMP_K,null);empApply();go('home');toast('মালিক মোড চালু')}
+function empToggle(){if(usersOn())return userSwitch();lsG(EMP_K)==='1'?empExit():empEnable()}
 function empCodeChange(){const o=prompt('বর্তমান কোড (প্রথমবার হলে ফাঁকা রাখুন)');if(o===null)return;if(lsG(OWN_K)&&empHash(o.trim())!==lsG(OWN_K))return alert('কোড ঠিক নয়');const n=prompt('নতুন মালিকের কোড (কমপক্ষে ৪ অক্ষর)');if(!n||n.trim().length<4)return alert('কোড বদলানো হয়নি');lsS(OWN_K,empHash(n.trim()));toast('কোড সেভ হয়েছে')}
 const _go0=go;go=function(id){if(lsG(EMP_K)==='1'&&id!=='parts'&&id!=='sell')id='sell';return _go0(id)};
 
@@ -2401,7 +2503,7 @@ const NVT={kd:t=>{if(!t.s)t.s={k:t.a.k,p:t.a.p||'all',q:'',lim:40,cat:''};kd=t.s
   ct:t=>ctPage(t),veh:t=>{vd={id:t.a};vehDetail()},cv:t=>cvPage(t.a),prod:t=>pdRender(t.a),q:t=>gsRender(t)};
 function nvRender(){const t=NV[NV.length-1];if(!t)return;kd=null;vd=null;ctProf=null;$('impTitle').dataset.p='';(NVT[t.f]||(()=>{}))(t);$('impBack').style.display=NV.length>1?'':'none'}
 function nv(f,a){
-  if(document.body.classList.contains('emp')&&(f==='ct'||f==='kd'||f==='stmt'||f==='inv'||f==='sa'||f==='rng'||f==='po'||f==='poEd'||f==='lost'||f==='order'||f==='mrep'||f==='staff'||f==='hl')){toast('কর্মচারী মোডে এটি দেখা যায় না',false);return}
+  if(document.body.classList.contains('emp')&&(f==='ct'||f==='kd'||f==='stmt'||f==='inv'||f==='sa'||f==='rng'||f==='po'||f==='poEd'||f==='lost'||f==='order'||f==='mrep'||f==='staff'||f==='hl'||f==='users')){toast('কর্মচারী মোডে এটি দেখা যায় না',false);return}
   const box=$('impBox');
   if(box.style.display==='block'&&NV.length){const t=NV[NV.length-1];t.y=box.scrollTop;if(t.f==='ct'&&ctProf)t.p=ctProf.p;NV.push({f,a});layerOpen('nv',nvPopUI)}
   else{impShow('');NV=[{f,a}]}
@@ -2503,12 +2605,8 @@ function moreGo(id){moreClose();if(id!==curTab){go(id);window.scrollTo(0,0)}}
 
 /* ===== ড্যাশবোর্ড সতর্কবার্তা + শুরুর নগদ / নগদ মেলানো ===== */
 function homeAlerts(){const e=$('homeAlerts');if(!e)return;let h='';
-  const hasTx=db.sales.length||db.purchases.length,O=(db.cash||[]).filter(c=>c.kind==='open'),cash=cashCalc(db,0).cash;
-  if(cash<-0.004)h+='<div class="halert w"><div>⚠️ <b>হাতে নগদ মাইনাস ('+money(cash)+')</b> দেখাচ্ছে। '+(O.length?'কোনো খরচ বা জমা লেখা বাদ পড়েছে হয়তো।':'সম্ভবত শুরুর নগদ লেখা হয়নি।')+' দোকানে এখন আসলে কত টাকা আছে লিখলে হিসাব ঠিক হবে।</div><div class="actions"><button class="sm gold" onclick="openCashFlow()">🧮 নগদ মেলান</button></div></div>';
-  else if(hasTx&&!O.length&&lsG('jsmotors_ochide')!=='1')h+='<div class="halert i"><div>💡 <b>শুরুর নগদ লেখা নেই।</b> "হাতে নগদ" ঠিক রাখতে একবার লিখে দিন।</div><div class="actions"><button class="sm gold" onclick="openCashFlow()">লিখুন</button><button class="sm" onclick="lsS(\'jsmotors_ochide\',\'1\');homeAlerts()">আর দেখাবেন না</button></div></div>';
   const n=svcData().filter(o=>o.st==='due').length;
   if(n)h+='<div class="halert s" onclick="go(\'vehTab\');window.scrollTo(0,0)"><div>🔔 <b>'+n+'টি গাড়ির সার্ভিসের সময় হয়েছে</b> — মনে করিয়ে দিতে মেসেজ পাঠান</div><b>›</b></div>';
-  try{h+=hlHome()}catch(_){}
   const rdy=demSplit().R.filter(o=>!o.d.ntf).length;if(rdy)h+='<div class="halert s" onclick="nv(\'dem\',{})"><div>📝 <b>'+rdy+'টি চাওয়া পণ্য এখন স্টকে এসেছে</b> — ক্রেতাদের জানান</div><b>›</b></div>';
   e.innerHTML=h}
 let ocBase=0;
@@ -2749,12 +2847,12 @@ function dotOpen(){const emp=document.body.classList.contains('emp'),dk=document
   const it=(ic,l,fn,own,bd)=>'<button'+(own?' class="ownerOnly"':'')+' onclick="dotDo(\''+fn+'\')"><span style="width:26px;text-align:center;flex:0 0 auto">'+ic+'</span><span>'+l+'</span>'+(bd?'<span class="bd">'+bd+'</span>':'')+'</button>',hd=(t,own)=>'<div class="dhd'+(own?' ownerOnly':'')+'">'+t+'</div>',sep=own=>'<div class="sep'+(own?' ownerOnly':'')+'"></div>';
   $('dotMenu').innerHTML=hd('কাজ')+it('🔔','নোটিফিকেশন','noti',0,notiList().filter(x=>!x.read).length)+it('🤖','সহকারী — প্রশ্ন করুন','ai')+it('🔍','সব জায়গায় খুঁজুন','gs')+it('📝','চাহিদার খাতা','dem',0,rd)+it('🧾','ইনভয়েস / বিলের তালিকা','inv',1)+it('🔧','ওয়ার্কশপ (জব কার্ড)','ws')+it('📄','কোটেশন (দামের হিসাব)','quo',0,oq)+it('🛒','কেনার তালিকা (সাপ্লায়ার অনুযায়ী)','order',1)+it('📋','পারচেজ অর্ডার','po',1,pos().filter(o=>o.st==='open'||o.st==='partial').length)+it('🧾','ক্রেতার হিসাব বিবরণী','stmt',1)+it('😴','যারা আর আসেন না','lost',1)
    +sep(1)+hd('হিসাব',1)+it('❤️','ব্যবসার হেল্থ','hl',1)+it('📅','মাসিক রিপোর্ট (PDF)','mrep',1)+it('🗓','তারিখ বেছে রিপোর্ট + Excel','rng',1)+it('📊','স্টক বিশ্লেষণ (৩০/৬০/৯০)','sa',1)+it('⏰','কোন সময়ে বেশি বিক্রি','time',1)+it('🧮','নগদ মেলান','cash',1)+it('👷','কর্মচারী ও বেতন','staff',1)
-   +sep()+hd('সেটিং')+it('📤','আজকের হিসাব মালিককে','own')+it('🖨','প্রিন্টার সেটআপ','prn',1)+it('💾','এখনই ব্যাকআপ নিন','bk',1)+it('🔐','পাসওয়ার্ড দিয়ে ব্যাকআপ','enc',1)+it(dk?'☀️':'🌙',dk?'লাইট মোড':'ডার্ক মোড','dark')+it('🔠','লেখার আকার: '+(['স্বাভাবিক','বড়','আরও বড়'][+(ui.f||0)]||'স্বাভাবিক'),'font')+(hasPin()?it('🔒','এখনই লক করুন','lock'):it('🔒','পিন লক চালু করুন','pin',1))+it('🧑‍🔧',emp?'কর্মচারী মোড বন্ধ করুন':'কর্মচারী মোড চালু করুন','emp')+it('👤','আমার নাম: '+esc(db.settings.user||'লেখা নেই'),'name')+it('🔄','অ্যাপ আপডেট দেখুন','upd')+it('⚙️','সব সেটিংস ও ব্যাকআপ','set',1);
+   +sep()+hd('সেটিং')+it('📤','আজকের হিসাব মালিককে','own')+it('🖨','প্রিন্টার সেটআপ','prn',1)+it('💾','এখনই ব্যাকআপ নিন','bk',1)+it('🔐','পাসওয়ার্ড দিয়ে ব্যাকআপ','enc',1)+it(dk?'☀️':'🌙',dk?'লাইট মোড':'ডার্ক মোড','dark')+it('🔠','লেখার আকার: '+(['স্বাভাবিক','বড়','আরও বড়'][+(ui.f||0)]||'স্বাভাবিক'),'font')+(usersOn()?it('🔄','ব্যবহারকারী বদলান · এখন: '+esc((curUser()||{}).name||'—')+' ('+(ROLE_L[(curUser()||{}).role]||'')+')','sw')+it('👥','ব্যবহারকারী ও অনুমতি','users',1):(hasPin()?it('🔒','এখনই লক করুন','lock'):it('🔒','পিন লক চালু করুন','pin',1))+it('👥','মালিক / ম্যানেজার / কর্মচারী লগইন','users',1)+it('🧑‍🔧',emp?'কর্মচারী মোড বন্ধ করুন':'কর্মচারী মোড চালু করুন','emp')+it('👤','আমার নাম: '+esc(db.settings.user||'লেখা নেই'),'name'))+it('🔄','অ্যাপ আপডেট দেখুন','upd')+it('⚙️','সব সেটিংস ও ব্যাকআপ','set',1);
   $('dotSheet').classList.add('show');layerOpen('dot',dotCloseUI)}
 function dotCloseUI(){$('dotSheet').classList.remove('show')}
 function dotClose(){dotCloseUI();layerShut('dot')}
 function uiPatch(f){let c={};try{c=JSON.parse(lsG('jsmotors_ui')||'{}')}catch(e){}f(c);lsS('jsmotors_ui',JSON.stringify(c));uiApply();return c}
-function dotDo(k){dotClose();setTimeout(()=>{({hl:()=>nv('hl',''),po:()=>nv('po',''),rng:()=>nv('rng',''),sa:()=>nv('sa',''),noti:()=>nv('noti',''),ws:()=>nv('ws',''),own:()=>ownSend(),prn:()=>{go('backupTab');setTimeout(()=>{const e=$('prnSt');if(e)e.scrollIntoView({block:'center'})},250)},inv:()=>nv('inv',''),ai:()=>nv('ai',{}),gs:()=>nv('q',''),dem:()=>nv('dem',{}),quo:()=>nv('quo',''),stmt:()=>nv('stmt',{}),time:()=>kdOpen('time','d30'),cash:()=>openCashFlow(),bk:()=>backup(),
+function dotDo(k){dotClose();setTimeout(()=>{({sw:()=>userSwitch(),users:()=>nv('users',''),hl:()=>nv('hl',''),po:()=>nv('po',''),rng:()=>nv('rng',''),sa:()=>nv('sa',''),noti:()=>nv('noti',''),ws:()=>nv('ws',''),own:()=>ownSend(),prn:()=>{go('backupTab');setTimeout(()=>{const e=$('prnSt');if(e)e.scrollIntoView({block:'center'})},250)},inv:()=>nv('inv',''),ai:()=>nv('ai',{}),gs:()=>nv('q',''),dem:()=>nv('dem',{}),quo:()=>nv('quo',''),stmt:()=>nv('stmt',{}),time:()=>kdOpen('time','d30'),cash:()=>openCashFlow(),bk:()=>backup(),
   dark:()=>uiPatch(c=>c.t=document.body.classList.contains('dark')?'light':'dark'),
   font:()=>{const c=uiPatch(c=>c.f=String(((+c.f||0)+1)%3));toast('লেখার আকার: '+['স্বাভাবিক','বড়','আরও বড়'][+c.f],false)},
   lock:()=>lockNow(),pin:()=>{go('backupTab');toast('নিচে "পিন লক" অংশে পিন দিন',false)},emp:()=>empToggle(),
@@ -2848,9 +2946,60 @@ function hlRender(){$('impTitle').textContent='❤️ ব্যবসার হ�
   if(H.dead.length)h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 2px">💤 অচল মাল (বেশি টাকা আগে)</h3>'+H.dead.slice(0,10).map(x=>'<div class="lrow">'+lk('prod',x.p.id,esc(pn(x.p)))+'<span style="white-space:nowrap"><span class="note">'+qtxt(stock(x.p),x.p.unit)+'</span> <b>'+money(x.v)+'</b></span></div>').join('')+(H.dead.length>10?'<div class="actions">'+lk('sa','','সব '+H.dead.length+'টি দেখুন ›')+'</div>':'')+'</div>';
   h+='<details class="box" style="margin-top:12px"><summary><b>ℹ️ স্কোর কীভাবে হিসাব হয়</b></summary><p class="note">মোট ১০০ পয়েন্ট: বিক্রির গতি ১৫, লাভের হার ১৫, খরচের চাপ ১৫, ক্রেতার বাকি ১৫, অচল মাল ১৫, চালু মাল ফুরানো ১০, ক্রেতা ধরে রাখা ১০, সাপ্লায়ারের দেনা ৫। যে দিকের হিসাব করার মতো ডেটা নেই সেটা বাদ দিয়ে বাকিগুলোর ওপর ১০০-তে হিসাব হয়।</p><p class="note">উদাহরণ: লাভের হার ২০%+ হলে পুরো পয়েন্ট; খরচ লাভের ৩০%-এর কম হলে পুরো পয়েন্ট; অচল মাল মোট স্টকের ১০%-এর কম হলে পুরো পয়েন্ট। "অচল মাল" মানে যে মাল ৯০ দিনের বেশি আগে কেনা এবং ৯০ দিনে একবারও বিক্রি হয়নি।</p><p class="note"><b>মনে রাখবেন:</b> এটা এই অ্যাপের নিজের নিয়মে বানানো একটা দিক-নির্দেশক, হিসাবশাস্ত্রের কোনো মানদণ্ড নয়। হিসাব ঠিক থাকে যদি সব বিক্রি, কেনা আর খরচ অ্যাপে লেখা থাকে।</p></details>';
   $('impBody').innerHTML=h}
-function hlHome(){if(!db.sales.length&&!db.purchases.length)return '';const H=hlData(),sc=H.score,t=hlTips(H)[0];
-  return '<div class="halert h" onclick="nv(\'hl\',\'\')"><div>❤️ <b>ব্যবসার হেল্থ: '+(sc!==null?sc+'/100 · '+hlLab(sc):'ডেটা কম')+'</b>'+(t?'<div class="note" style="color:inherit;opacity:.85">'+t.t+'</div>':'')+'</div><b>›</b></div>'}
 NVT.hl=()=>hlRender();
+/* ===== 👥 ব্যবহারকারী: মালিক / ম্যানেজার / কর্মচারী (প্রত্যেকের আলাদা পিন) ===== */
+const CUR_K='jsmotors_cur',ROLE_L={owner:'👑 মালিক',manager:'🧑‍💼 ম্যানেজার',emp:'🧑‍🔧 কর্মচারী'};
+let lockSel=null;
+function users(){return db&&db.settings&&Array.isArray(db.settings.users)?db.settings.users:[]}
+function usersOn(){return users().length>0}
+function curUser(){if(!usersOn())return null;const id=lsG(CUR_K);return users().find(u=>u.id===id)||null}
+function meName(){const u=curUser();return u?u.name:((db&&db.settings&&db.settings.user)||'').trim()}
+function isOwner(){if(!usersOn())return !document.body.classList.contains('emp');const u=curUser();return !!(u&&u.role==='owner')}
+function roleApply(){if(!usersOn())return;const u=curUser();lsS(EMP_K,u&&u.role!=='emp'?null:'1');empApply();
+  const t=$('empBarT'),b=$('empBarB');if(t)t.textContent='🧑‍🔧 '+(u?u.name:'কর্মচারী')+' — কর্মচারী হিসেবে চালু';if(b)b.textContent='🔄 বদলান'}
+function lockUsers(){const box=$('lockUsers');if(!box)return;if(!usersOn()){box.innerHTML='';lockIn.placeholder='পিন লিখুন';return}
+  const L=users();if(!L.some(u=>u.id===lockSel)){const c=curUser();lockSel=(c||L[0]).id}
+  box.innerHTML='<p class="note" style="margin:0">কে ব্যবহার করবেন?</p><div class="ulist">'+L.map(u=>'<button type="button" class="'+(u.id===lockSel?'on':'')+'" onclick="lockSel=\''+u.id+'\';lockUsers();lockIn.focus()">'+esc(u.name)+'<small>'+ROLE_L[u.role]+'</small></button>').join('')+'</div>';
+  const u=L.find(x=>x.id===lockSel);lockIn.placeholder=(u?u.name+'-এর ':'')+'পিন লিখুন'}
+function userLogin(){const u=users().find(x=>x.id===lockSel),v=lockIn.value.trim();
+  if(!u||hashPin(v)!==u.pin){lockMsg.textContent='পিন ঠিক নয়';lockIn.value='';return}
+  const prev=lsG(CUR_K);lsS(CUR_K,u.id);lockScreen.style.display='none';lockIn.value='';lockMsg.textContent='';roleApply();render();
+  if(prev!==u.id){if($('impBox').style.display==='block')impClose();go(u.role==='emp'?'sell':'home')}
+  toast('স্বাগতম, '+u.name+' ('+ROLE_L[u.role]+')',false)}
+function userSwitch(){if(!usersOn())return;lockSel=null;lockNow()}
+function usersRender(){$('impTitle').textContent='👥 ব্যবহারকারী ও অনুমতি';const L=users(),me=curUser(),own=!usersOn()||isOwner();
+  let h='<div class="box"><h3 style="margin:0 0 6px">কে কী পারবেন</h3>'
+   +'<div class="lrow" style="align-items:flex-start"><b style="white-space:nowrap">👑 মালিক</b><span class="note">সব দেখা ও করা যাবে। ব্যবহারকারী যোগ, বাদ ও পিন বদল শুধু মালিক পারবেন।</span></div>'
+   +'<div class="lrow" style="align-items:flex-start"><b style="white-space:nowrap">🧑‍💼 ম্যানেজার</b><span class="note">সব দেখা ও করা যাবে: কেনা, বিক্রি, লাভ, রিপোর্ট, টাকার খাতা, ব্যাকআপ।</span></div>'
+   +'<div class="lrow" style="align-items:flex-start"><b style="white-space:nowrap">🧑‍🔧 কর্মচারী</b><span class="note">শুধু পার্টস দেখা ও বিক্রি। কেনা দাম, লাভ, রিপোর্ট, টাকার খাতা, ইতিহাস, ব্যাকআপ দেখা যাবে না।</span></div></div>';
+  if(!L.length){h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 6px">শুরু করুন</h3><p class="note">প্রথমে নিজেকে <b>মালিক</b> হিসেবে যোগ করুন, তারপর ম্যানেজার ও কর্মচারীদের। চালু হলে অ্যাপ খুললে বা ২ মিনিট বাইরে থাকলে "কে ব্যবহার করবেন" বেছে পিন দিতে হবে। আগের একক পিন লক আর কর্মচারী মোডের কোডের জায়গায় এটা কাজ করবে।</p><div class="actions"><button class="gold" onclick="userEdit(\'\')">👑 নিজেকে মালিক হিসেবে যোগ করুন</button></div></div>'}
+  else{h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 4px">ব্যবহারকারী ('+L.length+')</h3>'+L.map(u=>'<div class="lrow"><div><b>'+esc(u.name)+'</b>'+(me&&me.id===u.id?' <span class="note">· এখন চালু</span>':'')+'<div class="note">'+ROLE_L[u.role]+'</div></div>'+(own?'<span style="white-space:nowrap"><button class="sm" onclick="userEdit(\''+u.id+'\')">✏️ বদলান</button> <button class="sm danger" onclick="userDel(\''+u.id+'\')">🗑</button></span>':'')+'</div>').join('')
+     +(own?'<div class="actions"><button class="gold" onclick="userEdit(\'\')">➕ নতুন ব্যবহারকারী</button></div>':'<p class="note">ব্যবহারকারী যোগ বা বদল শুধু মালিক করতে পারবেন।</p>')+'</div>'}
+  h+='<p class="note" style="margin-top:10px">🔐 এটা এই ফোনের সাধারণ সুরক্ষা। পিন সরাসরি রাখা হয় না, সংকেত করে রাখা হয়। তবে খুব দক্ষ কেউ ব্রাউজারের ডেটা খুলে দেখতে পারে, তাই অবিশ্বস্ত কারো হাতে ফোন দেবেন না। ব্যবহারকারীর তালিকা ব্যাকআপেও থাকে। মালিক পিন ভুলে গেলে লক স্ক্রিনের "পিন ভুলে গেছি" দিয়ে ফোনের ডেটা মুছে ব্যাকআপ থেকে ফেরাতে হবে, তাই নিয়মিত ব্যাকআপ রাখুন।</p>';
+  $('impBody').innerHTML=h}
+function userEdit(id){if(usersOn()&&!isOwner())return alert('শুধু মালিক পারবেন');const L=users(),u=L.find(x=>x.id===id),first=!L.length,owners=L.filter(x=>x.role==='owner');
+  const lastOwner=u&&u.role==='owner'&&owners.length===1;
+  openModal(u?'✏️ '+u.name:first?'👑 মালিক যোগ':'➕ নতুন ব্যবহারকারী','<label>নাম</label><input id="u_n" value="'+esc(u?u.name:first?(db.settings.user||''):'')+'" maxlength="40" placeholder="যেমন: রাসেল">'
+    +'<label>ভূমিকা</label><select id="u_r"'+(first||lastOwner?' disabled':'')+'>'+['owner','manager','emp'].map(r=>'<option value="'+r+'"'+((u?u.role:first?'owner':'emp')===r?' selected':'')+'>'+ROLE_L[r]+'</option>').join('')+'</select>'+(lastOwner?'<p class="note">একমাত্র মালিকের ভূমিকা বদলানো যাবে না।</p>':'')
+    +'<label>'+(u?'নতুন পিন (না বদলালে ফাঁকা রাখুন)':'পিন (৪–৮ সংখ্যা)')+'</label><input id="u_p" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"><label>পিন আবার</label><input id="u_p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">',()=>{
+    const n=$('u_n').value.trim(),r=first?'owner':lastOwner?'owner':$('u_r').value,p=$('u_p').value.trim(),p2=$('u_p2').value.trim();
+    if(!n){alert('নাম লিখুন');return false}
+    if(L.some(x=>x.id!==id&&x.name.toLowerCase()===n.toLowerCase())){alert('এই নামে আগেই একজন আছেন');return false}
+    if(!u||p){if(!/^\d{4,8}$/.test(p)){alert('৪ থেকে ৮ সংখ্যার পিন দিন');return false}if(p!==p2){alert('দুটো পিন মেলেনি');return false}
+      if(L.some(x=>x.id!==id&&x.pin===hashPin(p))){alert('এই পিন অন্য একজনের আছে — আলাদা পিন দিন');return false}}
+    const S=db.settings.users=db.settings.users||[];let t;
+    if(u){const det=[u.name!==n?'নাম: '+u.name+' → '+n:'',u.role!==r?'ভূমিকা: '+ROLE_L[u.role]+' → '+ROLE_L[r]:'',p?'পিন বদলানো হয়েছে':''].filter(Boolean);u.name=n;u.role=r;if(p)u.pin=hashPin(p);t='ব্যবহারকারী বদল: '+n;addHistory('system','edit',t,det)}
+    else{const nu={id:uid(),name:n,role:r,pin:hashPin(p),ts:Date.now()};S.push(nu);t='ব্যবহারকারী যোগ: '+n+' ('+ROLE_L[r]+')';if(first){lsS(CUR_K,nu.id);if(n&&!db.settings.user)db.settings.user=n}addHistory('system','add',t,[])}
+    save();roleApply();nvRefresh();toast(first?'✔ মালিক যোগ হয়েছে। এখন ম্যানেজার ও কর্মচারী যোগ করুন।':'✔ '+t,false);return true})}
+function userDel(id){if(!isOwner())return alert('শুধু মালিক পারবেন');const L=users(),u=L.find(x=>x.id===id);if(!u)return;
+  if(u.role==='owner'&&L.filter(x=>x.role==='owner').length===1&&L.length>1)return alert('একমাত্র মালিককে বাদ দেওয়া যাবে না। আগে অন্য কাউকে মালিক বানান।');
+  const me=curUser(),self=me&&me.id===id;
+  if(!confirm(L.length===1?'শেষ ব্যবহারকারী বাদ দিলে লগইন বন্ধ হয়ে যাবে (আগের মতো সবাই সব দেখতে পারবে)। বাদ দেবেন?':u.name+' ('+ROLE_L[u.role]+')-কে বাদ দেবেন? তিনি আর এই ফোনে ঢুকতে পারবেন না।'))return;
+  db.settings.users=L.filter(x=>x.id!==id);addHistory('system','delete','ব্যবহারকারী বাদ: '+u.name+' ('+ROLE_L[u.role]+')',[]);
+  if(!usersOn()){lsS(CUR_K,null);lsS(EMP_K,null);empApply()}else if(self){lsS(CUR_K,null)}
+  save();if(self&&usersOn()){impClose();userSwitch()}else nvRefresh();toast('বাদ দেওয়া হয়েছে',false)}
+NVT.users=()=>usersRender();
+
 function lostMark(i){const s=db.settings.lostSent=db.settings.lostSent||{},a=lostL[i];if(a){s[a.key]=Date.now();save();setTimeout(nvRefresh,400)}}
 
 /* ===== 🛒 কেনার তালিকা — সাপ্লায়ার অনুযায়ী ===== */
@@ -3359,7 +3508,8 @@ function notiList(){const N=[],now=Date.now(),emp=document.body.classList.contai
   const low=db.parts.filter(p=>stock(p)<=(p.min||0));if(low.length)add('low:'+low.map(p=>p.id+'='+stock(p)).join(','),'📉',low.length+'টি পণ্যের স্টক কম',low.slice(0,4).map(p=>p.name).join(', ')+(low.length>4?'…':''),emp?"go('parts')":"nv('order','')",'w');
   if(!emp){const rd=+(db.settings.remDays||15),old=dueGroups().filter(g=>g.sales.some(x=>now-x.ts>rd*864e5));if(old.length)add('due:'+old.map(g=>g.key+'='+g.due).join(','),'💰',old.length+' জন ক্রেতার বাকি '+rd+' দিনের বেশি পুরনো',old.slice(0,3).map(g=>g.name+' '+money(g.due)).join(', '),"kdOpen('due')",'w');
     const lb=db.settings.lastBackup,bd=lb?Math.floor((now-lb)/864e5):null;if(bd===null||bd>=7)add('bk:'+Math.floor(now/864e5/7),'💾',bd===null?'এখনো কোনো ব্যাকআপ নেওয়া হয়নি':bd+' দিন ধরে ব্যাকআপ নেওয়া হয়নি','ফোন হারালে ডেটা হারাবে — এখনই ব্যাকআপ নিন',"go('backupTab')",'w');
-    const cash=cashCalc(db,0).cash;if(cash<-0.004)add('cash:'+Math.round(cash),'⚠️','হাতে নগদ মাইনাস দেখাচ্ছে ('+money(cash)+')','নগদ মেলান',"openCashFlow()",'w');
+    const cash=cashCalc(db,0).cash;if(cash<-0.004)add('cash:'+Math.round(cash),'⚠️','হাতে নগদ মাইনাস দেখাচ্ছে ('+money(cash)+')',(db.cash||[]).some(c=>c.kind==='open')?'কোনো খরচ বা জমা লেখা বাদ পড়েছে হয়তো। দোকানে এখন কত টাকা আছে লিখে নগদ মেলান':'সম্ভবত শুরুর নগদ লেখা হয়নি। দোকানে এখন কত টাকা আছে লিখে নগদ মেলান',"openCashFlow()",'w');
+    else if((db.sales.length||db.purchases.length)&&!(db.cash||[]).some(c=>c.kind==='open'))add('open0','💡','শুরুর নগদ লেখা নেই','"হাতে নগদ" ঠিক রাখতে একবার লিখে দিন',"openCashFlow()");
     const sv=svcData().filter(o=>o.st==='due');if(sv.length)add('svc:'+sv.map(o=>o.c.id).join(','),'🔧',sv.length+'টি গাড়ির সার্ভিসের সময় হয়েছে',sv.slice(0,3).map(o=>o.c.cn).join(', '),"go('vehTab')");
     const sd=supGroups().filter(g=>g.items.some(x=>now-x.ts>30*864e5));if(sd.length)add('sup:'+sd.map(g=>g.key+'='+g.due).join(','),'🚚',sd.length+' জন সাপ্লায়ারের দেনা ৩০ দিনের বেশি পুরনো',sd.slice(0,3).map(g=>g.name+' '+money(g.due)).join(', '),"kdOpen('sup')")}
   const {R}=demSplit(),rn=R.filter(o=>!o.d.ntf);if(rn.length)add('dem:'+rn.map(o=>o.d.id).join(','),'📝',rn.length+'টি চাওয়া পণ্য এখন স্টকে এসেছে','ক্রেতাদের জানান',"nv('dem',{})");
@@ -3515,7 +3665,7 @@ if(bootWait)bootOv(1);
 else if(!lsHas(KEY)&&(db.parts.length||db.history.length))persist();
 idbBoot();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
-ctInject();supInject();lockNow();empApply();uiApply();render();
+ctInject();supInject();lockNow();empApply();roleApply();uiApply();render();
 try{const ac=localStorage.getItem('jsmotors_addcat');if(ac!==null){localStorage.removeItem('jsmotors_addcat');go('parts');setTimeout(()=>openProductWiz(ac?{cat:ac}:{}),50)}}catch(_){}
 setTimeout(()=>{if(bootReady&&!saveBlock&&driveDue()&&!driveBusy)driveUpload(false)},2500);
 </script><div id="printArea"></div>
