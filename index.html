@@ -72,6 +72,9 @@ body.fs1{zoom:1.12}body.fs2{zoom:1.25}
 .lk{color:#1d5bbf;text-decoration:none;font-weight:600;cursor:pointer}.lk:active{opacity:.6}body.dark .lk{color:#8fb4ff}#impBack{background:#ffffff22;color:#fff;border:1px solid #ffffff44}.pdimg{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:0 0 auto}.pdph{width:84px;height:84px;border-radius:10px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:34px;flex:0 0 auto}.lrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 #bnav,#moreSheet{display:none}
 .halert{border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;gap:8px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}.halert.w{background:#fdecec;border:1px solid #f3c2c2;color:#7a2121}.halert.i{background:#eaf2ff;border:1px solid #c7dafc;color:#1b3d75}.halert.s{background:#fff6e0;border:1px solid #f0d89a;color:#5d4407;cursor:pointer}.halert .actions{margin:0}
+.hlg{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:4px auto 8px}.hlg>div{width:104px;height:104px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}.hlg b{font-size:34px;line-height:1;color:var(--c)}.hlg span{font-size:12px;color:var(--muted)}body.dark .hlg>div{background:#17233a}
+.hlr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.hld{width:12px;height:12px;border-radius:50%;flex:0 0 auto;margin-top:5px}.hlb{height:6px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.hlb i{display:block;height:100%;border-radius:4px}
+.halert.h{background:#eefaf3;border:1px solid #bfe6cf;color:#14492f;cursor:pointer}
 body.dark .halert{background:#1c2a44!important;color:#e6eaf3!important;border-color:#2c3d60!important}
 @media(max-width:760px){.tabs{display:none}
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000001a}
@@ -120,6 +123,7 @@ body.dark .aim.a{background:#17233a;border-color:#2c3d60}body.dark .aichip{backg
 .hrow2{grid-area:s;display:flex;gap:6px;align-items:center;min-width:0}header .hnoti{background:#ffffff1a!important;color:#fff!important;border:0;border-radius:20px;padding:2px 10px;font-size:13px;margin:3px 0 0;line-height:1.6}header .hnoti.has{background:#e5484d55!important}.hnoti .nbd{background:#e5484d;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-left:4px;font-weight:800}
 .noti.rd{opacity:.6}.nnew{background:#e5484d;color:#fff;border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
 .hlogo{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:8px;box-shadow:0 0 0 1px #ffffff26}@media(max-width:440px){header .brand{font-size:15.5px!important}.hlogo{width:27px;height:27px;margin-right:6px;vertical-align:-7px}}@media(max-width:400px){header .brand .btxt{display:none}.hlogo{width:34px;height:34px}}
+.aichip.on{background:var(--gold)!important;color:#201a0b!important;font-weight:700}body.dark .lrow[style*='#fff8e1']{background:#2a2410!important}
 </style></head>
 <body>
 <div id="empBar">👤 কর্মচারী মোড — ক্রয়মূল্য ও লাভ লুকানো <button class="sm" onclick="empExit()" style="margin-left:8px">🔓 মালিক</button></div><header><div class="hl"><div class="brand"><img class="hlogo" src="icon-192.png" alt=""><span class="btxt">JS MOTORS</span> <small>PARTS & BUSINESS MANAGER</small></div><div class="hrow2"><button type="button" class="hstock" onclick="kdOpen('stock')" title="স্টক বিস্তারিত দেখুন">📦 স্টক <b id="hStock">৳0</b> <span>›</span></button><button type="button" id="notiBtn" class="hnoti" onclick="nv('noti','')" title="নোটিফিকেশন">🔔</button></div></div>
@@ -130,7 +134,7 @@ body.dark .aim.a{background:#17233a;border-color:#2c3d60}body.dark .aichip{backg
 </nav>
 <nav id="bnav"><button class="bn" data-tab="home" onclick="bnGo('home')"><i>🏠</i>হোম</button><button class="bn" data-tab="sell" onclick="bnGo('sell')"><i>🛒</i>বিক্রয়</button><button class="bn" data-tab="parts" onclick="bnGo('parts')"><i>🔩</i>পার্টস</button><button class="bn" data-tab="dueTab" onclick="bnGo('dueTab')"><i>💵</i>বাকি</button><button class="bn" id="bnMore" onclick="moreOpen()"><i>☰</i><span id="bnMoreL">আরও</span></button></nav>
 <div id="dotSheet" onclick="if(event.target===this)dotClose()"><div class="dmenu" id="dotMenu"></div></div>
-<div id="moreSheet" onclick="if(event.target===this)moreClose()"><div class="msheet"><div class="mgrid"><button data-tab="buy" onclick="moreGo('buy')"><i>📦</i>ক্রয়</button><button data-tab="cashTab" onclick="moreGo('cashTab')"><i>💰</i>টাকার খাতা</button><button data-tab="vehTab" onclick="moreGo('vehTab')"><i>🚗</i>গাড়ি</button><button data-tab="contactsTab" onclick="moreGo('contactsTab')"><i>👥</i>যোগাযোগ</button><button data-tab="topTab" onclick="moreGo('topTab')"><i>🏆</i>টপ ২০</button><button data-tab="reports" onclick="moreGo('reports')"><i>📈</i>লাভ ও রিপোর্ট</button><button data-tab="vizTab" onclick="moreGo('vizTab')"><i>📊</i>গ্রাফ</button><button data-tab="logTab" onclick="moreGo('logTab')"><i>🕘</i>ইতিহাস</button><button data-tab="backupTab" onclick="moreGo('backupTab')"><i>💾</i>ব্যাকআপ ও সেটিংস</button><button onclick="moreClose();setTimeout(()=>nv('ai',{}),60)"><i>🤖</i>সহকারী</button><button onclick="moreClose();setTimeout(()=>nv('q',''),60)"><i>🔍</i>খুঁজুন</button></div></div></div>
+<div id="moreSheet" onclick="if(event.target===this)moreClose()"><div class="msheet"><div class="mgrid"><button data-tab="buy" onclick="moreGo('buy')"><i>📦</i>ক্রয়</button><button data-tab="cashTab" onclick="moreGo('cashTab')"><i>💰</i>টাকার খাতা</button><button data-tab="vehTab" onclick="moreGo('vehTab')"><i>🚗</i>গাড়ি</button><button data-tab="contactsTab" onclick="moreGo('contactsTab')"><i>👥</i>যোগাযোগ</button><button data-tab="topTab" onclick="moreGo('topTab')"><i>🏆</i>টপ ২০</button><button data-tab="reports" onclick="moreGo('reports')"><i>📈</i>লাভ ও রিপোর্ট</button><button data-tab="vizTab" onclick="moreGo('vizTab')"><i>📊</i>গ্রাফ</button><button data-tab="logTab" onclick="moreGo('logTab')"><i>🕘</i>ইতিহাস</button><button data-tab="backupTab" onclick="moreGo('backupTab')"><i>💾</i>ব্যাকআপ ও সেটিংস</button><button class="ownerOnly" onclick="moreClose();setTimeout(()=>nv('hl',''),60)"><i>❤️</i>ব্যবসার হেল্থ</button><button onclick="moreClose();setTimeout(()=>nv('ai',{}),60)"><i>🤖</i>সহকারী</button><button onclick="moreClose();setTimeout(()=>nv('q',''),60)"><i>🔍</i>খুঁজুন</button></div></div></div>
 <section id="home" class="panel active">
 <div id="backupNote"></div><div id="homeAlerts" class="ownerOnly"></div><form class="aibar ownerOnly" onsubmit="event.preventDefault();const v=this.q.value.trim();this.q.value='';nv('ai',v?{q:v}:{})"><input name="q" placeholder="🤖 প্রশ্ন করুন… যেমন: আজ কত বিক্রি?" autocomplete="off" enterkeyhint="send"><button class="gold" type="submit">জিজ্ঞেস</button></form>
 <div class="cards">
@@ -220,6 +224,47 @@ body.dark .aim.a{background:#17233a;border-color:#2c3d60}body.dark .aichip{backg
 <script>
 /* ===================== Storage keys & helpers ===================== */
 const KEY='jsmotors_v2',OLD_KEY='jsmotors_v1',MIRROR='jsmotors_v2_mirror',UNDO_KEY='jsmotors_v2_undo',AUTO_KEY='jsmotors_v2_auto';
+/* ===== বড় ডাটাবেস (IndexedDB): মূল ডেটা, ছবি, Undo, অটো-কপি এখানে থাকে; ছোট localStorage-এ জায়গা থাকলে একটা কপিও থাকে ===== */
+const REV_KEY='jsmotors_rev',PREV_KEY='jsmotors_prev';
+const lsRaw=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsHas=k=>lsRaw(k)!==null,lsDel=k=>{try{localStorage.removeItem(k)}catch(_){}},lsPut=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(_){return false}};
+let REV=+lsRaw(REV_KEY)||0,PREV=+lsRaw(PREV_KEY)||0,bootWait=false,bootReady=false,lsBad=false,saveBlock=false,autoArr=[],lsLastOk=true,idbWarned=false;
+const IDB={st:'pending',db:null};
+IDB.ready=new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  const to=setTimeout(()=>{if(IDB.st==='pending'){IDB.st='fail';fin(false)}},6000);
+  try{if(!window.indexedDB)throw 0;const r=indexedDB.open('jsmotors',1);
+    r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(_){}};
+    r.onsuccess=()=>{clearTimeout(to);if(IDB.st==='fail'){try{r.result.close()}catch(_){}return}IDB.db=r.result;IDB.st='ok';IDB.db.onversionchange=()=>{try{IDB.db.close()}catch(_){}IDB.st='fail'};fin(true)};
+    r.onerror=r.onblocked=()=>{clearTimeout(to);IDB.st='fail';fin(false)}}catch(_){clearTimeout(to);IDB.st='fail';fin(false)}});
+IDB.get=k=>new Promise(res=>{if(IDB.st!=='ok')return res(undefined);try{const q=IDB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)}catch(_){res(undefined)}});
+IDB.put=(k,v)=>new Promise(res=>{if(IDB.st!=='ok')return res(false);try{const t=IDB.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>res(false)}catch(_){res(false)}});
+const idbQ=new Map();let idbBusy=false;
+function idbW(k,v){idbQ.set(k,v);if(!idbBusy)idbFlush()}
+async function idbFlush(){idbBusy=true;try{await IDB.ready;while(idbQ.size){const [k,v]=idbQ.entries().next().value;idbQ.delete(k);const ok=await IDB.put(k,v);
+  if(ok&&k==='db'&&!lsLastOk)lsDel(KEY);
+  if(!ok&&k==='db'&&!lsLastOk&&!idbWarned){idbWarned=true;alert('সতর্কতা: ডেটা সংরক্ষণ করা যায়নি (স্টোরেজ ভর্তি হতে পারে)। এখনই ব্যাকআপ ডাউনলোড করুন!')}}}finally{idbBusy=false}}
+function bootOv(on){let e=document.getElementById('bootOv');if(on&&!e){document.body.insertAdjacentHTML('beforeend','<div id="bootOv" style="position:fixed;inset:0;z-index:99999;background:rgba(14,22,38,.94);color:#fff;display:flex;align-items:center;justify-content:center;font:18px system-ui,sans-serif;text-align:center;padding:24px">⏳ ডেটা লোড হচ্ছে…</div>')}else if(!on&&e)e.remove()}
+async function idbBoot(){
+  const ok=await IDB.ready;let ch=false;
+  if(!ok){if(bootWait){saveBlock=true;loadWarn='আগের ডেটা ফোনের ডাটাবেসে আছে, কিন্তু এখন খোলা যাচ্ছে না। অ্যাপ পুরো বন্ধ করে আবার খুলুন। তাতেও না হলে ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন। (এই অবস্থায় কিছু সংরক্ষণ হবে না)';ch=true}return bootFin(ch)}
+  const [R,RP,RU,RA]=await Promise.all(['db','photos','undo','auto'].map(k=>IDB.get(k)));
+  const lsRev=+lsRaw(REV_KEY)||0,haveLS=lsHas(KEY)&&!lsBad;
+  if(R&&R.s&&(!haveLS||R.rev>lsRev)){try{const d=build(JSON.parse(R.s));delete d.photos;db=d;REV=Math.max(REV,R.rev);ch=true;lastTs=Math.max(lastTs,0,...db.purchases.map(x=>x.ts),...db.sales.map(x=>x.ts));if(lsBad)loadWarn='মূল কপি নষ্ট ছিল, ফোনের ডাটাবেস থেকে ডেটা ফিরিয়ে আনা হয়েছে।'}catch(e){idbW('db_corrupt_copy',R);loadWarn='ডাটাবেসের কপি পড়া যায়নি ('+e.message+')। নষ্ট কপিটা আলাদা রাখা আছে। ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন।';ch=true}}
+  else if(haveLS&&(!R||!R.s||R.rev<lsRev)){if(!lsRev){REV=Math.max(REV,Date.now());lsPut(REV_KEY,String(REV))}idbW('db',{rev:REV,s:lsRaw(KEY)})}
+  else if(bootWait&&!R){loadWarn='আগের ডেটা খুঁজে পাওয়া যায়নি। ব্যাকআপ ফাইল বা Drive থেকে ফিরিয়ে আনুন।';ch=true}
+  const lpr=+lsRaw(PREV_KEY)||0,haveLP=lsHas(PKEY);
+  if(RP&&RP.s&&(!haveLP||RP.rev>lpr)){try{photos=JSON.parse(RP.s)||{};PREV=Math.max(PREV,RP.rev);ch=true}catch(_){}}
+  else if(haveLP&&(!RP||!RP.s||RP.rev<lpr)){if(!lpr){PREV=Math.max(PREV,Date.now());lsPut(PREV_KEY,String(PREV))}idbW('photos',{rev:PREV,s:lsRaw(PKEY)})}
+  if(lsHas(UNDO_KEY)){idbW('undo',JSON.stringify(undoStack));lsDel(UNDO_KEY)}else if(RU&&!undoStack.length){try{const u=JSON.parse(RU);if(Array.isArray(u))undoStack=u}catch(_){}}
+  if(lsHas(AUTO_KEY)){autoArr=rd(AUTO_KEY)||[];idbW('auto',autoArr);lsDel(AUTO_KEY)}else if(Array.isArray(RA))autoArr=RA;
+  lsDel(MIRROR);
+  bootFin(ch)}
+function bootFin(ch){bootWait=false;bootReady=true;try{autoSnap();prunePhotos()}catch(_){}bootOv(0);if(ch)render();stoRefresh()}
+let stoTxt='',stoAt=0;const fmtB=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':(n/1048576).toFixed(1)+' MB';
+async function stoRefresh(){stoAt=Date.now();let u='',p='';
+  try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();if(e&&e.quota)u=' · ব্যবহৃত ≈ '+fmtB(e.usage||0)+', আরও জায়গা আছে ≈ '+fmtB(Math.max(0,e.quota-(e.usage||0)))}}catch(_){}
+  try{if(navigator.storage&&navigator.storage.persisted)p=(await navigator.storage.persisted())?' · স্থায়ী সংরক্ষণ চালু ✔':' · স্থায়ী সংরক্ষণ বন্ধ (অ্যাপটি হোম স্ক্রিনে ইনস্টল করে রাখলে ব্রাউজার নিজে থেকে মুছবে না)'}catch(_){}
+  stoTxt='💽 ডেটা থাকে: '+(IDB.st==='ok'?'ফোনের বড় ডাটাবেসে (IndexedDB) ✔':IDB.st==='fail'?'শুধু ছোট স্টোরেজে ⚠ (ব্রাউজার আপডেট করুন)':'…')+u+p;const e=document.getElementById('stoInfo');if(e)e.textContent=stoTxt}
+
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -252,7 +297,7 @@ const emptyDB=()=>({v:2,parts:[],purchases:[],sales:[],cash:[],history:[],settin
 const rd=k=>{try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(_){return null}};
 const PKEY='jsmotors_v2_photos';let photos=rd(PKEY)||{};
 const exportObj=()=>({app:'JS Motors',...db,photos,exportedAt:new Date().toISOString()});
-function persistPhotos(){try{localStorage.setItem(PKEY,JSON.stringify(photos));return true}catch(_){alert('সতর্কতা: ছবি সংরক্ষণ করা যায়নি (স্টোরেজ ভর্তি)। কিছু ছবি সরিয়ে বা ব্যাকআপ নিয়ে আবার চেষ্টা করুন।');return false}}
+function persistPhotos(){const s=JSON.stringify(photos);PREV=Math.max(Date.now(),PREV+1);if(IDB.st!=='fail')idbW('photos',{rev:PREV,s});try{localStorage.setItem(PKEY,s);localStorage.setItem(PREV_KEY,String(PREV));return true}catch(_){if(IDB.st!=='fail'){lsDel(PKEY);return true}alert('সতর্কতা: ছবি সংরক্ষণ করা যায়নি (স্টোরেজ ভর্তি)। কিছু ছবি সরিয়ে বা ব্যাকআপ নিয়ে আবার চেষ্টা করুন।');return false}}
 function prunePhotos(){const ids=new Set(db.parts.map(p=>p.id)),snaps=undoStack.map(u=>u.snap).join('');let ch=false;for(const k of Object.keys(photos))if(!ids.has(k)&&!snaps.includes('"id":"'+k+'"')){delete photos[k];ch=true}if(ch)persistPhotos()}
 function readPhoto(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error('ফাইল পড়া যায়নি'));fr.onload=()=>{const img=new Image();img.onerror=()=>rej(new Error('ছবি পড়া যায়নি'));img.onload=()=>{const M=320,sc=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.65))};img.src=fr.result};fr.readAsDataURL(file)})}
 const catList=extra=>{const s=new Set(BASE_CATS);db.parts.forEach(p=>p.cat&&s.add(p.cat));if(extra)s.add(extra);return [...s]};
@@ -368,9 +413,10 @@ let db;
 function loadDB(){
   let raw=null,old=null;
   try{raw=localStorage.getItem(KEY);old=localStorage.getItem(OLD_KEY)}catch(_){loadWarn='ব্রাউজার স্টোরেজ ব্যবহার করা যাচ্ছে না; ডেটা সংরক্ষণ হবে না।'}
+  if(!raw&&lsHas(REV_KEY)){bootWait=true;return emptyDB()}
   if(raw){
     try{return build(JSON.parse(raw))}catch(e){
-      try{localStorage.setItem('jsmotors_v2_corrupt_copy',raw)}catch(_){}
+      lsBad=true;try{localStorage.setItem('jsmotors_v2_corrupt_copy',raw)}catch(_){}
       loadWarn='মূল ডেটা পড়তে সমস্যা হয়েছে ('+e.message+'); ';
       try{const m=localStorage.getItem(MIRROR);if(m){const d=build(JSON.parse(m));loadWarn+='অটো-কপি থেকে ডেটা ফিরিয়ে আনা হয়েছে।';return d}}catch(_){}
       loadWarn+='অটো-কপিও পড়া যায়নি। অটো-সেভ কপি বা ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন (নষ্ট ডেটার কপি আলাদা রাখা আছে)।';
@@ -385,14 +431,17 @@ function loadDB(){
   return emptyDB();
 }
 function persist(){
-  const s=JSON.stringify(db);
-  const tryWrite=()=>{localStorage.setItem(KEY,s)};
-  try{tryWrite()}catch(e){
-    try{[AUTO_KEY,UNDO_KEY,MIRROR].forEach(k=>localStorage.removeItem(k));undoStack=[];tryWrite()}
-    catch(e2){alert('সতর্কতা: ডেটা সংরক্ষণ করা যায়নি (স্টোরেজ ভর্তি হতে পারে)। এখনই ব্যাকআপ ডাউনলোড করুন!');return false}
+  if(saveBlock){alert('আগের ডেটা এখনো লোড হয়নি, তাই কিছু সংরক্ষণ করা হয়নি। অ্যাপ পুরো বন্ধ করে আবার খুলুন।');return false}
+  const s=JSON.stringify(db);REV=Math.max(Date.now(),REV+1);
+  if(IDB.st!=='fail')idbW('db',{rev:REV,s});
+  let ok=true;
+  try{localStorage.setItem(KEY,s)}catch(e){
+    try{[AUTO_KEY,UNDO_KEY,MIRROR].forEach(k=>localStorage.removeItem(k));if(IDB.st==='fail')undoStack=[];localStorage.setItem(KEY,s)}catch(e2){ok=false}
   }
-  try{localStorage.setItem(MIRROR,s)}catch(_){}
-  return true;
+  lsLastOk=ok;
+  if(ok){lsPut(REV_KEY,String(REV));return true}
+  if(IDB.st==='fail'){alert('সতর্কতা: ডেটা সংরক্ষণ করা যায়নি (স্টোরেজ ভর্তি হতে পারে)। এখনই ব্যাকআপ ডাউনলোড করুন!');return false}
+  lsDel(KEY);return true;
 }
 function save(){persist();render()}
 function setUser(v){db.settings.user=v.trim();persist()}
@@ -401,6 +450,7 @@ const actor=()=>(db.settings.user||'').trim()||'নাম দেওয়া হ
 /* ===================== Undo ===================== */
 const core=d=>({parts:d.parts.map(({batches,...p})=>p),purchases:d.purchases,sales:d.sales,cash:d.cash||[]});
 function persistUndo(){
+  if(IDB.st!=='fail'){idbW('undo',JSON.stringify(undoStack));return}
   while(undoStack.length){try{localStorage.setItem(UNDO_KEY,JSON.stringify(undoStack));return}catch(_){undoStack.shift()}}
   try{localStorage.removeItem(UNDO_KEY)}catch(_){}
 }
@@ -1022,10 +1072,10 @@ function render(){
   if(document.activeElement!==userName)userName.value=db.settings.user||'';
   const hasData=db.parts.length>0,lb=db.settings.lastBackup,days=lb?(Date.now()-lb)/864e5:null;
   backupNote.innerHTML=(driveDue()?`<div class="warn">☁ আজকের Google Drive ব্যাকআপ বাকি। <button class="sm gold" onclick="driveUpload(true)">এখনই পাঠান</button></div>`:'')+(loadWarn?`<div class="warn">⚠ ${esc(loadWarn)}</div>`:'')+(hasData&&(lb===null||days>7)?`<div class="warn">💾 ${lb===null?'এখনো কোনো ব্যাকআপ নেওয়া হয়নি।':'সর্বশেষ ব্যাকআপ '+Math.floor(days)+' দিন আগে।'} <a href="#" onclick="go('backupTab');return false">এখনই ব্যাকআপ নিন</a></div>`:'');
-  backupInfo.innerHTML='পার্টস '+db.parts.length+'টি · ক্রয় '+db.purchases.length+'টি · বিক্রয় '+db.sales.length+'টি · ছবি '+Object.keys(photos).length+'টি · ইতিহাস '+db.history.length+'টি · ডেটা আকার ≈ '+Math.ceil(JSON.stringify(db).length/1024)+' KB<br>সর্বশেষ ব্যাকআপ: '+(lb?esc(new Date(lb).toLocaleString('bn-BD')):'কখনো নেওয়া হয়নি');
+  if(bootReady&&Date.now()-stoAt>20000)stoRefresh();backupInfo.innerHTML='<span id="stoInfo">'+esc(stoTxt)+'</span><br>পার্টস '+db.parts.length+'টি · ক্রয় '+db.purchases.length+'টি · বিক্রয় '+db.sales.length+'টি · ছবি '+Object.keys(photos).length+'টি · ইতিহাস '+db.history.length+'টি · ডেটা আকার ≈ '+Math.ceil(JSON.stringify(db).length/1024)+' KB<br>সর্বশেষ ব্যাকআপ: '+(lb?esc(new Date(lb).toLocaleString('bn-BD')):'কখনো নেওয়া হয়নি');
   if(document.activeElement!==dClientId)dClientId.value=dcfg.clientId||'';dAutoChk.checked=!!dcfg.auto;
   if(!driveBusy)driveStatus.innerHTML=dcfg.last?'সর্বশেষ Drive ব্যাকআপ: '+esc(new Date(dcfg.last).toLocaleString('bn-BD')):'এখনো Drive-এ ব্যাকআপ যায়নি।';
-  const au=rd(AUTO_KEY)||[];
+  const au=autoArr;
   autoList.innerHTML=au.map((a,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><span class="note">${esc(new Date(a.ts).toLocaleString('bn-BD'))} — পার্টস ${a.parts.length}, ক্রয় ${a.purchases.length}, বিক্রয় ${a.sales.length}</span><button class="sm gold" data-act="restoreAuto" data-id="${i}">ফিরিয়ে আনুন</button></div>`).join('')||'<div class="note">এখনো কোনো অটো-সেভ কপি নেই।</div>';
 }
 
@@ -1070,12 +1120,13 @@ function restore(e){
 }
 function autoSnap(){
   if(!db.parts.length)return;
-  let a=rd(AUTO_KEY)||[];if(a[0]&&Date.now()-a[0].ts<864e5)return;
-  a.unshift({ts:Date.now(),...clone(core(db))});a=a.slice(0,3);
+  let a=autoArr.slice();if(a[0]&&Date.now()-a[0].ts<864e5)return;
+  a.unshift({ts:Date.now(),...clone(core(db))});a=a.slice(0,3);autoArr=a;
+  if(IDB.st==='ok'){idbW('auto',a);return}
   while(a.length){try{localStorage.setItem(AUTO_KEY,JSON.stringify(a));return}catch(_){a.pop()}}
 }
 function restoreAuto(i){
-  const a=(rd(AUTO_KEY)||[])[i];if(!a)return;
+  const a=autoArr[i];if(!a)return;
   try{const d=sanitize({parts:a.parts,purchases:a.purchases,sales:a.sales,cash:a.cash});
     if(confirm('এই অটো-সেভ কপি ('+new Date(a.ts).toLocaleString('bn-BD')+') ফিরিয়ে আনবেন? বর্তমান ডেটা প্রতিস্থাপিত হবে (Undo করা যাবে)।'))replaceWith(d,'অটো-সেভ কপি থেকে ডেটা ফিরিয়ে আনা হয়েছে','restore');
   }catch(e){alert('এই কপি ফিরিয়ে আনা যায়নি: '+e.message)}
@@ -1199,7 +1250,7 @@ function lockNow(){if(hasPin()){lockScreen.style.display='flex';lockIn.value='';
 function tryUnlock(){if(hashPin(lockIn.value.trim())===localStorage.getItem(PIN_KEY)){lockScreen.style.display='none';lockIn.value='';lockMsg.textContent=''}else{lockMsg.textContent='পিন ঠিক নয়';lockIn.value=''}}
 function setPin(){const v=pinNew.value.trim();if(!/^\d{4,8}$/.test(v))return alert('৪ থেকে ৮ সংখ্যার পিন দিন');try{localStorage.setItem(PIN_KEY,hashPin(v))}catch(_){return alert('পিন সংরক্ষণ করা যায়নি')}pinNew.value='';render();toast('পিন চালু হয়েছে। অ্যাপ খুললে বা ২ মিনিট পরে ফিরলে পিন চাইবে।',false)}
 function clearPin(){if(!hasPin())return;const v=prompt('বর্তমান পিন লিখুন');if(v===null)return;if(hashPin(v.trim())!==localStorage.getItem(PIN_KEY))return alert('পিন ঠিক নয়');localStorage.removeItem(PIN_KEY);render();toast('পিন বন্ধ হয়েছে',false)}
-function forgotPin(){if(confirm('পিন ভুলে গেলে রিসেট করতে এই ডিভাইসের সব JS Motors ডেটা মুছে যাবে। পরে ব্যাকআপ ফাইল বা Drive থেকে ফিরিয়ে আনতে পারবেন।\n\nমুছে রিসেট করবেন?')){try{Object.keys(localStorage).filter(k=>k.startsWith('jsmotors')).forEach(k=>localStorage.removeItem(k))}catch(_){}location.reload()}}
+function forgotPin(){if(confirm('পিন ভুলে গেলে রিসেট করতে এই ডিভাইসের সব JS Motors ডেটা মুছে যাবে। পরে ব্যাকআপ ফাইল বা Drive থেকে ফিরিয়ে আনতে পারবেন।\n\nমুছে রিসেট করবেন?')){try{Object.keys(localStorage).filter(k=>k.startsWith('jsmotors')).forEach(k=>localStorage.removeItem(k))}catch(_){}let gone=false;const rl=()=>{if(!gone){gone=true;location.reload()}};try{if(IDB.db)IDB.db.close();IDB.st='fail';const q=indexedDB.deleteDatabase('jsmotors');q.onsuccess=q.onerror=q.onblocked=rl}catch(_){rl()}setTimeout(rl,2000)}}
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>120000){hiddenAt=0;lockNow()}});
 
@@ -1713,8 +1764,7 @@ function ctProfRender(){
     +(k==='c'?card('এই ক্রেতা থেকে লাভ',money(prof),prof>=0?'green':'red','কেনা দামের ওপর '+pct(prof,cost)):card('পরিশোধ',money(r2(tot-due)),'green','মোটের '+pct(tot-due,tot)))
     +card('বাকি',money(due),due>0?'red':'green',k==='c'?'ক্রেতার কাছে পাব':'সাপ্লায়ারকে দেব')
     +card('প্রথম / শেষ',fd(mine[mine.length-1].ts),'',' শেষ: '+fd(mine[0].ts))+'</div>'
-   +'<div class="box" style="margin-top:12px"><h3>🧾 কোন পণ্যে কত টাকা ('+PL.length+' প্রকার)</h3><div class="tablewrap"><table style="min-width:460px"><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>টাকা</th><th>%</th><th>'+(k==='c'?'লাভ':'শেষ রেট')+'</th></tr></thead><tbody>'+PL.map(g=>'<tr><td>'+lk('prod',g.id,esc(g.n))+'</td><td>'+qtxt(g.q,g.u)+'</td><td>'+money(g.t)+'</td><td>'+(tot?Math.round(g.t/tot*100):0)+'%</td><td class="'+(k==='c'?(g.pf>=0?'green':'red'):'')+'">'+(k==='c'?money(r2(g.pf)):money(g.last))+'</td></tr>').join('')+'</tbody></table></div></div>'
-   +'<div class="box" style="margin-top:12px"><h3>📂 ক্যাটাগরি অনুযায়ী</h3>'+CL.map(([c,v])=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+esc(c)+'</span><span><b>'+money(v)+'</b> <span class="note">'+(tot?Math.round(v/tot*100):0)+'%</span></span></div>').join('')+'</div>'
+   +ctProdSec(PL,tot,k,mine,nm)
    +'<div class="box" style="margin-top:12px"><h3>🕘 শেষ '+Math.min(20,mine.length)+'টি '+(k==='c'?'কেনা':'ক্রয়')+'</h3>'+mine.slice(0,20).map(z=>{const pt=part(z.pid);return '<div style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+lk('prod',z.pid,esc(pt?pt.name:(z.name||'?')))+' × '+qtxt(z.qty,unitOf(pt))+' @ '+money(k==='c'?z.price:z.cost)+'</span><b>'+money(z.total)+'</b></div><div class="note">'+esc(z.date||fd(z.ts))+(z.due>0.004?' · <span class="red">বাকি '+money(z.due)+'</span>':'')+'</div></div>'}).join('')+'</div>'
    :'<div class="box" style="margin-top:12px"><div class="empty">এই সময়ে কোনো এন্ট্রি নেই — উপরে "সব সময়" বাছুন</div></div>');
   const sel=$('ctPer');if(sel)sel.value=per;
@@ -2351,7 +2401,7 @@ const NVT={kd:t=>{if(!t.s)t.s={k:t.a.k,p:t.a.p||'all',q:'',lim:40,cat:''};kd=t.s
   ct:t=>ctPage(t),veh:t=>{vd={id:t.a};vehDetail()},cv:t=>cvPage(t.a),prod:t=>pdRender(t.a),q:t=>gsRender(t)};
 function nvRender(){const t=NV[NV.length-1];if(!t)return;kd=null;vd=null;ctProf=null;$('impTitle').dataset.p='';(NVT[t.f]||(()=>{}))(t);$('impBack').style.display=NV.length>1?'':'none'}
 function nv(f,a){
-  if(document.body.classList.contains('emp')&&(f==='ct'||f==='kd'||f==='stmt'||f==='inv'||f==='sa'||f==='rng'||f==='po'||f==='poEd'||f==='lost'||f==='order'||f==='mrep'||f==='staff')){toast('কর্মচারী মোডে এটি দেখা যায় না',false);return}
+  if(document.body.classList.contains('emp')&&(f==='ct'||f==='kd'||f==='stmt'||f==='inv'||f==='sa'||f==='rng'||f==='po'||f==='poEd'||f==='lost'||f==='order'||f==='mrep'||f==='staff'||f==='hl')){toast('কর্মচারী মোডে এটি দেখা যায় না',false);return}
   const box=$('impBox');
   if(box.style.display==='block'&&NV.length){const t=NV[NV.length-1];t.y=box.scrollTop;if(t.f==='ct'&&ctProf)t.p=ctProf.p;NV.push({f,a});layerOpen('nv',nvPopUI)}
   else{impShow('');NV=[{f,a}]}
@@ -2458,6 +2508,7 @@ function homeAlerts(){const e=$('homeAlerts');if(!e)return;let h='';
   else if(hasTx&&!O.length&&lsG('jsmotors_ochide')!=='1')h+='<div class="halert i"><div>💡 <b>শুরুর নগদ লেখা নেই।</b> "হাতে নগদ" ঠিক রাখতে একবার লিখে দিন।</div><div class="actions"><button class="sm gold" onclick="openCashFlow()">লিখুন</button><button class="sm" onclick="lsS(\'jsmotors_ochide\',\'1\');homeAlerts()">আর দেখাবেন না</button></div></div>';
   const n=svcData().filter(o=>o.st==='due').length;
   if(n)h+='<div class="halert s" onclick="go(\'vehTab\');window.scrollTo(0,0)"><div>🔔 <b>'+n+'টি গাড়ির সার্ভিসের সময় হয়েছে</b> — মনে করিয়ে দিতে মেসেজ পাঠান</div><b>›</b></div>';
+  try{h+=hlHome()}catch(_){}
   const rdy=demSplit().R.filter(o=>!o.d.ntf).length;if(rdy)h+='<div class="halert s" onclick="nv(\'dem\',{})"><div>📝 <b>'+rdy+'টি চাওয়া পণ্য এখন স্টকে এসেছে</b> — ক্রেতাদের জানান</div><b>›</b></div>';
   e.innerHTML=h}
 let ocBase=0;
@@ -2697,13 +2748,13 @@ function dotOpen(){const emp=document.body.classList.contains('emp'),dk=document
   const rd=demSplit().R.filter(o=>!o.d.ntf).length,oq=quos().filter(q=>q.st==='open').length;
   const it=(ic,l,fn,own,bd)=>'<button'+(own?' class="ownerOnly"':'')+' onclick="dotDo(\''+fn+'\')"><span style="width:26px;text-align:center;flex:0 0 auto">'+ic+'</span><span>'+l+'</span>'+(bd?'<span class="bd">'+bd+'</span>':'')+'</button>',hd=(t,own)=>'<div class="dhd'+(own?' ownerOnly':'')+'">'+t+'</div>',sep=own=>'<div class="sep'+(own?' ownerOnly':'')+'"></div>';
   $('dotMenu').innerHTML=hd('কাজ')+it('🔔','নোটিফিকেশন','noti',0,notiList().filter(x=>!x.read).length)+it('🤖','সহকারী — প্রশ্ন করুন','ai')+it('🔍','সব জায়গায় খুঁজুন','gs')+it('📝','চাহিদার খাতা','dem',0,rd)+it('🧾','ইনভয়েস / বিলের তালিকা','inv',1)+it('🔧','ওয়ার্কশপ (জব কার্ড)','ws')+it('📄','কোটেশন (দামের হিসাব)','quo',0,oq)+it('🛒','কেনার তালিকা (সাপ্লায়ার অনুযায়ী)','order',1)+it('📋','পারচেজ অর্ডার','po',1,pos().filter(o=>o.st==='open'||o.st==='partial').length)+it('🧾','ক্রেতার হিসাব বিবরণী','stmt',1)+it('😴','যারা আর আসেন না','lost',1)
-   +sep(1)+hd('হিসাব',1)+it('📅','মাসিক রিপোর্ট (PDF)','mrep',1)+it('🗓','তারিখ বেছে রিপোর্ট + Excel','rng',1)+it('📊','স্টক বিশ্লেষণ (৩০/৬০/৯০)','sa',1)+it('⏰','কোন সময়ে বেশি বিক্রি','time',1)+it('🧮','নগদ মেলান','cash',1)+it('👷','কর্মচারী ও বেতন','staff',1)
+   +sep(1)+hd('হিসাব',1)+it('❤️','ব্যবসার হেল্থ','hl',1)+it('📅','মাসিক রিপোর্ট (PDF)','mrep',1)+it('🗓','তারিখ বেছে রিপোর্ট + Excel','rng',1)+it('📊','স্টক বিশ্লেষণ (৩০/৬০/৯০)','sa',1)+it('⏰','কোন সময়ে বেশি বিক্রি','time',1)+it('🧮','নগদ মেলান','cash',1)+it('👷','কর্মচারী ও বেতন','staff',1)
    +sep()+hd('সেটিং')+it('📤','আজকের হিসাব মালিককে','own')+it('🖨','প্রিন্টার সেটআপ','prn',1)+it('💾','এখনই ব্যাকআপ নিন','bk',1)+it('🔐','পাসওয়ার্ড দিয়ে ব্যাকআপ','enc',1)+it(dk?'☀️':'🌙',dk?'লাইট মোড':'ডার্ক মোড','dark')+it('🔠','লেখার আকার: '+(['স্বাভাবিক','বড়','আরও বড়'][+(ui.f||0)]||'স্বাভাবিক'),'font')+(hasPin()?it('🔒','এখনই লক করুন','lock'):it('🔒','পিন লক চালু করুন','pin',1))+it('🧑‍🔧',emp?'কর্মচারী মোড বন্ধ করুন':'কর্মচারী মোড চালু করুন','emp')+it('👤','আমার নাম: '+esc(db.settings.user||'লেখা নেই'),'name')+it('🔄','অ্যাপ আপডেট দেখুন','upd')+it('⚙️','সব সেটিংস ও ব্যাকআপ','set',1);
   $('dotSheet').classList.add('show');layerOpen('dot',dotCloseUI)}
 function dotCloseUI(){$('dotSheet').classList.remove('show')}
 function dotClose(){dotCloseUI();layerShut('dot')}
 function uiPatch(f){let c={};try{c=JSON.parse(lsG('jsmotors_ui')||'{}')}catch(e){}f(c);lsS('jsmotors_ui',JSON.stringify(c));uiApply();return c}
-function dotDo(k){dotClose();setTimeout(()=>{({po:()=>nv('po',''),rng:()=>nv('rng',''),sa:()=>nv('sa',''),noti:()=>nv('noti',''),ws:()=>nv('ws',''),own:()=>ownSend(),prn:()=>{go('backupTab');setTimeout(()=>{const e=$('prnSt');if(e)e.scrollIntoView({block:'center'})},250)},inv:()=>nv('inv',''),ai:()=>nv('ai',{}),gs:()=>nv('q',''),dem:()=>nv('dem',{}),quo:()=>nv('quo',''),stmt:()=>nv('stmt',{}),time:()=>kdOpen('time','d30'),cash:()=>openCashFlow(),bk:()=>backup(),
+function dotDo(k){dotClose();setTimeout(()=>{({hl:()=>nv('hl',''),po:()=>nv('po',''),rng:()=>nv('rng',''),sa:()=>nv('sa',''),noti:()=>nv('noti',''),ws:()=>nv('ws',''),own:()=>ownSend(),prn:()=>{go('backupTab');setTimeout(()=>{const e=$('prnSt');if(e)e.scrollIntoView({block:'center'})},250)},inv:()=>nv('inv',''),ai:()=>nv('ai',{}),gs:()=>nv('q',''),dem:()=>nv('dem',{}),quo:()=>nv('quo',''),stmt:()=>nv('stmt',{}),time:()=>kdOpen('time','d30'),cash:()=>openCashFlow(),bk:()=>backup(),
   dark:()=>uiPatch(c=>c.t=document.body.classList.contains('dark')?'light':'dark'),
   font:()=>{const c=uiPatch(c=>c.f=String(((+c.f||0)+1)%3));toast('লেখার আকার: '+['স্বাভাবিক','বড়','আরও বড়'][+c.f],false)},
   lock:()=>lockNow(),pin:()=>{go('backupTab');toast('নিচে "পিন লক" অংশে পিন দিন',false)},emp:()=>empToggle(),
@@ -2726,6 +2777,80 @@ function lostRender(t){if(!t.d)t.d=60;const R=lostData(t.d);lostL=R.reg;const se
    +kdSum([['নিয়মিত ক্রেতা, এখন আসেন না',R.reg.length,'red'],['তাঁদের মোট কেনা',money(r2(R.reg.reduce((s,a)=>s+a.t,0)))],['একবার কিনে আর আসেননি',R.once]])
    +(R.reg.map((a,i)=>row(a,i)).join('')||'<p class="empty">এমন কেউ নেই ✔</p>')+'</div>'}
 let lostL=[];
+
+/* ===== ❤️ ব্যবসার হেল্থ (গত ৩০ দিনের আসল ডেটা থেকে, অ্যাপের নিজের নিয়মে স্কোর) ===== */
+function hlData(){const D=864e5,now=Date.now(),c30=now-30*D,c60=now-60*D,sm=(L,f)=>L.reduce((a,x)=>a+f(x),0),M=[];
+  const add=(k,ic,t,w,f,val,sub,go)=>M.push({k,ic,t,w,f,val,sub,go});
+  const A30=db.sales.filter(x=>x.ts>=c30),S30=A30.filter(x=>!x.loss),Sp=db.sales.filter(x=>!x.loss&&x.ts>=c60&&x.ts<c30);
+  const T=r2(sm(S30,x=>x.total)),Tp=r2(sm(Sp,x=>x.total)),G=r2(sm(A30,x=>x.profit)),Gs=r2(sm(S30,x=>x.profit));
+  const C30=(db.cash||[]).filter(c=>c.ts>=c30),EL=C30.filter(c=>c.kind==='exp'),E=r2(sm(EL,c=>c.amount)),IN=r2(sm(C30.filter(c=>c.kind==='inc'),c=>c.amount));
+  const first=db.sales.reduce((a,x)=>Math.min(a,x.ts),Infinity),days=first<Infinity?Math.floor((now-first)/D):0,enough=days>=21&&S30.length>=10;
+  /* ১. বিক্রির গতি */
+  if(Tp>0){const g=(T-Tp)/Tp;add('grow','📈','বিক্রির গতি',15,g>=.1?1:g>=0?.8:g>=-.1?.6:g>=-.25?.3:0,(g>=0?'+':'')+Math.round(g*100)+'%','গত ৩০ দিনে '+money(T)+' · তার আগের ৩০ দিনে '+money(Tp),['kd',{k:'sales',p:'d30'}])}
+  else add('grow','📈','বিক্রির গতি',15,null,'—','তুলনার জন্য আগের ৩০ দিনের বিক্রি নেই',['kd',{k:'sales',p:'d30'}]);
+  /* ২. লাভের হার */
+  if(T>0){const m=Gs/T;add('margin','💰','লাভের হার',15,m>=.2?1:m>=.15?.75:m>=.1?.5:m>=.05?.25:0,Math.round(m*1000)/10+'%','প্রতি ১০০ টাকা বিক্রিতে প্রায় '+Math.round(m*100)+' টাকা লাভ (গত ৩০ দিন)',['kd',{k:'pct',p:'d30'}])}
+  else add('margin','💰','লাভের হার',15,null,'—','গত ৩০ দিনে বিক্রি নেই',['kd',{k:'pct',p:'d30'}]);
+  /* ৩. খরচের চাপ */
+  const base=r2(G+IN),byE={};EL.forEach(c=>{const n=c.cat||'অন্যান্য';byE[n]=(byE[n]||0)+c.amount});const topE=Object.entries(byE).sort((a,b)=>b[1]-a[1])[0];
+  if(base>0){const r=E/base;add('exp','🧾','খরচের চাপ',15,r<=.3?1:r<=.5?.75:r<=.75?.45:r<=1?.2:0,Math.round(r*100)+'%','লাভ+আয় '+money(base)+'-এর মধ্যে খরচ '+money(E)+' · নিট '+money(r2(base-E)),['kd',{k:'net',p:'d30'}])}
+  else if(E>0)add('exp','🧾','খরচের চাপ',15,0,'লাভের চেয়ে বেশি','খরচ '+money(E)+', কিন্তু লাভ+আয় '+money(base),['kd',{k:'net',p:'d30'}]);
+  else add('exp','🧾','খরচের চাপ',15,null,'—','গত ৩০ দিনে লাভ বা খরচের হিসাব নেই',['kd',{k:'net',p:'d30'}]);
+  /* ৪. ক্রেতার বাকি */
+  const DG=dueGroups(),due=r2(sm(DG,g=>g.due)),odue=r2(sm(db.sales.filter(x=>x.due>0.004&&x.ts<c30),x=>x.due));
+  if(due<=0.004)add('due','📒','ক্রেতার বাকি',15,db.sales.length?1:null,money(0),db.sales.length?'বাজারে কোনো বাকি নেই':'এখনো বিক্রি নেই',['kd',{k:'due',p:'all'}]);
+  else{const r=T>0?due/T:Infinity;let f=r<=.25?1:r<=.5?.7:r<=1?.4:.15;if(odue/due>.5)f*=.7;add('due','📒','ক্রেতার বাকি',15,f,money(due),DG.length+' জনের কাছে · ৩০ দিনের বেশি পুরনো '+money(odue)+(T>0?' · ৩০ দিনের বিক্রির '+Math.round(r*100)+'%':''),['kd',{k:'due',p:'all'}])}
+  /* ৫. অচল মাল */
+  const pts=new Map(db.purchases.map(x=>[x.id,x.ts])),ls={},s30={};db.sales.forEach(x=>{if(x.loss)return;if(!ls[x.pid]||x.ts>ls[x.pid])ls[x.pid]=x.ts;if(x.ts>=c30)s30[x.pid]=(s30[x.pid]||0)+sEq(x)});
+  let tv=0,dv=0;const dead=[];db.parts.forEach(p=>{const B=p.batches||[],v=B.reduce((a,b)=>a+b.qty*b.cost,0);if(!(stock(p)>0)||!(v>0))return;tv+=v;
+    const old=B.reduce((a,b)=>Math.min(a,pts.has(b.ref)?pts.get(b.ref):0),Infinity);if((!ls[p.id]||ls[p.id]<now-90*D)&&old<now-90*D){dv+=v;dead.push({p,v:r2(v)})}});
+  dead.sort((a,b)=>b.v-a.v);tv=r2(tv);dv=r2(dv);
+  if(tv>0){const r=dv/tv;add('dead','📦','অচল মাল',15,r<=.1?1:r<=.2?.75:r<=.35?.45:r<=.5?.2:0,money(dv),dead.length+'টি পণ্য ৯০ দিনে একবারও বিক্রি হয়নি · মোট স্টকের '+Math.round(r*100)+'%',['sa',''])}
+  else add('dead','📦','অচল মাল',15,null,'—','স্টকে মাল নেই',['sa','']);
+  /* ৬. চালু মাল ফুরানো */
+  const F=db.parts.filter(p=>s30[p.id]>0),bad=F.filter(p=>stock(p)<=(p.min||0));
+  if(F.length){const r=bad.length/F.length;add('out','⚠️','চালু মাল ফুরানো',10,!bad.length?1:r<=.1?.6:r<=.25?.3:0,bad.length+'টি','গত ৩০ দিনে বিক্রি হওয়া '+F.length+'টি পণ্যের মধ্যে শেষ বা শেষের পথে',['order',''])}
+  else add('out','⚠️','চালু মাল ফুরানো',10,null,'—','গত ৩০ দিনে বিক্রি নেই',['order','']);
+  /* ৭. সাপ্লায়ারের দেনা */
+  const SG=supGroups(),sd=r2(sm(SG,g=>g.due)),osd=r2(sm(db.purchases.filter(x=>x.due>0.004&&x.ts<c30),x=>x.due));
+  if(sd<=0.004)add('sup','🏪','সাপ্লায়ারের দেনা',5,db.purchases.length?1:null,money(0),'কোনো দেনা নেই',['kd',{k:'sup',p:'all'}]);
+  else if(T>0){const r=sd/T;let f=r<=.25?1:r<=.5?.7:r<=1?.4:.1;if(osd/sd>.5)f*=.7;add('sup','🏪','সাপ্লায়ারের দেনা',5,f,money(sd),SG.length+' জনকে দিতে হবে · ৩০ দিনের বেশি পুরনো '+money(osd),['kd',{k:'sup',p:'all'}])}
+  else add('sup','🏪','সাপ্লায়ারের দেনা',5,null,money(sd),SG.length+' জনকে দিতে হবে (তুলনার জন্য বিক্রি নেই)',['kd',{k:'sup',p:'all'}]);
+  /* ৮. ক্রেতা ধরে রাখা */
+  const cb=new Map();db.sales.forEach(x=>{if(x.loss)return;const k=ctKey('c',x);if(k==='__none__')return;(cb.get(k)||cb.set(k,new Set()).get(k)).add(x.bid||x.id)});
+  const reg=[...cb.values()].filter(b=>b.size>=2).length,lost=reg?lostData(60).reg.length:0;
+  if(reg>=5){const r=lost/reg;add('ret','👥','ক্রেতা ধরে রাখা',10,r<=.1?1:r<=.2?.7:r<=.35?.4:.1,lost+' জন','নিয়মিত '+reg+' জনের মধ্যে ৬০ দিনের বেশি আসেননি',['lost',''])}
+  else add('ret','👥','ক্রেতা ধরে রাখা',10,null,'—','নিয়মিত (২+ বার কেনা) ক্রেতা ৫ জনের কম',['lost','']);
+  const W=sm(M.filter(m=>m.f!==null),m=>m.w),PT=sm(M.filter(m=>m.f!==null),m=>m.w*m.f),score=enough&&W>=40?Math.round(PT/W*100):null;
+  return{M,score,enough,days,n30:S30.length,T,E,due,dv,dead,sd,bad,lost,topE,cash:cashCalc(db,0).cash}}
+const hlCol=f=>f===null?'var(--muted)':f>=.75?'var(--green)':f>=.4?'var(--gold)':'var(--red)';
+const hlLab=s=>s>=75?'🟢 ভালো':s>=50?'🟡 সাবধান':'🔴 বিপদ';
+function hlTips(H){const T=[],m=k=>H.M.find(x=>x.k===k);
+  const tip={grow:o=>'বিক্রি আগের ৩০ দিনের চেয়ে কমেছে ('+o.val+')। যাঁরা আর আসেন না তাঁদের মেসেজ দিন, চাহিদার খাতায় যা চাওয়া হয়েছে তা আনুন।',
+    margin:o=>'লাভের হার কম ('+o.val+')। কম লাভের পণ্যগুলোর দাম দেখুন, আর কম রেটের সাপ্লায়ার থেকে কিনুন।',
+    exp:o=>'খরচ লাভের '+o.val+' খেয়ে ফেলছে।'+(H.topE?' সবচেয়ে বড় খাত "'+esc(H.topE[0])+'" ('+money(r2(H.topE[1]))+')।':''),
+    due:o=>'বাজারে বাকি '+money(H.due)+'। পুরনো বাকি আগে তুলুন, বাকির পাতা থেকে WhatsApp-এ মনে করিয়ে দিন।',
+    dead:o=>'অচল মালে '+money(H.dv)+' আটকে আছে'+(H.dead.length?' (যেমন '+H.dead.slice(0,2).map(x=>esc(x.p.name)).join(', ')+')':'')+'। ছাড় দিয়ে বিক্রি বা সাপ্লায়ারকে ফেরত দিলে টাকা বের হবে।',
+    out:o=>H.bad.length+'টি চালু পণ্য শেষ বা শেষের পথে, তাতে বিক্রি হারাচ্ছেন। কেনার তালিকা থেকে অর্ডার দিন।',
+    sup:o=>'সাপ্লায়ারের দেনা '+money(H.sd)+'। পুরনো দেনা আগে শোধ করলে ভালো রেট পাওয়া সহজ হয়।',
+    ret:o=>H.lost+' জন নিয়মিত ক্রেতা ৬০ দিনের বেশি আসেননি। তাঁদের একটা মেসেজ পাঠান।'};
+  H.M.filter(o=>o.f!==null&&o.f<.75).sort((a,b)=>b.w*(1-b.f)-a.w*(1-a.f)).slice(0,3).forEach(o=>T.push({o,t:tip[o.k](o)}));
+  return T}
+function hlRender(){$('impTitle').textContent='❤️ ব্যবসার হেল্থ';const H=hlData(),sc=H.score,c=sc===null?'var(--muted)':hlCol(sc/100),tips=hlTips(H);
+  let h='<div class="box" style="text-align:center">'+(sc!==null?'<div class="hlg" style="--p:'+sc+';--c:'+c+'"><div><b>'+sc+'</b><span>/ 100</span></div></div><h2 style="margin:0">'+hlLab(sc)+'</h2>'
+     :'<div class="hlg" style="--p:0;--c:var(--muted)"><div><b style="font-size:22px">ডেটা কম</b></div></div><p class="note" style="margin:0">ঠিক স্কোরের জন্য অন্তত ৩ সপ্তাহের আর গত ৩০ দিনে ১০টির বেশি বিক্রির হিসাব লাগবে। এখন আছে: '+H.days+' দিন, '+H.n30+'টি বিক্রি। নিচের হিসাবগুলো দেখতে পারেন, তবে এখনই এর ওপর ভরসা করবেন না।</p>')
+   +'<p class="note" style="margin:8px 0 0">গত ৩০ দিনের হিসাব · প্রতিটি লাইনে চাপলে বিস্তারিত</p></div>';
+  if(H.cash<-0.004)h+='<div class="halert w" style="margin-top:12px"><div>⚠️ হাতে নগদ মাইনাস ('+money(H.cash)+') দেখাচ্ছে, তাই কিছু হিসাব ভুল হতে পারে।</div><div class="actions"><button class="sm gold" onclick="openCashFlow()">🧮 নগদ মেলান</button></div></div>';
+  h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 2px">📋 কোন দিকে কেমন</h3>'+H.M.map(o=>{const cc=hlCol(o.f);
+    return '<div class="hlr" onclick="lkGo('+lkId(o.go[0],o.go[1])+')"><span class="hld" style="background:'+cc+'"></span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+o.ic+' '+o.t+'</b><b style="color:'+cc+';white-space:nowrap">'+o.val+'</b></div><div class="note">'+o.sub+'</div>'
+     +(o.f!==null?'<div class="hlb"><i style="width:'+Math.round(o.f*100)+'%;background:'+cc+'"></i></div><div class="note" style="text-align:right">'+(Math.round(o.w*o.f*10)/10)+' / '+o.w+' পয়েন্ট</div>':'<div class="note">স্কোরে ধরা হয়নি</div>')+'</div><span class="note" style="margin-top:2px">›</span></div>'}).join('')+'</div>';
+  h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 6px">💡 এখন কী করবেন</h3>'+(tips.length?tips.map((x,i)=>'<div class="lrow" style="align-items:flex-start"><div>'+(i+1)+'. '+x.t+'</div><span style="white-space:nowrap">'+lk(x.o.go[0],x.o.go[1],'দেখুন ›')+'</span></div>').join(''):'<p class="note">👍 এখন বড় কোনো সমস্যা দেখা যাচ্ছে না। এভাবেই চালিয়ে যান।</p>')+'</div>';
+  if(H.dead.length)h+='<div class="box" style="margin-top:12px"><h3 style="margin:0 0 2px">💤 অচল মাল (বেশি টাকা আগে)</h3>'+H.dead.slice(0,10).map(x=>'<div class="lrow">'+lk('prod',x.p.id,esc(pn(x.p)))+'<span style="white-space:nowrap"><span class="note">'+qtxt(stock(x.p),x.p.unit)+'</span> <b>'+money(x.v)+'</b></span></div>').join('')+(H.dead.length>10?'<div class="actions">'+lk('sa','','সব '+H.dead.length+'টি দেখুন ›')+'</div>':'')+'</div>';
+  h+='<details class="box" style="margin-top:12px"><summary><b>ℹ️ স্কোর কীভাবে হিসাব হয়</b></summary><p class="note">মোট ১০০ পয়েন্ট: বিক্রির গতি ১৫, লাভের হার ১৫, খরচের চাপ ১৫, ক্রেতার বাকি ১৫, অচল মাল ১৫, চালু মাল ফুরানো ১০, ক্রেতা ধরে রাখা ১০, সাপ্লায়ারের দেনা ৫। যে দিকের হিসাব করার মতো ডেটা নেই সেটা বাদ দিয়ে বাকিগুলোর ওপর ১০০-তে হিসাব হয়।</p><p class="note">উদাহরণ: লাভের হার ২০%+ হলে পুরো পয়েন্ট; খরচ লাভের ৩০%-এর কম হলে পুরো পয়েন্ট; অচল মাল মোট স্টকের ১০%-এর কম হলে পুরো পয়েন্ট। "অচল মাল" মানে যে মাল ৯০ দিনের বেশি আগে কেনা এবং ৯০ দিনে একবারও বিক্রি হয়নি।</p><p class="note"><b>মনে রাখবেন:</b> এটা এই অ্যাপের নিজের নিয়মে বানানো একটা দিক-নির্দেশক, হিসাবশাস্ত্রের কোনো মানদণ্ড নয়। হিসাব ঠিক থাকে যদি সব বিক্রি, কেনা আর খরচ অ্যাপে লেখা থাকে।</p></details>';
+  $('impBody').innerHTML=h}
+function hlHome(){if(!db.sales.length&&!db.purchases.length)return '';const H=hlData(),sc=H.score,t=hlTips(H)[0];
+  return '<div class="halert h" onclick="nv(\'hl\',\'\')"><div>❤️ <b>ব্যবসার হেল্থ: '+(sc!==null?sc+'/100 · '+hlLab(sc):'ডেটা কম')+'</b>'+(t?'<div class="note" style="color:inherit;opacity:.85">'+t.t+'</div>':'')+'</div><b>›</b></div>'}
+NVT.hl=()=>hlRender();
 function lostMark(i){const s=db.settings.lostSent=db.settings.lostSent||{},a=lostL[i];if(a){s[a.key]=Date.now();save();setTimeout(nvRefresh,400)}}
 
 /* ===== 🛒 কেনার তালিকা — সাপ্লায়ার অনুযায়ী ===== */
@@ -3362,16 +3487,36 @@ function poRecv(){const o=poCur,L=o.items.map((i,k)=>({i,k,p:part(i.pid),rem:r3(
   $('mSave').textContent='📥 স্টকে যোগ করুন'}
 Object.assign(NVT,{sa:t=>saRender(t),rng:t=>rngRender(t),po:t=>poListR(t),poEd:t=>poEd(t)});
 
+
+/* ===== 👤 ক্রেতার পণ্য — ক্যাটাগরি অনুযায়ী ===== */
+let ctCats=[];
+function ctCatSel(i){const T=NV[NV.length-1];if(!T)return;T.cat=i<0?'':ctCats[i];const y=$('impBox').scrollTop;ctProfRender();$('impBox').scrollTop=y}
+function ctProdSec(PL,tot,k,mine,nm){const T=NV[NV.length-1],sel=T&&T.f==='ct'?(T.cat||''):'',lt={},lp={},cn={},emp=document.body.classList.contains('emp');
+  mine.forEach(z=>{cn[z.pid]=(cn[z.pid]||0)+1;if(!lt[z.pid]||z.ts>lt[z.pid]){lt[z.pid]=z.ts;lp[z.pid]=k==='c'?z.price:z.cost}});
+  const catOf=id=>((part(id)||{}).cat)||'অন্যান্য',need=[];
+  if(k==='c'){const have=new Set(PL.map(g=>g.id));cvehs().filter(c=>c.ck===limKey(nm)).forEach(c=>{const v=vehById(c.vid);if(v)v.items.forEach(i=>{if(!have.has(i.pid)&&part(i.pid)&&!need.some(x=>x.pid===i.pid))need.push({pid:i.pid,q:i.q,veh:v.name,g:i.g})})})}
+  const C={};PL.forEach(g=>{const c=catOf(g.id);(C[c]=C[c]||{n:0,t:0,x:0}).n++;C[c].t+=g.t});need.forEach(x=>{const c=catOf(x.pid);(C[c]=C[c]||{n:0,t:0,x:0}).x++});
+  ctCats=Object.keys(C).sort((a,b)=>C[b].t-C[a].t||C[b].x-C[a].x);
+  const chip=(i,l,on)=>'<button class="sm aichip'+(on?' on':'')+'" onclick="ctCatSel('+i+')">'+l+'</button>';
+  const row=g=>{const p=part(g.id);return '<div class="lrow"><div style="min-width:0">'+lk('prod',g.id,esc(g.n))+'<div class="note">'+(cn[g.id]||0)+' বার · মোট '+qtxt(g.q,g.u)+(lt[g.id]?' · শেষ '+fdB(lt[g.id])+' ('+agoB(lt[g.id])+')':'')+(lp[g.id]?' · শেষ দাম '+money(lp[g.id]):'')+(p?' · স্টকে '+qtxt(stock(p),p.unit):'')+'</div></div><div style="text-align:right;white-space:nowrap"><b>'+money(g.t)+'</b>'+(k==='c'&&!emp?'<div class="note '+(g.pf>=0?'green':'red')+'">লাভ '+money(r2(g.pf))+'</div>':'')+'</div></div>'};
+  const nrow=x=>{const p=part(x.pid);return '<div class="lrow" style="background:#fff8e1"><div style="min-width:0">🔧 '+lk('prod',p.id,esc(pn(p)))+'<div class="note">লাগবে '+qtxt(x.q,p.unit)+' · গাড়ি: '+esc(x.veh)+' · এখনো কেনেননি · স্টকে '+qtxt(stock(p),p.unit)+'</div></div><b>'+(p.price?money(p.price):'—')+'</b></div>'};
+  const block=c=>{const L=PL.filter(g=>catOf(g.id)===c),N=need.filter(x=>catOf(x.pid)===c);return L.map(row).join('')+N.map(nrow).join('')};
+  return '<div class="box" style="margin-top:12px"><h3>📦 '+(k==='c'?'এই ক্রেতার পণ্য':'এই সাপ্লায়ারের পণ্য')+' — ক্যাটাগরি অনুযায়ী</h3><div class="aichips" style="margin:4px 0 8px">'+chip(-1,'সব ('+PL.length+(need.length?' +'+need.length+' লাগবে':'')+')',!sel)+ctCats.map((c,i)=>chip(i,esc(c)+' ('+C[c].n+(C[c].x?' +'+C[c].x+' লাগবে':'')+')',sel===c)).join('')+'</div>'
+   +(sel?'<div class="note" style="margin-bottom:4px">'+esc(sel)+' · মোট '+money(r2(C[sel]?C[sel].t:0))+(tot&&C[sel]?' ('+Math.round(C[sel].t/tot*100)+'%)':'')+'</div>'+(block(sel)||'<p class="note">কিছু নেই</p>')
+     :ctCats.map(c=>'<h4 style="margin:10px 0 2px;display:flex;justify-content:space-between"><a href="#" class="lk" onclick="ctCatSel('+ctCats.indexOf(c)+');return false">📂 '+esc(c)+' ›</a><span class="note">'+money(r2(C[c].t))+(tot?' · '+Math.round(C[c].t/tot*100)+'%':'')+'</span></h4>'+block(c)).join('')||'<p class="note">কোনো পণ্য নেই</p>')
+   +(need.length?'<p class="note" style="margin-top:8px">🔧 হলুদ সারি = ক্রেতার গাড়িতে লাগে কিন্তু এখনো এখান থেকে কেনেননি।</p>':'')+'</div>'}
+
 /* ===================== Start ===================== */
 ['sellPm','buyPm','cPm'].forEach(i=>{const e=$(i);if(e)e.innerHTML=PMS.map(m=>'<option>'+m+'</option>').join('')});
 db=loadDB();delete db.photos;
 lastTs=Math.max(0,...db.purchases.map(x=>x.ts),...db.sales.map(x=>x.ts));
-undoStack=Array.isArray(rd(UNDO_KEY))?rd(UNDO_KEY):[];
-autoSnap();prunePhotos();
-if(!localStorage.getItem(KEY)&&(db.parts.length||db.history.length))persist();
+undoStack=Array.isArray(rd(UNDO_KEY))?rd(UNDO_KEY):[];autoArr=rd(AUTO_KEY)||[];
+if(bootWait)bootOv(1);
+else if(!lsHas(KEY)&&(db.parts.length||db.history.length))persist();
+idbBoot();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
 ctInject();supInject();lockNow();empApply();uiApply();render();
 try{const ac=localStorage.getItem('jsmotors_addcat');if(ac!==null){localStorage.removeItem('jsmotors_addcat');go('parts');setTimeout(()=>openProductWiz(ac?{cat:ac}:{}),50)}}catch(_){}
-setTimeout(()=>{if(driveDue()&&!driveBusy)driveUpload(false)},2500);
+setTimeout(()=>{if(bootReady&&!saveBlock&&driveDue()&&!driveBusy)driveUpload(false)},2500);
 </script><div id="printArea"></div>
 </body></html>

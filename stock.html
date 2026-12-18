@@ -40,9 +40,15 @@ let lay=0;
 function pushL(){try{history.pushState({s:1},'');lay++}catch(_){}}
 function popL(){if(lay>0){try{history.back()}catch(_){lay--}}}
 window.addEventListener('popstate',()=>{if(lay>0)lay--;if($('m').classList.contains('show'))$('m').classList.remove('show');else if(view!=='home'){view='home';draw()}});
-function load(){
-  const d=rd('jsmotors_v2')||rd('jsmotors_v1');empty=!d||!Array.isArray(d.parts);
-  db=empty?{parts:[],purchases:[],sales:[]}:{parts:d.parts,purchases:d.purchases||[],sales:d.sales||[]};photos=rd('jsmotors_v2_photos')||{};
+function idbGet(keys){return new Promise(res=>{let fin=false;const done=v=>{if(!fin){fin=true;res(v)}};setTimeout(()=>done({}),4000);
+  try{const r=indexedDB.open('jsmotors',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(_){}};r.onerror=r.onblocked=()=>done({});
+    r.onsuccess=()=>{const D=r.result,o={};try{const tx=D.transaction('kv'),st=tx.objectStore('kv');keys.forEach(k=>{const q=st.get(k);q.onsuccess=()=>{o[k]=q.result}});tx.oncomplete=()=>{D.close();done(o)};tx.onerror=tx.onabort=()=>{D.close();done(o)}}catch(_){try{D.close()}catch(e){}done({})}}}catch(_){done({})}})}
+async function load(){
+  let d=rd('jsmotors_v2'),ph=rd('jsmotors_v2_photos');const R=await idbGet(['db','photos']),lr=+(localStorage.getItem('jsmotors_rev')||0),pr=+(localStorage.getItem('jsmotors_prev')||0);
+  try{if(R.db&&R.db.s&&(!d||R.db.rev>lr))d=JSON.parse(R.db.s)}catch(_){}
+  try{if(R.photos&&R.photos.s&&(!ph||R.photos.rev>pr))ph=JSON.parse(R.photos.s)}catch(_){}
+  if(!d)d=rd('jsmotors_v1');empty=!d||!Array.isArray(d.parts);
+  db=empty?{parts:[],purchases:[],sales:[]}:{parts:d.parts,purchases:d.purchases||[],sales:d.sales||[]};photos=ph||{};
   P=db.parts.map(p=>{const bs=p.batches||[],qty=r3(bs.reduce((a,b)=>a+b.qty,0)),val=bs.reduce((a,b)=>a+b.qty*b.cost,0),sp=+p.smin||+p.price||0;
     return{p,id:String(p.id),name:p.name||'',code:p.code||'',cat:p.cat||'অন্যান্য',brand:p.brand||'',u:p.unit||'Piece',qty,val,avg:qty?val/qty:0,min:+p.min||0,lo:+p.smin||+p.price||0,hi:+p.smax||+p.smin||+p.price||0,sval:qty*sp}});
   draw();
