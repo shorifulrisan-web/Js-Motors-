@@ -1260,7 +1260,12 @@ let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installBtn.style.display=''});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;installBtn.style.display='none'});
 async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installBtn.style.display='none'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const APP_VER='v4-50';/* sw.js-এর VERSION-এর সাথে সবসময় এক রাখতে হবে */
+/* নতুন ভার্সন নামা শেষ হলে নিচে জানায়; লেখা হারাবে না, চাপলে তবেই চালু হয় */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!updBusy)updBar('🆕 অ্যাপের নতুন ভার্সন তৈরি।',true)})}
+var updBusy=false;
+function updBar(t,btn){let e=document.getElementById('updBar');if(!e){e=document.createElement('div');e.id='updBar';e.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#101d36;color:#fff;border:1px solid #d4a72c;border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:15px;line-height:1.5';document.body.appendChild(e)}
+  e.innerHTML='<div>'+t+'</div>'+(btn?'<div style="display:flex;gap:8px;margin-top:8px">'+(btn===true?'<button class="primary" onclick="location.reload()">✔ এখন চালু করুন</button>':'')+'<button onclick="this.closest(\'#updBar\').remove()">'+(btn===true?'পরে':'ঠিক আছে')+'</button></div>':'')}
 
 
 /* ===================== Barcode scan / label / reorder list ===================== */
@@ -3399,7 +3404,7 @@ function dotOpen(){const emp=document.body.classList.contains('emp'),dk=document
   const it=(ic,l,fn,own,bd)=>'<button'+(own?' class="ownerOnly"':'')+' onclick="dotDo(\''+fn+'\')"><span style="width:26px;text-align:center;flex:0 0 auto">'+ic+'</span><span>'+l+'</span>'+(bd?'<span class="bd">'+bd+'</span>':'')+'</button>',hd=(t,own)=>'<div class="dhd'+(own?' ownerOnly':'')+'">'+t+'</div>',sep=own=>'<div class="sep'+(own?' ownerOnly':'')+'"></div>';
   $('dotMenu').innerHTML=hd('কাজ')+it('🔔','নোটিফিকেশন','noti',0,notiList().filter(x=>!x.read).length)+it('🤖','সহকারী — প্রশ্ন করুন','ai')+it('🔍','সব জায়গায় খুঁজুন','gs')+it('🔁','সিমিলার নম্বর খুঁজুন (CAT, Fleetguard)','xr')+it('📝','চাহিদার খাতা','dem',0,rd)+it('🧾','ইনভয়েস / বিলের তালিকা','inv',1)+it('🔧','ওয়ার্কশপ (জব কার্ড)','ws')+it('📄','কোটেশন (দামের হিসাব)','quo',0,oq)+it('🛒','কেনার তালিকা (সাপ্লায়ার অনুযায়ী)','order',1)+it('📋','পারচেজ অর্ডার','po',1,pos().filter(o=>o.st==='open'||o.st==='partial').length)+it('🧾','ক্রেতার হিসাব বিবরণী','stmt',1)+it('😴','যারা আর আসেন না','lost',1)
    +sep(1)+hd('হিসাব',1)+it('❤️','ব্যবসার হেল্থ','hl',1)+it('🔢','গোপন দাম-কোড','pcode',1)+it('📅','মাসিক রিপোর্ট (PDF)','mrep',1)+it('🗓','তারিখ বেছে রিপোর্ট + Excel','rng',1)+it('📊','স্টক বিশ্লেষণ (৩০/৬০/৯০)','sa',1)+it('⏰','কোন সময়ে বেশি বিক্রি','time',1)+it('🧮','নগদ মেলান','cash',1)+it('👷','কর্মচারী ও বেতন','staff',1)
-   +sep()+hd('সেটিং')+it('📤','আজকের হিসাব মালিককে','own')+it('🖨','প্রিন্টার সেটআপ','prn',1)+it('💾','এখনই ব্যাকআপ নিন','bk',1)+it('🔐','পাসওয়ার্ড দিয়ে ব্যাকআপ','enc',1)+it(dk?'☀️':'🌙',dk?'লাইট মোড':'ডার্ক মোড','dark')+it('🔠','লেখার আকার: '+(['স্বাভাবিক','বড়','আরও বড়'][+(ui.f||0)]||'স্বাভাবিক'),'font')+(usersOn()?it('🔄','ব্যবহারকারী বদলান · এখন: '+esc((curUser()||{}).name||'—')+' ('+(ROLE_L[(curUser()||{}).role]||'')+')','sw')+it('👥','ব্যবহারকারী ও অনুমতি','users',1):(hasPin()?it('🔒','এখনই লক করুন','lock'):it('🔒','পিন লক চালু করুন','pin',1))+it('👥','মালিক / ম্যানেজার / কর্মচারী লগইন','users',1)+it('🧑‍🔧',emp?'কর্মচারী মোড বন্ধ করুন':'কর্মচারী মোড চালু করুন','emp')+it('👤','আমার নাম: '+esc(db.settings.user||'লেখা নেই'),'name'))+it('🔄','অ্যাপ আপডেট দেখুন','upd')+it('⚙️','সব সেটিংস ও ব্যাকআপ','set',1);
+   +sep()+hd('সেটিং')+it('📤','আজকের হিসাব মালিককে','own')+it('🖨','প্রিন্টার সেটআপ','prn',1)+it('💾','এখনই ব্যাকআপ নিন','bk',1)+it('🔐','পাসওয়ার্ড দিয়ে ব্যাকআপ','enc',1)+it(dk?'☀️':'🌙',dk?'লাইট মোড':'ডার্ক মোড','dark')+it('🔠','লেখার আকার: '+(['স্বাভাবিক','বড়','আরও বড়'][+(ui.f||0)]||'স্বাভাবিক'),'font')+(usersOn()?it('🔄','ব্যবহারকারী বদলান · এখন: '+esc((curUser()||{}).name||'—')+' ('+(ROLE_L[(curUser()||{}).role]||'')+')','sw')+it('👥','ব্যবহারকারী ও অনুমতি','users',1):(hasPin()?it('🔒','এখনই লক করুন','lock'):it('🔒','পিন লক চালু করুন','pin',1))+it('👥','মালিক / ম্যানেজার / কর্মচারী লগইন','users',1)+it('🧑‍🔧',emp?'কর্মচারী মোড বন্ধ করুন':'কর্মচারী মোড চালু করুন','emp')+it('👤','আমার নাম: '+esc(db.settings.user||'লেখা নেই'),'name'))+it('🔄','অ্যাপ আপডেট দেখুন · এখন '+APP_VER,'upd')+it('⚙️','সব সেটিংস ও ব্যাকআপ','set',1);
   $('dotSheet').classList.add('show');layerOpen('dot',dotCloseUI)}
 function dotCloseUI(){$('dotSheet').classList.remove('show')}
 function dotClose(){dotCloseUI();layerShut('dot')}
@@ -3410,7 +3415,19 @@ function dotDo(k){dotClose();setTimeout(()=>{({xr:()=>nv('xr',''),pcode:()=>nv('
   lock:()=>lockNow(),pin:()=>{go('backupTab');toast('নিচে "পিন লক" অংশে পিন দিন',false)},emp:()=>empToggle(),
   name:()=>{const v=prompt('আপনার নাম (ইতিহাসে কে কী করেছে তা দেখাবে)',db.settings.user||'');if(v!==null){setUser(v);if($('userName'))$('userName').value=v.trim();toast('নাম সেভ হয়েছে',false)}},
   order:()=>nv('order',''),lost:()=>nv('lost',''),mrep:()=>nv('mrep',''),staff:()=>nv('staff',''),enc:()=>encBackup(),upd:()=>swUpd(),set:()=>go('backupTab')})[k]()},80)}
-function swUpd(){if(!('serviceWorker' in navigator)){location.reload();return}toast('নতুন সংস্করণ খোঁজা হচ্ছে…',false);navigator.serviceWorker.getRegistration().then(r=>r?r.update():null).catch(()=>{}).finally(()=>setTimeout(()=>location.reload(),2500))}
+async function swUpd(){if(updBusy)return;if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){location.reload();return}
+  if(!navigator.onLine)return updBar('⚠ ইন্টারনেট নেই। নেট চালু করে আবার চাপুন। (এখন '+APP_VER+')','x');
+  updBusy=true;const end=(t,b)=>{updBusy=false;updBar(t,b)};updBar('⏳ নতুন ভার্সন খোঁজা হচ্ছে… (এখন '+APP_VER+')');
+  try{const tx=await (await fetch('sw.js?u='+Date.now(),{cache:'no-store'})).text(),site=(/VERSION='jsm-(v[\d-]+)'/.exec(tx)||[])[1]||'';
+    if(!site)return end('⚠ সাইট থেকে ভার্সন পড়া যায়নি। একটু পরে আবার চাপুন।','x');
+    if(site===APP_VER)return end('✔ সবশেষ ভার্সনেই আছেন: '+APP_VER+'। GitHub-এ এইমাত্র আপলোড করে থাকলে ২ মিনিট পরে আবার চাপুন।','x');
+    updBar('⏳ '+APP_VER+' → '+site+' নামছে, প্রায় ৩ MB। ধীর নেটে কয়েক মিনিট লাগতে পারে, অ্যাপ বন্ধ করবেন না।');
+    const r=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js');await r.update();const w=r.installing||r.waiting;
+    if(w)await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('সময় শেষ')),600000),f=()=>{if(w.state==='activated'){clearTimeout(t);ok()}else if(w.state==='redundant'){clearTimeout(t);no(new Error('নামানো শেষ হয়নি'))}};w.addEventListener('statechange',f);f()});
+    /* জমানো পাতাটা যেন সত্যিই নতুন হয় */
+    for(const k of await caches.keys())if(/^jsm-v/.test(k)){const c=await caches.open(k);for(const u of['./','./index.html']){const z=await fetch(u+'?u='+Date.now(),{cache:'no-store'});if(!z.ok)throw new Error('নামানো শেষ হয়নি');await c.put(u,z)}}
+    location.reload()
+  }catch(e){end('⚠ আপডেট শেষ হয়নি ('+esc(e.message||'নেট সমস্যা')+')। ভালো নেটে আবার চাপুন। আপনার ডেটা ঠিক আছে, এখনো '+APP_VER+' চলছে।','x')}}
 
 
 /* ===== 😴 যারা আর আসেন না ===== */
